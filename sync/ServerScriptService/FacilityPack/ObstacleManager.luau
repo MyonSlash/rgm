@@ -264,15 +264,21 @@ const classes = {
 
 		WarnTime = 0,
 		ActiveTime = 7.5,
-		Tool = "Hammer"
+		Tool = "Drill"
 	},
 	ReacOpsHQ = {
 		Capstone = true,
-
+		
 	},
 	Cafeteria = {
 		Capstone = true,
+		DamageRate = false,
+		Damage = 45,
+		ActiveDrain = 0,
 
+		WarnTime = 0,
+		ActiveTime = 10,
+		Tool = "Hammer"
 	},
 }
 

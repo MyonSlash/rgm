@@ -56,6 +56,7 @@ These were later modified to add features and values relevant to this game. Modi
 - Buffers, ValueTables, part of Databases.CombatInfo (ReplicatedStorage.Modules)
 - Audio in game.Workspace and the sounds used there (not counting sounds for Stride kicks)
 - BallOS UI for "server" (ONE laptop)
+- Persistent hazards (Floor Pipe, Ceiling Pipe, Jump Seal, etc.)
 ## non-first party assets
 This game uses Adonis. It is not shown in the repo for commits after 12/24, 12:05PM.
 Sound effects were sourced from the Roblox Creator Store. Sources include, but are not limited to:
@@ -63,6 +64,7 @@ Sound effects were sourced from the Roblox Creator Store. Sources include, but a
 - Half-Life 1/2
 - Pro Sound Effects
 - pixabay
+- freesound
 - Bandlab Samples (Free)
 - Metal Gear Rising: Revengeance
 - The Battle Bricks
