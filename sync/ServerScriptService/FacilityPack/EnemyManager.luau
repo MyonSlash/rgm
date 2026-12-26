@@ -293,8 +293,8 @@ function genSequence(inst, info)
 				local hitbox = enemyModule:CreateEnemyHitbox(inst, class, "Basic", inst.PrimaryPart, i)
 				ts:Create(inst.PrimaryPart, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {
 					CFrame = CFrame.new(
-						(raycast and (inst.PrimaryPart.Position + (dist.Unit * raycast.Distance)) or inst.PrimaryPart.Position * dist),
-						(raycast and (inst.PrimaryPart.Position + (dist.Unit * raycast.Distance)) or inst.PrimaryPart.Position * dist) + (dist * vector.create(1, 0, 1))
+						(raycast and (inst.PrimaryPart.Position + (dist.Unit * raycast.Distance)) or inst.PrimaryPart.Position + dist),
+						(raycast and (inst.PrimaryPart.Position + (dist.Unit * raycast.Distance)) or inst.PrimaryPart.Position + dist) + (dist * vector.create(1, 0, 1))
 					)
 				}):Play()
 				local proceed = fCancelWait(inst, "Basic", "Attacking", i)

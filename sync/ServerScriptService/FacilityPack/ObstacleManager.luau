@@ -251,7 +251,13 @@ const classes = {
 	},
 	Turbine = {
 		Capstone = true,
-		
+		DamageRate = false,
+		Damage = 40,
+		ActiveDrain = 0,
+
+		WarnTime = 0,
+		ActiveTime = 15,
+		Tool = "Wrench"
 	},
 	Server = {
 		Capstone = true,

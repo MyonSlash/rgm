@@ -4313,6 +4313,11 @@
               ]
             },
             {
+              "name": "Prompt",
+              "className": "ProximityPrompt",
+              "guid": "672690"
+            },
+            {
               "name": "RecordTemplate",
               "className": "Frame",
               "guid": "15127",
@@ -21240,14 +21245,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33164",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34166"
-                        }
-                      ]
+                      "guid": "33164"
                     },
                     {
                       "name": "Hitboxes",
@@ -21398,14 +21396,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33151",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34164"
-                        }
-                      ]
+                      "guid": "33151"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -21664,14 +21655,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33181",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34167"
-                        }
-                      ]
+                      "guid": "33181"
                     },
                     {
                       "name": "Hitboxes",
@@ -22000,14 +21984,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33089",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34162"
-                        }
-                      ]
+                      "guid": "33089"
                     },
                     {
                       "name": "Sounds",
@@ -22126,14 +22103,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33084",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34161"
-                        }
-                      ]
+                      "guid": "33084"
                     },
                     {
                       "name": "Sounds",
@@ -22257,14 +22227,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33074",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34160"
-                        }
-                      ]
+                      "guid": "33074"
                     },
                     {
                       "name": "Sounds",
@@ -22390,14 +22353,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33116",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34163"
-                        }
-                      ]
+                      "guid": "33116"
                     },
                     {
                       "name": "MainPipe",
@@ -22684,14 +22640,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33158",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34165"
-                        }
-                      ]
+                      "guid": "33158"
                     },
                     {
                       "name": "Screen",
@@ -22921,14 +22870,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "33190",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34168"
-                        }
-                      ]
+                      "guid": "33190"
                     },
                     {
                       "name": "Hitboxes",
@@ -111378,14 +111320,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "32012",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34150"
-                        }
-                      ]
+                      "guid": "32012"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -111634,14 +111569,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31987",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34149"
-                        }
-                      ]
+                      "guid": "31987"
                     },
                     {
                       "name": "Sounds",
@@ -111767,14 +111695,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "32021",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34151"
-                        }
-                      ]
+                      "guid": "32021"
                     },
                     {
                       "name": "MainPipe",
@@ -112059,14 +111980,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31962",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34147"
-                        }
-                      ]
+                      "guid": "31962"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -112317,14 +112231,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31971",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34148"
-                        }
-                      ]
+                      "guid": "31971"
                     },
                     {
                       "name": "MainPipe",
@@ -112616,14 +112523,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31938",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34146"
-                        }
-                      ]
+                      "guid": "31938"
                     },
                     {
                       "name": "Screen",
@@ -112853,14 +112753,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31930",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34145"
-                        }
-                      ]
+                      "guid": "31930"
                     },
                     {
                       "name": "Hitboxes",
@@ -113059,14 +112952,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31880",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34141"
-                        }
-                      ]
+                      "guid": "31880"
                     },
                     {
                       "name": "Hitboxes",
@@ -113224,14 +113110,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30804",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34063"
-                        }
-                      ]
+                      "guid": "30804"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -113629,14 +113508,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30742",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34061"
-                        }
-                      ]
+                      "guid": "30742"
                     },
                     {
                       "name": "Sounds",
@@ -113755,14 +113627,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30737",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34060"
-                        }
-                      ]
+                      "guid": "30737"
                     },
                     {
                       "name": "Sounds",
@@ -113888,14 +113753,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30769",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34062"
-                        }
-                      ]
+                      "guid": "30769"
                     },
                     {
                       "name": "MainPipe",
@@ -114270,14 +114128,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30825",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34065"
-                        }
-                      ]
+                      "guid": "30825"
                     },
                     {
                       "name": "Hitboxes",
@@ -114457,14 +114308,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30809",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34064"
-                        }
-                      ]
+                      "guid": "30809"
                     },
                     {
                       "name": "Hitboxes",
@@ -114644,14 +114488,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30834",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34066"
-                        }
-                      ]
+                      "guid": "30834"
                     },
                     {
                       "name": "Sounds",
@@ -114770,14 +114607,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30842",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34067"
-                        }
-                      ]
+                      "guid": "30842"
                     },
                     {
                       "name": "Screen",
@@ -114993,14 +114823,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31237",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34094"
-                        }
-                      ]
+                      "guid": "31237"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -115259,14 +115082,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31299",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34099"
-                        }
-                      ]
+                      "guid": "31299"
                     },
                     {
                       "name": "Hitboxes",
@@ -115595,14 +115411,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31277",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34097"
-                        }
-                      ]
+                      "guid": "31277"
                     },
                     {
                       "name": "Sounds",
@@ -115721,14 +115530,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31212",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34093"
-                        }
-                      ]
+                      "guid": "31212"
                     },
                     {
                       "name": "Sounds",
@@ -115852,14 +115654,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31285",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34098"
-                        }
-                      ]
+                      "guid": "31285"
                     },
                     {
                       "name": "Sounds",
@@ -115995,14 +115790,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31245",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34095"
-                        }
-                      ]
+                      "guid": "31245"
                     },
                     {
                       "name": "Hitboxes",
@@ -116135,14 +115923,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31254",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34096"
-                        }
-                      ]
+                      "guid": "31254"
                     },
                     {
                       "name": "Hitboxes",
@@ -116341,14 +116122,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31152",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34088"
-                        }
-                      ]
+                      "guid": "31152"
                     },
                     {
                       "name": "Hitboxes",
@@ -116667,14 +116441,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31123",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34086"
-                        }
-                      ]
+                      "guid": "31123"
                     },
                     {
                       "name": "Sounds",
@@ -116793,14 +116560,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31159",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34089"
-                        }
-                      ]
+                      "guid": "31159"
                     },
                     {
                       "name": "Sounds",
@@ -116926,14 +116686,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31134",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34087"
-                        }
-                      ]
+                      "guid": "31134"
                     },
                     {
                       "name": "MainPipe",
@@ -117303,14 +117056,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31095",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34085"
-                        }
-                      ]
+                      "guid": "31095"
                     },
                     {
                       "name": "Hitboxes",
@@ -117461,14 +117207,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31057",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34082"
-                        }
-                      ]
+                      "guid": "31057"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -117866,14 +117605,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31080",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34083"
-                        }
-                      ]
+                      "guid": "31080"
                     },
                     {
                       "name": "Sounds",
@@ -117992,14 +117724,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31090",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34084"
-                        }
-                      ]
+                      "guid": "31090"
                     },
                     {
                       "name": "Sounds",
@@ -118121,14 +117846,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31014",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34079"
-                        }
-                      ]
+                      "guid": "31014"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -118377,14 +118095,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30980",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34077"
-                        }
-                      ]
+                      "guid": "30980"
                     },
                     {
                       "name": "Sounds",
@@ -118508,14 +118219,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30990",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34078"
-                        }
-                      ]
+                      "guid": "30990"
                     },
                     {
                       "name": "Screen",
@@ -118745,14 +118449,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31023",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34080"
-                        }
-                      ]
+                      "guid": "31023"
                     },
                     {
                       "name": "Hitboxes",
@@ -118885,14 +118582,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31032",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34081"
-                        }
-                      ]
+                      "guid": "31032"
                     },
                     {
                       "name": "Hitboxes",
@@ -119011,14 +118701,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31359",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34103"
-                        }
-                      ]
+                      "guid": "31359"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -119269,14 +118952,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31327",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34102"
-                        }
-                      ]
+                      "guid": "31327"
                     },
                     {
                       "name": "MainPipe",
@@ -119568,14 +119244,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31308",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34100"
-                        }
-                      ]
+                      "guid": "31308"
                     },
                     {
                       "name": "Screen",
@@ -119805,14 +119474,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31317",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34101"
-                        }
-                      ]
+                      "guid": "31317"
                     },
                     {
                       "name": "Hitboxes",
@@ -120011,14 +119673,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31203",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34092"
-                        }
-                      ]
+                      "guid": "31203"
                     },
                     {
                       "name": "Hitboxes",
@@ -120169,14 +119824,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31186",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34090"
-                        }
-                      ]
+                      "guid": "31186"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -120425,14 +120073,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31193",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34091"
-                        }
-                      ]
+                      "guid": "31193"
                     },
                     {
                       "name": "Screen",
@@ -120677,14 +120318,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31399",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34106"
-                        }
-                      ]
+                      "guid": "31399"
                     },
                     {
                       "name": "Hitboxes",
@@ -121013,14 +120647,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31422",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34107"
-                        }
-                      ]
+                      "guid": "31422"
                     },
                     {
                       "name": "Sounds",
@@ -121139,14 +120766,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31432",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34108"
-                        }
-                      ]
+                      "guid": "31432"
                     },
                     {
                       "name": "Sounds",
@@ -121272,14 +120892,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31378",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34105"
-                        }
-                      ]
+                      "guid": "31378"
                     },
                     {
                       "name": "MainPipe",
@@ -121583,14 +121196,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31368",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34104"
-                        }
-                      ]
+                      "guid": "31368"
                     },
                     {
                       "name": "Hitboxes",
@@ -121789,14 +121395,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31454",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34110"
-                        }
-                      ]
+                      "guid": "31454"
                     },
                     {
                       "name": "Hitboxes",
@@ -121947,14 +121546,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31478",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34111"
-                        }
-                      ]
+                      "guid": "31478"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -122201,14 +121793,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31579",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34119"
-                        }
-                      ]
+                      "guid": "31579"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -122467,14 +122052,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31600",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34121"
-                        }
-                      ]
+                      "guid": "31600"
                     },
                     {
                       "name": "Hitboxes",
@@ -122654,14 +122232,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31556",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34118"
-                        }
-                      ]
+                      "guid": "31556"
                     },
                     {
                       "name": "Sounds",
@@ -122787,14 +122358,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31610",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34122"
-                        }
-                      ]
+                      "guid": "31610"
                     },
                     {
                       "name": "MainPipe",
@@ -123103,14 +122667,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31587",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34120"
-                        }
-                      ]
+                      "guid": "31587"
                     },
                     {
                       "name": "Hitboxes",
@@ -123309,14 +122866,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31442",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34109"
-                        }
-                      ]
+                      "guid": "31442"
                     },
                     {
                       "name": "Hitboxes",
@@ -123559,14 +123109,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31654",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34126"
-                        }
-                      ]
+                      "guid": "31654"
                     },
                     {
                       "name": "Hitboxes",
@@ -123717,14 +123260,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31702",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34128"
-                        }
-                      ]
+                      "guid": "31702"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -124122,14 +123658,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31677",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34127"
-                        }
-                      ]
+                      "guid": "31677"
                     },
                     {
                       "name": "Sounds",
@@ -124248,14 +123777,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31645",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34125"
-                        }
-                      ]
+                      "guid": "31645"
                     },
                     {
                       "name": "Sounds",
@@ -124374,14 +123896,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31636",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34124"
-                        }
-                      ]
+                      "guid": "31636"
                     },
                     {
                       "name": "Screen",
@@ -124611,14 +124126,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31628",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34123"
-                        }
-                      ]
+                      "guid": "31628"
                     },
                     {
                       "name": "Hitboxes",
@@ -124817,14 +124325,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31510",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34114"
-                        }
-                      ]
+                      "guid": "31510"
                     },
                     {
                       "name": "Hitboxes",
@@ -125004,14 +124505,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31492",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34112"
-                        }
-                      ]
+                      "guid": "31492"
                     },
                     {
                       "name": "Hitboxes",
@@ -125191,14 +124685,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31499",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34113"
-                        }
-                      ]
+                      "guid": "31499"
                     },
                     {
                       "name": "Sounds",
@@ -125324,14 +124811,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31537",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34117"
-                        }
-                      ]
+                      "guid": "31537"
                     },
                     {
                       "name": "MainPipe",
@@ -125628,14 +125108,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31518",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34115"
-                        }
-                      ]
+                      "guid": "31518"
                     },
                     {
                       "name": "Screen",
@@ -125865,14 +125338,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31527",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34116"
-                        }
-                      ]
+                      "guid": "31527"
                     },
                     {
                       "name": "Hitboxes",
@@ -126020,14 +125486,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31894",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34142"
-                        }
-                      ]
+                      "guid": "31894"
                     },
                     {
                       "name": "Hitboxes",
@@ -126207,14 +125666,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31903",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34143"
-                        }
-                      ]
+                      "guid": "31903"
                     },
                     {
                       "name": "Sounds",
@@ -126340,14 +125792,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31912",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34144"
-                        }
-                      ]
+                      "guid": "31912"
                     },
                     {
                       "name": "MainPipe",
@@ -126642,14 +126087,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31763",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34131"
-                        }
-                      ]
+                      "guid": "31763"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -126908,14 +126346,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31715",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34129"
-                        }
-                      ]
+                      "guid": "31715"
                     },
                     {
                       "name": "Hitboxes",
@@ -127244,14 +126675,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31738",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34130"
-                        }
-                      ]
+                      "guid": "31738"
                     },
                     {
                       "name": "Sounds",
@@ -127370,14 +126794,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31780",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34133"
-                        }
-                      ]
+                      "guid": "31780"
                     },
                     {
                       "name": "Sounds",
@@ -127503,14 +126920,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31789",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34134"
-                        }
-                      ]
+                      "guid": "31789"
                     },
                     {
                       "name": "MainPipe",
@@ -127814,14 +127224,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31771",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34132"
-                        }
-                      ]
+                      "guid": "31771"
                     },
                     {
                       "name": "Hitboxes",
@@ -128251,14 +127654,7 @@
                     {
                       "name": "WarnPart",
                       "className": "Part",
-                      "guid": "32120",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34156"
-                        }
-                      ]
+                      "guid": "32120"
                     }
                   ]
                 }
@@ -128822,11 +128218,6 @@
                           "name": "Damaging",
                           "className": "Sound",
                           "guid": "34940"
-                        },
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34158"
                         }
                       ]
                     }
@@ -129385,11 +128776,6 @@
                           "name": "Damaging",
                           "className": "Sound",
                           "guid": "34934"
-                        },
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34157"
                         }
                       ]
                     }
@@ -129620,14 +129006,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30878",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34069"
-                        }
-                      ]
+                      "guid": "30878"
                     },
                     {
                       "name": "Sounds",
@@ -129746,14 +129125,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30886",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34070"
-                        }
-                      ]
+                      "guid": "30886"
                     },
                     {
                       "name": "Sounds",
@@ -129884,14 +129256,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30850",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34068"
-                        }
-                      ]
+                      "guid": "30850"
                     },
                     {
                       "name": "Hitboxes",
@@ -130039,14 +129404,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30919",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34072"
-                        }
-                      ]
+                      "guid": "30919"
                     },
                     {
                       "name": "Hitboxes",
@@ -130228,14 +129586,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30897",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34071"
-                        }
-                      ]
+                      "guid": "30897"
                     },
                     {
                       "name": "MainPipe",
@@ -130554,14 +129905,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30973",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34076"
-                        }
-                      ]
+                      "guid": "30973"
                     },
                     {
                       "name": "Hitboxes",
@@ -130890,14 +130234,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30959",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34075"
-                        }
-                      ]
+                      "guid": "30959"
                     },
                     {
                       "name": "Sounds",
@@ -131016,14 +130353,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30926",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34073"
-                        }
-                      ]
+                      "guid": "30926"
                     },
                     {
                       "name": "Sounds",
@@ -131142,14 +130472,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "30935",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34074"
-                        }
-                      ]
+                      "guid": "30935"
                     },
                     {
                       "name": "Screen",
@@ -131394,14 +130717,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "32052",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34153"
-                        }
-                      ]
+                      "guid": "32052"
                     },
                     {
                       "name": "Hitboxes",
@@ -131730,14 +131046,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "32075",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34154"
-                        }
-                      ]
+                      "guid": "32075"
                     },
                     {
                       "name": "Sounds",
@@ -131856,14 +131165,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "32083",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34155"
-                        }
-                      ]
+                      "guid": "32083"
                     },
                     {
                       "name": "Sounds",
@@ -131994,14 +131296,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "32039",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34152"
-                        }
-                      ]
+                      "guid": "32039"
                     },
                     {
                       "name": "Hitboxes",
@@ -132329,11 +131624,6 @@
                           "name": "Loop",
                           "className": "Sound",
                           "guid": "34941"
-                        },
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34159"
                         }
                       ]
                     }
@@ -132503,14 +131793,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31869",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34140"
-                        }
-                      ]
+                      "guid": "31869"
                     },
                     {
                       "name": "Hitboxes",
@@ -132680,14 +131963,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31860",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34139"
-                        }
-                      ]
+                      "guid": "31860"
                     },
                     {
                       "name": "Sounds",
@@ -132739,6 +132015,229 @@
                       "name": "WarnPart",
                       "className": "Part",
                       "guid": "31858"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Turbine",
+              "className": "Folder",
+              "guid": "687880",
+              "children": [
+                {
+                  "name": "Turbine",
+                  "className": "Model",
+                  "guid": "689700",
+                  "children": [
+                    {
+                      "name": "Base",
+                      "className": "Part",
+                      "guid": "689706"
+                    },
+                    {
+                      "name": "ControlPanel",
+                      "className": "Model",
+                      "guid": "689726",
+                      "children": [
+                        {
+                          "name": "Floor",
+                          "className": "Part",
+                          "guid": "689727"
+                        },
+                        {
+                          "name": "Screen",
+                          "className": "Part",
+                          "guid": "689737"
+                        },
+                        {
+                          "name": "Wedge",
+                          "className": "Part",
+                          "guid": "689730"
+                        },
+                        {
+                          "name": "Wedge",
+                          "className": "Part",
+                          "guid": "689731"
+                        },
+                        {
+                          "name": "Wedge",
+                          "className": "Part",
+                          "guid": "689732"
+                        },
+                        {
+                          "name": "Wedge",
+                          "className": "Part",
+                          "guid": "689734"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Debounce",
+                      "className": "BoolValue",
+                      "guid": "689786"
+                    },
+                    {
+                      "name": "EnterTube",
+                      "className": "Part",
+                      "guid": "689719"
+                    },
+                    {
+                      "name": "EnterTube",
+                      "className": "Part",
+                      "guid": "689720"
+                    },
+                    {
+                      "name": "EnterTube",
+                      "className": "Part",
+                      "guid": "689721"
+                    },
+                    {
+                      "name": "EnterTube",
+                      "className": "Part",
+                      "guid": "689722"
+                    },
+                    {
+                      "name": "EnterTubeCorner",
+                      "className": "Part",
+                      "guid": "689702"
+                    },
+                    {
+                      "name": "EnterTubeCorner",
+                      "className": "Part",
+                      "guid": "689717"
+                    },
+                    {
+                      "name": "Failed",
+                      "className": "BoolValue",
+                      "guid": "689799"
+                    },
+                    {
+                      "name": "Handler",
+                      "className": "Script",
+                      "guid": "689798",
+                      "filePaths": [
+                        "sync/Workspace/Obstacles/Turbine/Turbine/Handler.server.luau"
+                      ]
+                    },
+                    {
+                      "name": "HazardType",
+                      "className": "StringValue",
+                      "guid": "689797"
+                    },
+                    {
+                      "name": "Main",
+                      "className": "Part",
+                      "guid": "689709"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "689708"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "689711"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "689712"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "689713"
+                    },
+                    {
+                      "name": "Ring",
+                      "className": "Part",
+                      "guid": "689723"
+                    },
+                    {
+                      "name": "StopCorner",
+                      "className": "Part",
+                      "guid": "689701"
+                    },
+                    {
+                      "name": "StopCorner",
+                      "className": "Part",
+                      "guid": "689703"
+                    },
+                    {
+                      "name": "Stopper",
+                      "className": "Part",
+                      "guid": "689718"
+                    },
+                    {
+                      "name": "StopRing",
+                      "className": "Part",
+                      "guid": "689705"
+                    },
+                    {
+                      "name": "Transfer",
+                      "className": "Part",
+                      "guid": "689714"
+                    },
+                    {
+                      "name": "TransferTop",
+                      "className": "Part",
+                      "guid": "689716"
+                    },
+                    {
+                      "name": "TransferTube",
+                      "className": "Part",
+                      "guid": "689724"
+                    },
+                    {
+                      "name": "TransferTubeCover",
+                      "className": "Part",
+                      "guid": "689704"
+                    },
+                    {
+                      "name": "TransferWedge",
+                      "className": "Part",
+                      "guid": "689707"
+                    },
+                    {
+                      "name": "WarnPart",
+                      "className": "Part",
+                      "guid": "689788",
+                      "children": [
+                        {
+                          "name": "Attachment",
+                          "className": "Attachment",
+                          "guid": "689789",
+                          "children": [
+                            {
+                              "name": "Blast",
+                              "className": "ParticleEmitter",
+                              "guid": "689793"
+                            },
+                            {
+                              "name": "Lines",
+                              "className": "ParticleEmitter",
+                              "guid": "689790"
+                            },
+                            {
+                              "name": "Smoke",
+                              "className": "ParticleEmitter",
+                              "guid": "689792"
+                            },
+                            {
+                              "name": "SparksRed",
+                              "className": "ParticleEmitter",
+                              "guid": "689795"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "kaboom",
+                          "className": "Sound",
+                          "guid": "689796"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -132799,14 +132298,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31821",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34135"
-                        }
-                      ]
+                      "guid": "31821"
                     },
                     {
                       "name": "InvisibleCollision",
@@ -133065,14 +132557,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31833",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34136"
-                        }
-                      ]
+                      "guid": "31833"
                     },
                     {
                       "name": "Hitboxes",
@@ -133254,14 +132739,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31842",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34137"
-                        }
-                      ]
+                      "guid": "31842"
                     },
                     {
                       "name": "Hitboxes",
@@ -133394,14 +132872,7 @@
                     {
                       "name": "Hitbox",
                       "className": "Part",
-                      "guid": "31851",
-                      "children": [
-                        {
-                          "name": "Prompt",
-                          "className": "ProximityPrompt",
-                          "guid": "34138"
-                        }
-                      ]
+                      "guid": "31851"
                     },
                     {
                       "name": "Hitboxes",
@@ -137416,433 +136887,6 @@
               "name": "Top",
               "className": "Part",
               "guid": "32539"
-            }
-          ]
-        },
-        {
-          "name": "Turbine",
-          "className": "Model",
-          "guid": "17591",
-          "children": [
-            {
-              "name": "Base",
-              "className": "Part",
-              "guid": "32727"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32739"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32740"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32743"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32744"
-            },
-            {
-              "name": "EnterTubeCorner",
-              "className": "Part",
-              "guid": "32745"
-            },
-            {
-              "name": "EnterTubeCorner",
-              "className": "Part",
-              "guid": "32746"
-            },
-            {
-              "name": "Main",
-              "className": "Part",
-              "guid": "32732"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32734"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32735"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32736"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32737"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32738"
-            },
-            {
-              "name": "StopCorner",
-              "className": "Part",
-              "guid": "32749"
-            },
-            {
-              "name": "StopCorner",
-              "className": "Part",
-              "guid": "32750"
-            },
-            {
-              "name": "Stopper",
-              "className": "Part",
-              "guid": "32747"
-            },
-            {
-              "name": "StopRing",
-              "className": "Part",
-              "guid": "32748"
-            },
-            {
-              "name": "Transfer",
-              "className": "Part",
-              "guid": "32728"
-            },
-            {
-              "name": "TransferTop",
-              "className": "Part",
-              "guid": "32729"
-            },
-            {
-              "name": "TransferTube",
-              "className": "Part",
-              "guid": "32733"
-            },
-            {
-              "name": "TransferTubeCover",
-              "className": "Part",
-              "guid": "32741"
-            },
-            {
-              "name": "TransferTubeCover",
-              "className": "Part",
-              "guid": "32742"
-            },
-            {
-              "name": "TransferWedge",
-              "className": "Part",
-              "guid": "32730"
-            },
-            {
-              "name": "TransferWedge",
-              "className": "Part",
-              "guid": "32731"
-            }
-          ]
-        },
-        {
-          "name": "Turbine",
-          "className": "Model",
-          "guid": "17592",
-          "children": [
-            {
-              "name": "Base",
-              "className": "Part",
-              "guid": "32751"
-            },
-            {
-              "name": "ControlPanel",
-              "className": "Model",
-              "guid": "17593",
-              "children": [
-                {
-                  "name": "Floor",
-                  "className": "Part",
-                  "guid": "32776"
-                },
-                {
-                  "name": "Pole",
-                  "className": "Part",
-                  "guid": "656841"
-                },
-                {
-                  "name": "Screen",
-                  "className": "Part",
-                  "guid": "658153",
-                  "children": [
-                    {
-                      "name": "SurfaceGui",
-                      "className": "SurfaceGui",
-                      "guid": "661562",
-                      "children": [
-                        {
-                          "name": "Content",
-                          "className": "Frame",
-                          "guid": "661559",
-                          "children": [
-                            {
-                              "name": "BottomOverlay",
-                              "className": "Frame",
-                              "guid": "661561",
-                              "children": [
-                                {
-                                  "name": "UIGradient",
-                                  "className": "UIGradient",
-                                  "guid": "661569"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "Heading",
-                              "className": "TextLabel",
-                              "guid": "661565"
-                            },
-                            {
-                              "name": "RPM",
-                              "className": "Frame",
-                              "guid": "664306",
-                              "children": [
-                                {
-                                  "name": "Heading",
-                                  "className": "TextLabel",
-                                  "guid": "665365"
-                                },
-                                {
-                                  "name": "StatBar",
-                                  "className": "Frame",
-                                  "guid": "663141",
-                                  "children": [
-                                    {
-                                      "name": "Alarm1",
-                                      "className": "Frame",
-                                      "guid": "663468"
-                                    },
-                                    {
-                                      "name": "Alarm1",
-                                      "className": "Frame",
-                                      "guid": "663875"
-                                    },
-                                    {
-                                      "name": "Alarm2",
-                                      "className": "Frame",
-                                      "guid": "663734"
-                                    },
-                                    {
-                                      "name": "Alarm2",
-                                      "className": "Frame",
-                                      "guid": "663880"
-                                    },
-                                    {
-                                      "name": "Progress",
-                                      "className": "Frame",
-                                      "guid": "663414",
-                                      "children": [
-                                        {
-                                          "name": "Alarm2",
-                                          "className": "Frame",
-                                          "guid": "664124"
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "name": "UIStroke",
-                                      "className": "UIStroke",
-                                      "guid": "663242"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "name": "Subheading",
-                              "className": "TextLabel",
-                              "guid": "661564"
-                            },
-                            {
-                              "name": "TopOverlay",
-                              "className": "Frame",
-                              "guid": "661560",
-                              "children": [
-                                {
-                                  "name": "UIGradient",
-                                  "className": "UIGradient",
-                                  "guid": "661568"
-                                }
-                              ]
-                            },
-                            {
-                              "name": "UIStroke",
-                              "className": "UIStroke",
-                              "guid": "661937"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "645643"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "646116"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "647948"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "649993"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "651243"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "653103"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "654500"
-                },
-                {
-                  "name": "Wedge",
-                  "className": "Part",
-                  "guid": "654501"
-                }
-              ]
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32763"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32764"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32767"
-            },
-            {
-              "name": "EnterTube",
-              "className": "Part",
-              "guid": "32768"
-            },
-            {
-              "name": "EnterTubeCorner",
-              "className": "Part",
-              "guid": "32769"
-            },
-            {
-              "name": "EnterTubeCorner",
-              "className": "Part",
-              "guid": "32770"
-            },
-            {
-              "name": "Main",
-              "className": "Part",
-              "guid": "32756"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32758"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32759"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32760"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32761"
-            },
-            {
-              "name": "Ring",
-              "className": "Part",
-              "guid": "32762"
-            },
-            {
-              "name": "StopCorner",
-              "className": "Part",
-              "guid": "32773"
-            },
-            {
-              "name": "StopCorner",
-              "className": "Part",
-              "guid": "32774"
-            },
-            {
-              "name": "Stopper",
-              "className": "Part",
-              "guid": "32771"
-            },
-            {
-              "name": "StopRing",
-              "className": "Part",
-              "guid": "32772"
-            },
-            {
-              "name": "Transfer",
-              "className": "Part",
-              "guid": "32752"
-            },
-            {
-              "name": "TransferTop",
-              "className": "Part",
-              "guid": "32753"
-            },
-            {
-              "name": "TransferTube",
-              "className": "Part",
-              "guid": "32757"
-            },
-            {
-              "name": "TransferTubeCover",
-              "className": "Part",
-              "guid": "32765"
-            },
-            {
-              "name": "TransferTubeCover",
-              "className": "Part",
-              "guid": "32766"
-            },
-            {
-              "name": "TransferWedge",
-              "className": "Part",
-              "guid": "32754"
-            },
-            {
-              "name": "TransferWedge",
-              "className": "Part",
-              "guid": "32755"
             }
           ]
         },

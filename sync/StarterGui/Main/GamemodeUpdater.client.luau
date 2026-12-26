@@ -998,8 +998,11 @@ function trackObstacle(inst, key)
 	
 	local pPart = inst.PrimaryPart
 	local wPart = uiBank.Indicator:Clone()
+	local prompt = uiBank.Prompt:Clone()
+	prompt.Parent = pPart
 	wPart.Parent = inst:WaitForChild("WarnPart")
 	table.insert(cInstances, wPart)
+	table.insert(cInstances, prompt)
 	local pulse = {
 		ts:Create(wPart:WaitForChild("Squares"):WaitForChild("DangerOutline"), infoPulse, {
 			Size = UDim2.new(1, 0, 1, 0)
@@ -1073,7 +1076,7 @@ function trackObstacle(inst, key)
 		end
 		
 		trackedOs[inst] = ((state ~= "Idle") and true or nil)
-		inst.PrimaryPart.Prompt.Enabled = (state ~= "Idle")
+		prompt.Enabled = (state ~= "Idle")
 		
 		if lastState ~= "Idle" and state == "Idle" then
 			wPart.Squares.PressOutline.Visible = true
