@@ -258,7 +258,13 @@ const classes = {
 	},
 	Server = {
 		Capstone = true,
+		DamageRate = false,
+		Damage = 60,
+		ActiveDrain = 0,
 
+		WarnTime = 0,
+		ActiveTime = 7.5,
+		Tool = "Hammer"
 	},
 	ReacOpsHQ = {
 		Capstone = true,

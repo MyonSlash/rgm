@@ -1097,8 +1097,8 @@ function trackObstacle(inst, key)
 			else
 				toolType = pPart:GetAttribute("Tool") or "Saw"
 			end
-			pPart.Prompt.KeyboardKeyCode = Enum.KeyCode:FromName(keybinds[toolType])
-			wPart.Bind.Text = uis:GetStringForKeyCode(pPart.Prompt.KeyboardKeyCode, Enum.KeyCodeStringFormat.Abbreviated)
+			prompt.KeyboardKeyCode = Enum.KeyCode:FromName(keybinds[toolType])
+			wPart.Bind.Text = uis:GetStringForKeyCode(prompt.KeyboardKeyCode, Enum.KeyCodeStringFormat.Abbreviated)
 			-- Set images
 			for i, v in ipairs(wPart.Squares:GetChildren()) do
 				if v:IsA("ImageLabel") and images[pPart:GetAttribute("Tool")] then
@@ -1149,15 +1149,15 @@ function trackObstacle(inst, key)
 		end
 	end
 	
-	table.insert(oConnections, pPart:WaitForChild("Prompt").PromptShown:Connect(function()
+	table.insert(oConnections, prompt.PromptShown:Connect(function()
 		promptChange(true)
 	end))
-	table.insert(oConnections, pPart:WaitForChild("Prompt").PromptHidden:Connect(function()
+	table.insert(oConnections, prompt.PromptHidden:Connect(function()
 		promptChange(false)
 	end))
 	
 	table.insert(oConnections, pPart:GetAttributeChangedSignal("State"):Connect(stateChange))
-	table.insert(oConnections, pPart:WaitForChild("Prompt").Triggered:Connect(function()
+	table.insert(oConnections, prompt.Triggered:Connect(function()
 		input(inst)
 	end))
 

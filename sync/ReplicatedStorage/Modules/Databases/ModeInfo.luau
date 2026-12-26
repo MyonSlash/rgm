@@ -254,6 +254,7 @@ local gamemodes = {
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.7,
 			},
 			{
 				Goal = 2,
@@ -262,6 +263,7 @@ local gamemodes = {
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.8,
 			},
 			{
 				Goal = 3,
@@ -270,6 +272,7 @@ local gamemodes = {
 				LevelStop = true, -- Must gain power thru action to advance
 
 				PowerGen = 0.01, -- By default, w/o extra from you
+				RPMultiplier = 0.9,
 			},
 			{
 				Goal = 4,
