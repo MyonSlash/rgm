@@ -75,6 +75,8 @@ for i, region in ipairs(Vector3Bounds) do
 	), 4, Enum.Material.Air)
 end
 
+game.Workspace:WaitForChild("Baseplate"):Destroy()
+
 function setupGlobals()
 	log("Init", "Setting up collision groups", nil)
 
