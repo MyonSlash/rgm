@@ -38,6 +38,7 @@ local initValues = {
 	{Name = "RankPoints", Value = 0, Type = "NumberValue"},
 	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"},
 	{Name = "InRun", Value = false, Type = "BoolValue"},
+	{Name = "AcceptingDuels", Value = false, Type = "BoolValue"},
 	
 	{Name = "ChainFrom", Value = "", Type = "StringValue"},
 	{Name = "ChainTo", Value = "", Type = "StringValue"},

@@ -2081,6 +2081,23 @@
                   "guid": "34213"
                 }
               ]
+            },
+            {
+              "name": "Versus",
+              "className": "Folder",
+              "guid": "1715865",
+              "children": [
+                {
+                  "name": "DuelRequest",
+                  "className": "RemoteEvent",
+                  "guid": "1715919"
+                },
+                {
+                  "name": "Started",
+                  "className": "RemoteEvent",
+                  "guid": "1715966"
+                }
+              ]
             }
           ]
         },
@@ -4287,6 +4304,11 @@
               "guid": "1713700",
               "children": [
                 {
+                  "name": "CurrentMode",
+                  "className": "TextLabel",
+                  "guid": "1713710"
+                },
+                {
                   "name": "DisplayName",
                   "className": "TextLabel",
                   "guid": "1713706"
@@ -4344,11 +4366,6 @@
                   "name": "Username",
                   "className": "TextLabel",
                   "guid": "1713707"
-                },
-                {
-                  "name": "Username",
-                  "className": "TextLabel",
-                  "guid": "1713710"
                 }
               ]
             },
@@ -4726,6 +4743,24 @@
           "guid": "17756",
           "filePaths": [
             "sync/ServerScriptService/Scorer.luau"
+          ]
+        },
+        {
+          "name": "VersusManager",
+          "className": "Script",
+          "guid": "1715723",
+          "filePaths": [
+            "sync/ServerScriptService/VersusManager.server.luau"
+          ],
+          "children": [
+            {
+              "name": "Duel",
+              "className": "ModuleScript",
+              "guid": "1715792",
+              "filePaths": [
+                "sync/ServerScriptService/VersusManager/Duel.luau"
+              ]
+            }
           ]
         }
       ]
@@ -27277,6 +27312,11 @@
                   "name": "ShowTutorial",
                   "className": "RemoteFunction",
                   "guid": "34222"
+                },
+                {
+                  "name": "ToggleVersus",
+                  "className": "RemoteEvent",
+                  "guid": "1714986"
                 }
               ]
             },
@@ -27921,7 +27961,7 @@
                       ]
                     },
                     {
-                      "name": "ScrollingFrame",
+                      "name": "List",
                       "className": "ScrollingFrame",
                       "guid": "1711832",
                       "children": [
@@ -27934,6 +27974,40 @@
                           "name": "UIPadding",
                           "className": "UIPadding",
                           "guid": "1712707"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Toggle",
+                      "className": "TextButton",
+                      "guid": "1714274",
+                      "children": [
+                        {
+                          "name": "Frame",
+                          "className": "Frame",
+                          "guid": "1714445",
+                          "children": [
+                            {
+                              "name": "Check",
+                              "className": "ImageLabel",
+                              "guid": "1714553"
+                            },
+                            {
+                              "name": "X",
+                              "className": "ImageLabel",
+                              "guid": "1715341"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "TextLabel",
+                          "className": "TextLabel",
+                          "guid": "1714277"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "1714392"
                         }
                       ]
                     }

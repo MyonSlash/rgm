@@ -205,6 +205,9 @@ end)
 gui.MainMenu.Content.Options.Back.Activated:Connect(function()
 	tween(gui.MainMenu, gui.Title, UDim2.fromScale(1, 0))
 end)
+gui.MainMenu.Content.Options.Versus.Activated:Connect(function()
+	tween(gui.MainMenu, gui.Versus, UDim2.fromScale(-1, 0))
+end)
 gui.MainMenu.Content.Options.Settings.Activated:Connect(function()
 	plr.PlayerGui.Menus.Settings.Tween.TweenIn:Fire()
 end)
@@ -215,6 +218,14 @@ end)
 gui.ModeSelect.Content.Back.Activated:Connect(function()
 	tween(gui.ModeSelect, gui.MainMenu, UDim2.fromScale(1, 0))
 	mainMenu()
+end)
+
+gui.Versus.Content.Back.Activated:Connect(function()
+	tween(gui.Versus, gui.MainMenu, UDim2.fromScale(1, 0))
+	mainMenu()
+end)
+gui.Versus.Content.Toggle.Activated:Connect(function()
+	script.Parent.DataUpdate.ToggleVersus:FireServer()
 end)
 
 -- Populations (mode info, etc)
@@ -287,3 +298,18 @@ end
 events.OnUpdateClient.OnClientEvent:Connect(dataUpdate)
 
 dataUpdate(nil, {Lamps = lamps})
+
+function onVSPlayer(ch)
+	if ch.ClassName ~= "Frame" then
+		return
+	end
+	
+	ch.Request.Activated:Connect(function()
+		rStorage.Events.Versus.DuelRequest:FireServer(ch.Name)
+	end)
+end
+
+for _, ch in ipairs(gui.Versus.Content.List:GetChildren()) do
+	onVSPlayer(ch)
+end
+gui.Versus.Content.List.ChildAdded:Connect(onVSPlayer)

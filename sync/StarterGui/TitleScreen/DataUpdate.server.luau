@@ -9,12 +9,15 @@ local Modes = require(rStorage.Modules.Databases.ModeInfo):GetModes()
 local Ranks = require(rStorage.Modules.RankHandler):GetOrderedRanks()
 local UnorderedRanks = require(rStorage.Modules.RankHandler):GetRanks()
 local util = require(rStorage.Modules.Utility)
+local uiBank = rStorage.UIDatabase
+
+local link = require(game:GetService("ServerScriptService").Scorer):GetLink()
 
 -- Objects/storage
 local plr = script.Parent.Parent.Parent
+local vsMenu = script.Parent.Versus.Content
 local records = {}
-local lr = 0 -- Capped LR
-local ulr = 0 -- Uncapped LR
+local ranks = {}
 
 local license = script.Parent:WaitForChild("MainMenu"):WaitForChild("Content"):WaitForChild("License")
 
@@ -33,33 +36,33 @@ for ID, modeInfo in pairs(Modes) do
 end
 
 function onUpdate(p, k)
-	if p ~= plr then
-		return -- Wrong player
-	end
 	if k ~= nil and k ~= "Records" and k ~= "LicensedRank" and k ~= "UncappedLicensedRank" then
 		return -- Not the correct key
 	end
 	
-	records = DSHandler:GetValue(plr, "Records")
-	script.Parent.TitleManager.RecordUpdate:FireClient(plr, records)
-	
-	lr = DSHandler:GetValue(plr, "LicensedRank")
-	ulr = DSHandler:GetValue(plr, "UncappedLicensedRank")
-	
-	for ID, list in pairs(records) do
-		if license.Modes:FindFirstChild(ID) == nil then
-			continue
-		end
-		if #list <= 0 or not list[1].Rank then -- No rank
-			license.Modes[ID].Value.Text = "-"
-			continue
-		end
-		if Modes[ID].License <= 0 then
-			continue
-		end
+	if p == plr then -- You-specifics
+		records = DSHandler:GetValue(plr, "Records")
+		script.Parent.TitleManager.RecordUpdate:FireClient(plr, records)
 		
-		license.Modes[ID].Value.Text = UnorderedRanks[list[1].Rank] and UnorderedRanks[list[1].Rank].Symbol or list[1].Rank
+		for ID, list in pairs(records) do
+			if license.Modes:FindFirstChild(ID) == nil then
+				continue
+			end
+			if #list <= 0 or not list[1].Rank then -- No rank
+				license.Modes[ID].Value.Text = "-"
+				continue
+			end
+			if Modes[ID].License <= 0 then
+				continue
+			end
+			
+			license.Modes[ID].Value.Text = UnorderedRanks[list[1].Rank] and UnorderedRanks[list[1].Rank].Symbol or list[1].Rank
+		end
 	end
+	
+	
+	local lr = DSHandler:GetValue(plr, "LicensedRank")
+	local ulr = DSHandler:GetValue(plr, "UncappedLicensedRank")
 	
 	local actualOrder = Ranks[#Ranks]
 	for key, info in ipairs(Ranks) do
@@ -69,15 +72,18 @@ function onUpdate(p, k)
 		end
 	end
 	if actualOrder then
-		license.Rank.Text = actualOrder.Symbol or actualOrder.Name
+		ranks[p] = actualOrder.Symbol or actualOrder.Name
 	else
-		license.Rank.Text = "-"
+		ranks[p] = "-"
 	end
 	
-	script.Parent.MainMenu.Content.Options.Tests.Visible = (lr >= 26)
+	if p == plr then
+		script.Parent.MainMenu.Content.Options.Tests.Visible = (lr >= 26)
+	elseif vsMenu.List:FindFirstChild(p.Name) then
+		vsMenu.List[p.Name].Rank.Text = ranks[p]
+	end
 end
 DataEvent.Event:Connect(onUpdate)
-onUpdate(plr)
 
 function showTut(plr)
 	return util.ShouldShowTutorial(
@@ -89,3 +95,62 @@ end
 script.ShowTutorial.OnServerInvoke = showTut
 
 -- Versus Handling
+function onPlayer(p)
+	if p == plr then return end -- don't show yourself :skull:
+	
+	local clone = uiBank.PlayerTemplate:Clone()
+	clone.Name = p.Name
+	clone.Username.Text = p.Name
+	clone.DisplayName.Text = p.DisplayName
+	clone.Snapshot.Image = Players:GetUserThumbnailAsync(p.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size180x180)
+	clone.Parent = vsMenu.List
+	
+	local function runUpdate()
+		clone.Request.Visible = not p.InRun.Value
+		clone.InRun.Text = p.InRun.Value and "In A Run" or "Available"
+		if p.InRun.Value then
+			if link[p] then
+				clone.CurrentMode.Text = "Playing "..link[p].Gamemode:upper()
+			else
+				clone.CurrentMode.Text = "Dueling someone"
+			end
+		else
+			clone.CurrentMode.Text = "Open to duel requests!"
+		end
+	end
+	local function acceptUpdate()
+		clone.Overlay.Visible = not p.AcceptingDuels.Value
+		clone.Interactable = p.AcceptingDuels.Value
+	end
+	
+	p:WaitForChild("InRun").Changed:Connect(runUpdate)
+	p:WaitForChild("AcceptingDuels").Changed:Connect(acceptUpdate)
+	
+	runUpdate()
+	acceptUpdate()
+end
+
+for _, p in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayer, p)
+	onUpdate(p)
+end
+Players.PlayerAdded:Connect(onPlayer)
+
+Players.PlayerRemoving:Connect(function(p)
+	ranks[p] = nil
+	if vsMenu.List:FindFirstChild(p.Name) then
+		vsMenu.List[p.Name]:Destroy()
+	end
+end)
+
+function toggle(p)
+	if p:FindFirstChild("AcceptingDuels") then
+		p.AcceptingDuels.Value = not p.AcceptingDuels.Value
+	end
+	
+	vsMenu.Toggle.Frame.Check.Visible = plr.AcceptingDuels.Value
+	vsMenu.Toggle.Frame.X.Visible = not plr.AcceptingDuels.Value
+	vsMenu.Toggle.Frame.BackgroundColor3 = plr.AcceptingDuels.Value and Color3.fromRGB(100, 255, 100)
+		or Color3.fromRGB(255, 100, 100)
+end
+script.ToggleVersus.OnServerEvent:Connect(toggle)
