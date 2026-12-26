@@ -83,6 +83,10 @@ Some of the first 20 hours was building the walls, floors, and ceilings of the f
 The file "first20HoursCommitMessages.md" contains a list of "commit messages" for those first 20 hours. (WIP)
 Alternatively, check the branch "first-20-hours-versions" for a view of the source code during those commits. It has retroactively timestamped commits showing what happened during those hours.
 **These commits DO NOT HAVE DESCRIPTIONS!** Go to **first20HoursCommitMessages.md** to see the descriptions!
+### Place Creation Date
+The place shows its creation date on Roblox as 12/7/2025.
+However, this is because it was pretty much just a baseplate and the main UI until I heard about Taiyaki, and that gave me an excuse to actually do this project.
+I can show version history on demand for this place.
 
 ### Irregular Time Distribution
 Furthermore, Hackatime would often not count full minutes during the process of placing all of the hazards and lights around the facility. However, it would often overcount full minutes when designing more detailed models.

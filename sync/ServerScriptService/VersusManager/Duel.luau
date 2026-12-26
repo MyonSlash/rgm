@@ -37,7 +37,7 @@ function Tracker:Finalize(culprit)
 	local clone = util.deepClone(self)
 	clone.Running = nil
 	clone.Garbage = nil
-	clone.Intensities = nil
+	clone.Intensity = nil
 	clone.Integrity = nil
 	clone.Connections = nil
 	clone.Handler = nil
@@ -77,10 +77,14 @@ function Tracker:StartRound()
 		[self.Player1] = 100,
 		[self.Player2] = 100
 	}
-	self.Integrity = {
+	self.Intensity = {
 		[self.Player1] = 100,
 		[self.Player2] = 100
 	}
+	self.RoundStats[self.Round] = {
+		GarbageSent = {},
+	}
+	self.RoundTime = 0
 	
 	local startTime = game.Workspace:GetServerTimeNow() + 3
 	rStorage.Events.Gamemodes.Scene:FireClient(self.Player1, "VSRoundStart", startTime)
@@ -104,7 +108,7 @@ function Tracker:AwardPoint(plr)
 	-- Store stats for the point
 	self.RoundStats[self.Round].Time = self.RoundTime
 	self.RoundStats[self.Round].Integrity = table.clone(self.Integrity)
-	self.RoundStats[self.Round].Intensities = table.clone(self.Intensities)
+	self.RoundStats[self.Round].Intensity = table.clone(self.Intensity)
 	
 	task.wait(7) -- Wait for cutscene
 	
@@ -205,7 +209,7 @@ function Tracker.new(p1, p2)
 		p1 = {},
 		p2 = {}
 	}
-	self.Intensities = {
+	self.Intensity = {
 		p1 = 0,
 		p2 = 0,
 	}
