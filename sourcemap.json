@@ -110217,6 +110217,25 @@
           ]
         },
         {
+          "name": "Light",
+          "className": "Model",
+          "guid": "693245",
+          "children": [
+            {
+              "name": "Light",
+              "className": "Part",
+              "guid": "693247",
+              "children": [
+                {
+                  "name": "SurfaceLight",
+                  "className": "SurfaceLight",
+                  "guid": "694698"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "LocationSigns",
           "className": "Folder",
           "guid": "13890",
@@ -135187,6 +135206,221 @@
               "name": "Truss",
               "className": "TrussPart",
               "guid": "37067"
+            }
+          ]
+        },
+        {
+          "name": "Server",
+          "className": "Model",
+          "guid": "695337",
+          "children": [
+            {
+              "name": "Laptop",
+              "className": "Model",
+              "guid": "710185",
+              "children": [
+                {
+                  "name": "Base",
+                  "className": "Part",
+                  "guid": "708983"
+                },
+                {
+                  "name": "Connector",
+                  "className": "Part",
+                  "guid": "717582"
+                },
+                {
+                  "name": "Connector",
+                  "className": "Part",
+                  "guid": "718471"
+                },
+                {
+                  "name": "Corner",
+                  "className": "Part",
+                  "guid": "711336"
+                },
+                {
+                  "name": "Hinge",
+                  "className": "Part",
+                  "guid": "713805"
+                },
+                {
+                  "name": "Keyboard",
+                  "className": "Part",
+                  "guid": "721359",
+                  "children": [
+                    {
+                      "name": "Decal",
+                      "className": "Decal",
+                      "guid": "722874"
+                    }
+                  ]
+                },
+                {
+                  "name": "Screen",
+                  "className": "Part",
+                  "guid": "715021",
+                  "children": [
+                    {
+                      "name": "BallOS",
+                      "className": "SurfaceGui",
+                      "guid": "729955",
+                      "children": [
+                        {
+                          "name": "KernelPanic",
+                          "className": "Frame",
+                          "guid": "740511",
+                          "children": [
+                            {
+                              "name": "BG",
+                              "className": "ImageLabel",
+                              "guid": "741037"
+                            },
+                            {
+                              "name": "Content",
+                              "className": "Frame",
+                              "guid": "741095",
+                              "children": [
+                                {
+                                  "name": "Error",
+                                  "className": "TextLabel",
+                                  "guid": "740512"
+                                },
+                                {
+                                  "name": "UIListLayout",
+                                  "className": "UIListLayout",
+                                  "guid": "741149"
+                                },
+                                {
+                                  "name": "Value",
+                                  "className": "TextLabel",
+                                  "guid": "740656"
+                                },
+                                {
+                                  "name": "Value",
+                                  "className": "TextLabel",
+                                  "guid": "741255"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Surface",
+                  "className": "UnionOperation",
+                  "guid": "727954"
+                },
+                {
+                  "name": "Touchpad",
+                  "className": "Part",
+                  "guid": "725303"
+                }
+              ]
+            },
+            {
+              "name": "Pole",
+              "className": "Part",
+              "guid": "692240"
+            },
+            {
+              "name": "Pole",
+              "className": "Part",
+              "guid": "696597"
+            },
+            {
+              "name": "Pole",
+              "className": "Part",
+              "guid": "696766"
+            },
+            {
+              "name": "Pole",
+              "className": "Part",
+              "guid": "696767"
+            },
+            {
+              "name": "PostIt",
+              "className": "Part",
+              "guid": "699603",
+              "children": [
+                {
+                  "name": "SurfaceGui",
+                  "className": "SurfaceGui",
+                  "guid": "700978",
+                  "children": [
+                    {
+                      "name": "Heading",
+                      "className": "Frame",
+                      "guid": "702681",
+                      "children": [
+                        {
+                          "name": "CompanyName",
+                          "className": "TextLabel",
+                          "guid": "701181"
+                        },
+                        {
+                          "name": "Date",
+                          "className": "TextLabel",
+                          "guid": "703386"
+                        },
+                        {
+                          "name": "Title",
+                          "className": "TextLabel",
+                          "guid": "703214"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Text1",
+                      "className": "TextLabel",
+                      "guid": "703402"
+                    },
+                    {
+                      "name": "Text2",
+                      "className": "TextLabel",
+                      "guid": "704260"
+                    },
+                    {
+                      "name": "Text3",
+                      "className": "TextLabel",
+                      "guid": "704480"
+                    },
+                    {
+                      "name": "Text3",
+                      "className": "TextLabel",
+                      "guid": "704484"
+                    },
+                    {
+                      "name": "Text4",
+                      "className": "TextLabel",
+                      "guid": "704488"
+                    },
+                    {
+                      "name": "UIListLayout",
+                      "className": "UIListLayout",
+                      "guid": "702740"
+                    },
+                    {
+                      "name": "UIPadding",
+                      "className": "UIPadding",
+                      "guid": "701527"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Stand",
+              "className": "Part",
+              "guid": "697085"
+            },
+            {
+              "name": "WarnPart",
+              "className": "Part",
+              "guid": "707281"
             }
           ]
         },
