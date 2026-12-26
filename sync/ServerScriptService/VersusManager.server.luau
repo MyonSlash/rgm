@@ -16,6 +16,12 @@ local requests = {
 
 -- Main "functionality"
 function request(sender, receiver)
+	receiver = game.Players:FindFirstChild(receiver)
+	if receiver == nil then
+		rStorage.Events.Popup:InvokeClient(sender, "yo", "Your opponent disappeared on you...???")
+		return
+	end
+	
 	if requests[sender] ~= nil then
 		if requests[sender] ~= receiver.Name then
 			rStorage.Events.Popup:InvokeClient(sender, "yo", "You've already asked them to duel. Slow down.")
@@ -45,7 +51,7 @@ function request(sender, receiver)
 	local origin = os.clock()
 	local response = nil
 	local asyncRes = task.spawn(function()
-		response = rStorage.Events.Popup:InvokeClient(receiver, "Challenge incoming!", sender.Name.." has challenged you to a duel! Do you accept?", {"Yes", "No"}, nil, nil, true)
+		response = rStorage.Events.Popup:InvokeClient(receiver, "Challenge incoming!", sender.Name.." has challenged you to a duel! Do you accept?", {"Yes", "No"}, nil, nil, true, 30)
 		if response == nil then
 			response = "No"
 		end
@@ -56,10 +62,22 @@ function request(sender, receiver)
 	
 	if response == "Yes" then
 		-- DUEL
-		manager.Start(sender, receiver)
+		local res = manager.Start(sender, receiver)
+		if res == false then
+			task.spawn(function()
+				rStorage.Events.Popup:InvokeClient(receiver, "Huh.", "Something went wrong in that duel request with "..sender.Name..". Try again.", nil, nil, true)
+				rStorage.Events.Popup:InvokeClient(sender, "Huh.", "Something went wrong in that duel request with "..receiver.Name..". Try again.", nil, nil, true)
+			end)
+		end
 	end
 	
 	requests[sender] = nil
 end
 
 vEvents.DuelRequest.OnServerEvent:Connect(request)
+
+function onRemoving(plr)
+	manager.Cancel(plr)
+	requests[plr] = nil
+end
+game:GetService("Players").PlayerRemoving:Connect(onRemoving)

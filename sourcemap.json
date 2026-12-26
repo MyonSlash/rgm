@@ -23344,12 +23344,7 @@
               "guid": "14958",
               "children": [
                 {
-                  "name": "ImageLabel",
-                  "className": "ImageLabel",
-                  "guid": "15245"
-                },
-                {
-                  "name": "Queue",
+                  "name": "Enemies",
                   "className": "Frame",
                   "guid": "14959",
                   "children": [
@@ -23374,6 +23369,11 @@
                       "guid": "37305"
                     }
                   ]
+                },
+                {
+                  "name": "ImageLabel",
+                  "className": "ImageLabel",
+                  "guid": "15245"
                 },
                 {
                   "name": "TextLabel",
