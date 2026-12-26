@@ -26,23 +26,6 @@ Tracker.__index = Tracker -- Ensures this is a metatable
 local trackers = {} -- everyone's shi hide
 local cache = {} -- last finished runs
 
--- Helpers
-local function deepClone(original)
-	-- Define the new table for the copy
-	local clone = table.clone(original)
-
-	-- Loop through the original table to check for table values
-	-- If a table is found as a value, deep clone it to the key (index)
-	for key, value in original do
-		if type(value) == "table" then
-			clone[key] = deepClone(value)
-		end
-	end
-
-	-- Return the finalized copy of the deep cloned table
-	return clone
-end
-
 -- Main
 function Tracker.new(plr, gamemode)
 	local self = setmetatable({}, Tracker)
@@ -680,7 +663,7 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 
 	-- Add the score to the player's recent bests.
 	self.Handler = nil
-	local clone = deepClone(self)
+	local clone = util.deepClone(self)
 	clone.Info = nil
 	clone.Sections = nil
 	clone.Preferences = nil
@@ -696,7 +679,7 @@ function Tracker:Finalize(options) -- Ends everything and finalizes the player's
 	-- Submit
 	cache[self.Player] = clone
 	local success, result = pcall(function()
-		return RecordHandler.SubmitScore(self.Player, deepClone(clone))
+		return RecordHandler.SubmitScore(self.Player, util.deepClone(clone))
 	end)
 	if not success then
 		warn(result)
@@ -726,6 +709,9 @@ function module.StartRun(plr: Instance, gamemode, ...)
 	end
 	if ModeInfo:GetMode(gamemode) == nil then
 		return -- Not valid gamemode
+	end
+	if plr:FindFirstChild("InRun") and plr.InRun.Value then
+		return -- Already in a run
 	end
 	
 	trackers[plr] = Tracker.new(plr, gamemode, ...)

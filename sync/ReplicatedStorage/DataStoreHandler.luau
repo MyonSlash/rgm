@@ -222,20 +222,6 @@ local settingDescs = {
 	ShowKeybinds = "Shows the non-obvious keybinds you have set for gameplay actions."
 }
 
--- Utility methods
-function deepClone(original)
-	if type(original) ~= "table" then return original end
-	local clone = table.clone(original)
-	local mt = getmetatable(original)
-	if mt then setmetatable(clone, mt) end
-	for key, value in original do
-		if type(value) == "table" then
-			clone[key] = deepClone(value)
-		end
-	end
-	return clone
-end
-
 -- Populate the lamps & records
 for id, info in pairs(gamemodeInfo:GetModes()) do
 	if info.Unlisted then continue end
@@ -249,7 +235,7 @@ end
 -- returned as-is, since table.clone would throw on them.
 function cloneTemplate(value)
 	if type(value) == "table" then
-		return deepClone(value)
+		return util.deepClone(value)
 	end
 	return value
 end
@@ -257,7 +243,7 @@ end
 function serialize(data) -- Instance -> Table
 	if typeof(data) == "table" then
 		local origin = getmetatable(data)
-		data = deepClone(data) -- Prevents destruction
+		data = util.deepClone(data) -- Prevents destruction
 		if origin then
 			setmetatable(data, origin)
 		end
@@ -299,7 +285,7 @@ function module:GetTemplate(key)
 	if templates[key] ~= nil then
 		return cloneTemplate(templates[key])
 	elseif key == nil then -- Return the entire profile template.
-		return deepClone(templates)
+		return util.deepClone(templates)
 	end
 end
 
@@ -726,13 +712,13 @@ end
 function module:GetDirectData(plr, key)
 	if key then
 		return withLock(plr, key, "get", function()
-			return deepClone(Profiles[plr].Data[key])
+			return util.deepClone(Profiles[plr].Data[key])
 		end)
 	else
 		repeat
 			task.wait()
 		until threads[plr.Name]["Count"] == 0
-		return deepClone(Profiles[plr].Data)
+		return util.deepClone(Profiles[plr].Data)
 	end
 end
 
@@ -767,7 +753,7 @@ local function resolveParent(root, key, tablekey)
 		local target = tablekey[i]
 		template = if type(template) == "table" then template[target] else nil
 		if pointer[target] == nil then
-			pointer[target] = deepClone(template)
+			pointer[target] = util.deepClone(template)
 		end
 		pointer = pointer[target]
 	end
@@ -784,7 +770,7 @@ function module.SetValue(plr, key, value)
 		if table.find(serialized, key) then
 			value = serialize(value, key)
 		elseif type(value) == "table" then
-			value = deepClone(value)
+			value = util.deepClone(value)
 		end
 
 		if type(templates[key]) == "table" then -- Automatic SetTable integration
@@ -815,10 +801,10 @@ function module.UpdateValue(plr, key, updateFunc)
 		local profile = Profiles[plr].Data
 
 		-- updateFunc gets a copy, so an error can't leave partial changes in the save
-		local current = deepClone(profile[key])
+		local current = util.deepClone(profile[key])
 		local result = updateFunc(current) or current
 		if type(result) == "table" and result ~= current and not table.find(serialized, key) then
-			result = deepClone(result) -- Don't store a table the caller still holds
+			result = util.deepClone(result) -- Don't store a table the caller still holds
 		end
 		profile[key] = result
 		if table.find(serialized, key) then
@@ -847,7 +833,7 @@ function module:GetValue(plr, key)
 		if profile[key] == nil then
 			profile[key] = cloneTemplate(templates[key])
 		end
-		return deepClone(profile[key])
+		return util.deepClone(profile[key])
 	end)
 end
 
@@ -863,7 +849,7 @@ function module.SetTableValue(plr, key, tablekey, value)
 		if table.find(serialized, key) then
 			value = serialize(value, key)
 		elseif type(value) == "table" then
-			value = deepClone(value)
+			value = util.deepClone(value)
 		end
 
 		if profile[key] == nil then
@@ -931,25 +917,25 @@ function module.UpdateTableValue(plr, key, tablekey, updateFunc)
 			local lastKey = tablekey[#tablekey]
 			
 			-- updateFunc gets a copy, so an error can't leave partial changes in the save
-			local current = deepClone(parent[lastKey])
+			local current = util.deepClone(parent[lastKey])
 			local result = updateFunc(current)
 			
 			if table.find(serialized, key) then
 				result = serialize(result, key)
 			elseif type(result) == "table" and result ~= current then
-				result = deepClone(result) -- Don't store a table the caller still holds
+				result = util.deepClone(result) -- Don't store a table the caller still holds
 			end
 			pointer = result
 			parent[lastKey] = pointer
 		else
 			-- Normal search.
-			local current = deepClone(profile[key][tablekey])
+			local current = util.deepClone(profile[key][tablekey])
 			local result = updateFunc(current)
 			
 			if table.find(serialized, key) then
 				result = serialize(result, key)
 			elseif type(result) == "table" and result ~= current then
-				result = deepClone(result) -- Don't store a table the caller still holds
+				result = util.deepClone(result) -- Don't store a table the caller still holds
 			end
 			profile[key][tablekey] = result
 		end
@@ -999,9 +985,9 @@ function module:GetTableValue(plr, key, tablekey)
 					break
 				end
 			end
-			return deepClone(pointer)
+			return util.deepClone(pointer)
 		else
-			return deepClone(profile[key][tablekey])
+			return util.deepClone(profile[key][tablekey])
 		end
 	end)
 end
@@ -1269,9 +1255,9 @@ messagingService:SubscribeAsync("Records", updateCaches)
 function module:GetRecords(modeName)
 	return recordWithLock("get", function()
 		if modeName == nil then
-			return deepClone(modeRecords)
+			return util.deepClone(modeRecords)
 		end
-		return deepClone(modeRecords[modeName] or {})
+		return util.deepClone(modeRecords[modeName] or {})
 	end)
 end
 
@@ -1319,7 +1305,7 @@ function module.SetWorldRecord(modeName, obj)
 		local saveInStudio = sStorage:FindFirstChild("SaveInStudio")
 		if game:GetService("RunService"):IsStudio() and (saveInStudio == nil or saveInStudio.Value == false) then -- Save to mock data
 			-- Copy first, so an error in update can't leave the cache half-changed
-			modeRecords = update(deepClone(modeRecords))
+			modeRecords = update(util.deepClone(modeRecords))
 			success = true
 		else
 			for i = 1, 15 do

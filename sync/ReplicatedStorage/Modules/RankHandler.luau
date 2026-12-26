@@ -70,21 +70,6 @@ for i, v in pairs(ranks) do
 	end
 end
 
--- Helpers
-function deepClone(v)
-	if type(v) ~= "table" then return v end
-	
-	local nTab = {}
-	for i, val in pairs(v) do
-		if type(val) == "table" then
-			nTab[i] = deepClone(val)
-		else
-			nTab[i] = val
-		end
-	end
-	return nTab
-end
-
 function module:GetRanks(key)
 	return key and ranks[key] or ranks
 end
@@ -139,7 +124,7 @@ function module:GenerateRecord(info, placement)
 	end
 
 	-- actually do stuff now
-	local actualTable = deepClone(info)
+	local actualTable = util.deepClone(info)
 	actualTable.Rank = ranks[info.Rank] and ranks[info.Rank].Symbol or info.Rank
 	if not ranks[info.Rank] then
 		warn("Unknown rank: "..tostring(info.Rank))
@@ -181,7 +166,7 @@ function module:GetRankList(mode)
 	local modeInfo = modes[mode]
 	if modeInfo == nil then return {} end
 	
-	local fullList = deepClone(modeInfo.Ranks)
+	local fullList = util.deepClone(modeInfo.Ranks)
 	
 	if type(fullList) ~= "table" or #fullList <= 0 then
 		-- Fill in default ranks

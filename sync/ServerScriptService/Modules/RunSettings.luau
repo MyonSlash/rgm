@@ -2,6 +2,7 @@ local module = {}
 
 local Players = game:GetService("Players")
 local TPService = game:GetService("TeleportService")
+local util = require(game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Utility"))
 
 local schema = {
 	AutoCrash = {},
@@ -14,25 +15,8 @@ local validation = {
 
 local choices = {} -- Actual players' choices
 
-function deepClone(origin)
-	if type(origin) ~= "table" then
-		return origin
-	end
-	local newTable = {}
-	
-	for i, v in pairs(origin) do
-		if type(v) == "table" then
-			newTable[i] = deepClone(v)
-		else
-			newTable[i] = v
-		end
-	end
-	
-	return newTable
-end
-
 function module:GetSchema()
-	return deepClone(schema)
+	return util.deepClone(schema)
 end
 
 if not game:GetService("RunService"):IsServer() then

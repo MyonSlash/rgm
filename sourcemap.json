@@ -2093,6 +2093,16 @@
                   "guid": "1715919"
                 },
                 {
+                  "name": "Finished",
+                  "className": "RemoteEvent",
+                  "guid": "1718700"
+                },
+                {
+                  "name": "PointScored",
+                  "className": "RemoteEvent",
+                  "guid": "1718702"
+                },
+                {
                   "name": "Started",
                   "className": "RemoteEvent",
                   "guid": "1715966"

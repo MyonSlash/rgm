@@ -104,6 +104,19 @@ function module.formatTime(val)
 	return tostring(mins)..":"..tostring(secs).."."..mString
 end
 
+function module.deepClone(original)
+	if type(original) ~= "table" then return original end
+	local clone = table.clone(original)
+	local mt = getmetatable(original)
+	if mt then setmetatable(clone, mt) end
+	for key, value in original do
+		if type(value) == "table" then
+			clone[key] = module.deepClone(value)
+		end
+	end
+	return clone
+end
+
 function module.skibidiShuffle(original)
 	local copy = table.clone(original)
 	local ret = {}

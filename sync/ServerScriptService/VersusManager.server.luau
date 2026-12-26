@@ -23,7 +23,7 @@ function request(sender, receiver)
 	end
 	
 	if requests[sender] ~= nil then
-		if requests[sender] ~= receiver.Name then
+		if requests[sender] == receiver.Name then
 			rStorage.Events.Popup:InvokeClient(sender, "yo", "You've already asked them to duel. Slow down.")
 		else
 			rStorage.Events.Popup:InvokeClient(sender, "yo", "You're already asking to duel "..requests[sender]..".")
@@ -58,7 +58,7 @@ function request(sender, receiver)
 	end)
 	repeat
 		task.wait()
-	until response ~= nil or sender.InRun.Value or receiver.InRun.Value or not sender.AcceptingDuels.Value or not receiver.AcceptingDuels.Value
+	until response ~= nil or sender.InRun.Value or receiver.InRun.Value or not sender.AcceptingDuels.Value or not receiver.AcceptingDuels.Value or sender.Parent == nil or receiver.Parent == nil
 	
 	if response == "Yes" then
 		-- DUEL
@@ -81,3 +81,7 @@ function onRemoving(plr)
 	requests[plr] = nil
 end
 game:GetService("Players").PlayerRemoving:Connect(onRemoving)
+
+rStorage.Events.Gamemodes.QuitRequest.OnServerEvent:Connect(function(plr)
+	onRemoving(plr)
+end)
