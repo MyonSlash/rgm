@@ -131,9 +131,6 @@ const edges = {
 	EdgeZ = {"EdgeZ"}, -- StorageA - MiningOps
 	EdgeAA = {"StoToETS", "ETS", "TurbToETS"},
 }
-const roomWeights = {
-	
-}
 
 const classes = {
 	-- [ClassName] = {Warning, Active}
@@ -312,7 +309,11 @@ function module.Initiate(facility)
 	local lastUsedUp = {}
 	local cancelRequests = {}
 	
+	local antiweights = {} -- How many times you've visited or come from a room, keyed antiweights[plr][room] = count
+	local antiScaleFactor = 1/4 -- Every antiweight multiplies actual weight by this much (expon.)
+	
 	local fPack = require(script.Parent):Get(facility)
+	local RNG = Random.new()
 	
 	local SUSpicion = {}
 	
@@ -421,6 +422,12 @@ function module.Initiate(facility)
 		if override ~= nil and type(override) ~= "table" then
 			override = {tostring(override)}
 		end
+		if antiweights[plr] == nil then -- Initiate antiweights
+			antiweights[plr] = {}
+			for room, _ in pairs(matrix) do
+				antiweights[plr][room] = 0
+			end
+		end
 		
 		local success, res = pcall(function()
 			chaining[plr] = true
@@ -432,7 +439,7 @@ function module.Initiate(facility)
 			end
 
 			local usedUp = {} -- Do not repeat segments
-			local sequence = {} -- Sequence of edges
+			local sequence = {} -- Sequence of rooms
 			local triggers = {} -- Groups to trigger, in order.
 			for i = 1, length do -- Length is CONTINUOUS.
 				-- Current = the VERTEX
@@ -493,17 +500,35 @@ function module.Initiate(facility)
 				
 				local sumOfWeights = 0
 				local index = math.random(1, #finalSet) -- Fallback
-				local probabilities = {} -- Stored weights per 
+				local weights = {} -- Stored weights per 
 				
 				--[[
 				Do a weighted pick among the new possibilities.
 				]]
-				for room, path in pairs(finalSet) do -- Sum up, and...
-					sumOfWeights += roomWeights[room] or 1
+				for num, room in pairs(finalSet) do -- Sum up, and...
+					sumOfWeights += antiScaleFactor^antiweights[plr][room]
+					weights[num] = antiScaleFactor^antiweights[plr][room]
+				end
+				--[[
+				How do I even explain this?
+				It's like cutting a striped vegetable,
+				each stripe represents a room and its width is the room's weight
+				And once your selection is inside a stripe instead of in front of it
+				(relative to the end of the stripe you just cut)
+				That's your room???
+				]]
+				local selection = RNG:NextNumber() * sumOfWeights
+				for num, val in pairs(weights) do
+					if val > selection then -- Within
+						index = num
+						break
+					end
+					
+					selection -= val
 				end
 				
 				-- Fallback ensures there IS a target. This is safe.
-				sequence[i] = finalSet[index]
+				sequence[i] = finalSet[index] -- Selected room
 				triggers[i] = edges[current[finalSet[index]]]
 				for _, subSegment in ipairs(edges[current[finalSet[index]]]) do
 					table.insert(usedUp, subSegment)
@@ -595,9 +620,19 @@ function module.Initiate(facility)
 			end
 
 			if remaining == 0 then
+				-- Add antiweight to room you came from
+				antiweights[plr][chains[plr]] += 1
+				
+				-- NOW set the new chain status
 				chains[plr] = sequence[#sequence]
 				plr.ChainFrom.Value = chains[plr]
 				lastUsedUp[plr] = usedUp
+				
+				-- Add antiweight to every room visited this chain, except the last
+				-- That gets added when you add the antiweight to where you came from
+				for i = 1, #sequence do
+					antiweights[plr][sequence[i]] += 1
+				end
 			else
 				plr.ChainFrom.Value = ""
 				plr.ChainTo.Value = ""
@@ -634,6 +669,16 @@ function module.Initiate(facility)
 					task.wait()
 				until remaining == 0 or cancelRequests[plr]
 				retState.ToggleMultiple(pool, false)
+			end
+			
+			-- If you have visited EVERY room, clear antiweights
+			local lowest = math.huge -- Find the lowest # of antiweights on a room
+			for _, val in pairs(antiweights[plr]) do
+				lowest = math.min(lowest, val)
+			end
+			-- Remove that lowest # of antiweights from every room; new lowest antiweight = 0 afterward
+			for room, _ in pairs(antiweights[plr]) do
+				antiweights[plr][room] -= lowest -- Could be 0
 			end
 		end)
 		
@@ -717,6 +762,11 @@ function module.Initiate(facility)
 					cancelRequests[v] = nil
 					chains[v] = nil
 					lastUsedUp[v] = {}
+					if antiweights[v] then
+						for room, _ in pairs(antiweights[v]) do
+							antiweights[v][room] = 0
+						end
+					end
 					
 					v.ChainFrom.Value = ""
 					v.ChainTo.Value = ""
@@ -790,6 +840,7 @@ function module.Initiate(facility)
 		chaining[plr] = nil
 		cancelRequests[plr] = nil
 		lastUsedUp[plr] = nil
+		antiweights[plr] = nil
 	end))
 	
 	-- After the player leaves
