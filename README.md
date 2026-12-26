@@ -46,7 +46,7 @@ local tempTweens = {
 ## asset reuse notice
 The following was reused from an older project. Some AI code (<5%) was mixed in during that older project. Collaborators on the older project were contacted for permission to use the assets they worked on, if any.
 Copypasting these in did not count any Hackatime minutes, as far as I know. 10 seconds each, at most.
-These were later modified to add features and values relevant to this game. Modifications were what took quite a bit of time, as 
+These were later modified to add features and values relevant to this game. Modifications were what took 99% of the time spent in Hackatime on these scripts.
 - All of CharacterHandler
 - ReplicatedStorage.DataStoreHandler
 - ValueInit and CharInitiation and CollectionsHandler in ServerScriptService.Globals
