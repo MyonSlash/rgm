@@ -72,7 +72,7 @@ local keys = {
 	"PendingRecords",
 	"LicensedRank",
 	"UncappedLicensedRank",
-	"LastLogin"
+	"LastLogin",
 }
 
 local tablekeys = {
@@ -152,8 +152,22 @@ local templates: {[string]: any} = {
 	},
 	Badges = {
 		Main = {
-			["Run While You Can"] = false,
+			
 		},
+		Speed = {
+			["First Strides"] = false,
+			["Stride By Stride"] = false,
+			["Again And Again I Stride"] = false,
+			["LUDICROUS SPEED"] = false,
+			["Hit And Run"] = false,
+			["Hit And Bolt"] = false,
+			["Hit And Fly"] = false,
+		},
+	},
+	MasterTests = {
+		["Master"] = false,
+		["International Master"] = false,
+		["Grandmaster"] = false,
 	},
 	PendingRecords = {},
 }

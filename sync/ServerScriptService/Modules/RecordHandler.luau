@@ -45,11 +45,7 @@ function module.CalcLicensedRank(plr)
 	
 	-- TODO: Master Test cap
 	local cap = 32
-	local dummyValues = { -- This would read off actual Datastore
-		["Master"] = false,
-		["International Master"] = false,
-		["Grandmaster"] = false
-	}
+	local dummyValues = DSHandler:GetValue(plr, "MasterTests")
 	for i, v in pairs(dummyValues) do
 		-- Convert Master Test info to a cap
 		if v == false then -- Capped at min(current cap, new cap)

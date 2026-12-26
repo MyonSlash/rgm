@@ -4282,6 +4282,77 @@
               ]
             },
             {
+              "name": "PlayerTemplate",
+              "className": "Frame",
+              "guid": "1713700",
+              "children": [
+                {
+                  "name": "DisplayName",
+                  "className": "TextLabel",
+                  "guid": "1713706"
+                },
+                {
+                  "name": "InRun",
+                  "className": "TextLabel",
+                  "guid": "1713709"
+                },
+                {
+                  "name": "Overlay",
+                  "className": "Frame",
+                  "guid": "1713702",
+                  "children": [
+                    {
+                      "name": "Notice",
+                      "className": "TextLabel",
+                      "guid": "1713711"
+                    }
+                  ]
+                },
+                {
+                  "name": "Rank",
+                  "className": "TextLabel",
+                  "guid": "1713708"
+                },
+                {
+                  "name": "RankBG",
+                  "className": "Frame",
+                  "guid": "1713701"
+                },
+                {
+                  "name": "Request",
+                  "className": "ImageButton",
+                  "guid": "1713703",
+                  "children": [
+                    {
+                      "name": "Icon",
+                      "className": "ImageLabel",
+                      "guid": "1713705"
+                    }
+                  ]
+                },
+                {
+                  "name": "Snapshot",
+                  "className": "ImageLabel",
+                  "guid": "1713704"
+                },
+                {
+                  "name": "UIStroke",
+                  "className": "UIStroke",
+                  "guid": "1713713"
+                },
+                {
+                  "name": "Username",
+                  "className": "TextLabel",
+                  "guid": "1713707"
+                },
+                {
+                  "name": "Username",
+                  "className": "TextLabel",
+                  "guid": "1713710"
+                }
+              ]
+            },
+            {
               "name": "PosIndicator",
               "className": "BillboardGui",
               "guid": "13272",
@@ -27222,6 +27293,11 @@
                     {
                       "name": "UIGradient",
                       "className": "UIGradient",
+                      "guid": "1711386"
+                    },
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
                       "guid": "37249"
                     }
                   ]
@@ -27235,6 +27311,11 @@
                       "name": "Blurb",
                       "className": "TextLabel",
                       "guid": "36897"
+                    },
+                    {
+                      "name": "ImageLabel",
+                      "className": "ImageLabel",
+                      "guid": "1710240"
                     },
                     {
                       "name": "License",
@@ -27274,9 +27355,9 @@
                           "guid": "15255"
                         },
                         {
-                          "name": "ImageLabel",
-                          "className": "ImageLabel",
-                          "guid": "15254"
+                          "name": "ImageButton",
+                          "className": "ImageButton",
+                          "guid": "1709820"
                         },
                         {
                           "name": "Modes",
@@ -27311,6 +27392,11 @@
                           "guid": "36895"
                         }
                       ]
+                    },
+                    {
+                      "name": "Note",
+                      "className": "TextLabel",
+                      "guid": "1710231"
                     },
                     {
                       "name": "Options",
@@ -27397,6 +27483,11 @@
                             {
                               "name": "UIPadding",
                               "className": "UIPadding",
+                              "guid": "1711047"
+                            },
+                            {
+                              "name": "UIPadding",
+                              "className": "UIPadding",
                               "guid": "37408"
                             }
                           ]
@@ -27405,6 +27496,11 @@
                           "name": "UIListLayout",
                           "className": "UIListLayout",
                           "guid": "37327"
+                        },
+                        {
+                          "name": "Versus",
+                          "className": "TextButton",
+                          "guid": "1711046"
                         }
                       ]
                     },
@@ -27429,6 +27525,18 @@
                       "name": "UIGradient",
                       "className": "UIGradient",
                       "guid": "37250"
+                    }
+                  ]
+                },
+                {
+                  "name": "TopVig",
+                  "className": "Frame",
+                  "guid": "1711387",
+                  "children": [
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "1711388"
                     }
                   ]
                 }
@@ -27727,6 +27835,109 @@
                   "name": "Start",
                   "className": "BindableEvent",
                   "guid": "13292"
+                }
+              ]
+            },
+            {
+              "name": "Versus",
+              "className": "Frame",
+              "guid": "1711384",
+              "children": [
+                {
+                  "name": "BottomVig",
+                  "className": "Frame",
+                  "guid": "1711385"
+                },
+                {
+                  "name": "Content",
+                  "className": "Frame",
+                  "guid": "1711466",
+                  "children": [
+                    {
+                      "name": "Info",
+                      "className": "ImageLabel",
+                      "guid": "1712096",
+                      "children": [
+                        {
+                          "name": "Heading",
+                          "className": "TextLabel",
+                          "guid": "1712273"
+                        },
+                        {
+                          "name": "Heading1",
+                          "className": "TextLabel",
+                          "guid": "1712283"
+                        },
+                        {
+                          "name": "Heading2",
+                          "className": "TextLabel",
+                          "guid": "1712383"
+                        },
+                        {
+                          "name": "Heading3",
+                          "className": "TextLabel",
+                          "guid": "1712380"
+                        },
+                        {
+                          "name": "Image1",
+                          "className": "ImageLabel",
+                          "guid": "1712292"
+                        },
+                        {
+                          "name": "Image2",
+                          "className": "ImageLabel",
+                          "guid": "1712375"
+                        },
+                        {
+                          "name": "Image3",
+                          "className": "ImageLabel",
+                          "guid": "1712377"
+                        },
+                        {
+                          "name": "Text1",
+                          "className": "TextLabel",
+                          "guid": "1712373"
+                        },
+                        {
+                          "name": "Text2",
+                          "className": "TextLabel",
+                          "guid": "1712386"
+                        },
+                        {
+                          "name": "Text3",
+                          "className": "TextLabel",
+                          "guid": "1712379"
+                        },
+                        {
+                          "name": "UIPadding",
+                          "className": "UIPadding",
+                          "guid": "1712042"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "1712028"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ScrollingFrame",
+                      "className": "ScrollingFrame",
+                      "guid": "1711832",
+                      "children": [
+                        {
+                          "name": "UIListLayout",
+                          "className": "UIListLayout",
+                          "guid": "1711888"
+                        },
+                        {
+                          "name": "UIPadding",
+                          "className": "UIPadding",
+                          "guid": "1712707"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }

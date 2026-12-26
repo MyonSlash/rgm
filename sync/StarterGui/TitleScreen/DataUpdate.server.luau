@@ -1,5 +1,6 @@
 -- Services
 const rStorage = game:GetService("ReplicatedStorage")
+const Players = game:GetService("Players")
 const DataEvent = rStorage.Events.Datastore.OnUpdate
 
 -- Modules
@@ -72,6 +73,8 @@ function onUpdate(p, k)
 	else
 		license.Rank.Text = "-"
 	end
+	
+	script.Parent.MainMenu.Content.Options.Tests.Visible = (lr >= 26)
 end
 DataEvent.Event:Connect(onUpdate)
 onUpdate(plr)
@@ -84,3 +87,5 @@ function showTut(plr)
 end
 
 script.ShowTutorial.OnServerInvoke = showTut
+
+-- Versus Handling
