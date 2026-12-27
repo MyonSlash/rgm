@@ -981,7 +981,7 @@ function versusUpdate(inst)
 	-- Points
 	if runStats.Score then
 		for p, value in pairs(runStats.Score) do
-			if p == plr then
+			if p == plr.Name then
 				inst.Points.Player.Text = tostring(value)
 			else
 				inst.Points.Opp.Text = tostring(value)
@@ -1304,7 +1304,7 @@ plr:WaitForChild("ChainFrom"):GetPropertyChangedSignal("Value"):Connect(updateTo
 plr:WaitForChild("ChainTo"):GetPropertyChangedSignal("Value"):Connect(updateToFroms)
 
 function tickUpdate(dt)
-	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil then
+	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil or runStats == {} then
 		frame.Alarms.Abnormal:Stop()
 		frame.Alarms.High:Stop()
 		frame.Alarms.Critical:Stop()
@@ -1331,7 +1331,7 @@ function tickUpdate(dt)
 	-- Recheck GUIs
 	for name, list in pairs(cached) do
 		for gui, _ in pairs(list) do
-			if name ~= "Versus" and runInfo == nil then continue end
+			if name ~= "Versus" and name ~= "Integrity" and runInfo == nil then continue end
 			
 			updateBinds[name](gui)
 		end

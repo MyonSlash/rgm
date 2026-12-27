@@ -37,7 +37,10 @@ const IntensityCurve = {
 
 -- Tracker-specific stuff
 function Tracker:Finalize(culprit)
+	if not self.Active then return end
+	
 	self.Running = false
+	self.Active = false
 	
 	if culprit then
 		if culprit == self.Player1 then
@@ -85,6 +88,7 @@ end
 
 function Tracker:StartRound()
 	-- Reload both characters
+	if not self.Active then return end
 	if self.Player1 then
 		self.Player1:LoadCharacterAsync()
 	else -- p1 ragequit
@@ -162,6 +166,8 @@ end
 
 function Tracker:AwardPoint(plr)
 	if self.Score[plr] == nil then return end
+	if not self.Active then return end
+	if not self.Running then return end
 	
 	self.Running = false
 	
@@ -204,6 +210,7 @@ function Tracker:AwardPoint(plr)
 	vEvents.PointScored:FireClient(self.Player2, plr)
 	task.wait(7) -- Wait for cutscene
 	
+	if not self.Active then return end
 	self.Round += 1
 	self:StartRound()
 	
@@ -256,7 +263,7 @@ function Tracker:Start()
 		for _, plr in ipairs({self.Player1, self.Player2}) do
 			if plr then
 				updateStates[plr] = {
-					Integrity = plr.Surge.Value / 300,
+					Integrity = plr.Surge.Value / 300 * dt,
 				}
 				
 				-- Update intensity curve
@@ -273,7 +280,7 @@ function Tracker:Start()
 				end
 				
 				-- Update actual integrity
-				self.Integrity[plr] += (updateStates[plr].Integrity) * dt
+				self.Integrity[plr] += (updateStates[plr].Integrity)
 				
 				-- Resolve garbage
 				
@@ -352,13 +359,19 @@ function Tracker:Start()
 		local opponent = (p == self.Player1 and self.Player2) or self.Player1
 		self:AwardPoint(opponent)
 	end
-	local function onChar(char)
+	local function onChar(p, char)
 		if char == nil then return end
 		
-		table.insert(self.Connections, char.Humanoid.Died:Connect(onDeath))
+		table.insert(self.Connections, char.Humanoid.Died:Connect(function()
+			onDeath(p)
+		end))
 	end
-	table.insert(self.Connections, self.Player1.CharacterAdded:Connect(onChar))
-	table.insert(self.Connections, self.Player2.CharacterAdded:Connect(onChar))
+	table.insert(self.Connections, self.Player1.CharacterAdded:Connect(function(char)
+		onChar(self.Player1, char)
+	end))
+	table.insert(self.Connections, self.Player2.CharacterAdded:Connect(function(char)
+		onChar(self.Player2, char)
+	end))
 	
 	onChar(self.Player1.Character)
 	onChar(self.Player2.Character)
@@ -381,11 +394,13 @@ function Tracker.new(p1, p2)
 	self.Round = 1
 	self.FirstTo = 3
 	self.Running = false
+	self.Active = true
 	
 	self.Winner = nil
 	
 	-- Both players are sent to P1's facility, so...
 	self.Facility = p1.Facility.Value
+	p2.Facility.Value = self.Facility
 	self.Handler = Handler.Initiate(self.Facility)
 	
 	-- Stats
