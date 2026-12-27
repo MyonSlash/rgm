@@ -767,7 +767,9 @@ function module.Initiate(facility)
 		
 		local triggers = {}
 		for _, edge in ipairs(currEdges[plr] or {}) do
-			table.insert(triggers, currEdges)
+			for _, subEdge in ipairs(edge) do
+				table.insert(triggers, subEdge)
+			end
 		end
 		local pInfo = {
 			Previous = plr.ChainFrom.Value,

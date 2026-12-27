@@ -147,4 +147,65 @@ function module.ShouldShowTutorial(lastTime, license)
 	return ((diff / 60 / 60 / 24) > license)
 end
 
+const GarbageTable = {
+	-- limit is per group
+	{Name = "Generic", Value = 1},
+	{Name = "Rusher", Value = 3},
+	{Name = "Sniper", Value = 5, Limit = 1},
+	{Name = "Tank", Value = 8, RoundTime = 30, Limit = 1},
+	{Name = "Sapper", Value = 15, RoundTime = 60, Limit = 1},
+}
+function module.enemySpawns(amt, extraStats)
+	--[[
+	Enemies spawn by total Garbage count.
+	You must add at least 1 Count to add to pending Garbage.
+	Enemies will only spawn in groups of 3 or fewer.
+	Enemies' values can only be 1/2 of the group's total value, or fewer.
+	So in effect, maximum group size is 30 Garbage.
+	(Sapper + Tank + Sniper + 2x Generic)
+	]]
+	if type(extraStats) == nil then
+		extraStats = {}
+	end
+	local counts = {}
+	local spawns = {}
+
+	for i = 1, 3 do
+		local chosen = nil
+		for index, info in ipairs(GarbageTable) do
+			if info.RoundTime and extraStats and extraStats.RoundTime < info.RoundTime then
+				chosen = GarbageTable[index - 1]
+				break
+			end
+			if info.Limit and counts[info.Name] and counts[info.Name] >= info.Limit then
+				chosen = GarbageTable[index - 1]
+				break
+			end
+			if info.Value > amt then
+				chosen = GarbageTable[index - 1]
+				break
+			end
+			
+			if index == #GarbageTable and info.Value <= amt then
+				chosen = info
+				break
+			end
+		end
+		if chosen == nil then
+			break
+		end
+
+		counts[chosen.Name] = (counts[chosen.Name] or 0) + 1
+		amt -= chosen.Value
+		table.insert(spawns, chosen.Name)
+
+		if amt <= 0 then
+			break -- All done!
+		end
+	end
+
+	-- Cost
+	return spawns, amt
+end
+
 return module

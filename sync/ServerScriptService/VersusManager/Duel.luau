@@ -31,67 +31,7 @@ const IntensityCurve = {
 		return math.clamp(value * 0.1 + 0.5, 0.5, 1)
 	end,
 }
-const GarbageTable = {
-	-- limit is per group
-	{Name = "Generic", Value = 1},
-	{Name = "Rusher", Value = 3},
-	{Name = "Sniper", Value = 5, Limit = 1},
-	{Name = "Tank", Value = 8, RoundTime = 30, Limit = 1},
-	{Name = "Sapper", Value = 15, RoundTime = 60, Limit = 1},
-}
-const maxGroup = 30
 const garbageCutoff = 0.5 -- A group 0.5 seconds away from being sent cannot get more
-
--- Helper
-function enemySpawns(amt, extraStats)
-	--[[
-	Enemies spawn by total Garbage count.
-	You must add at least 1 Count to add to pending Garbage.
-	Enemies will only spawn in groups of 3 or fewer.
-	Enemies' values can only be 1/2 of the group's total value, or fewer.
-	So in effect, maximum group size is 30 Garbage.
-	(Sapper + Tank + Sniper + 2x Generic)
-	]]
-	if type(extraStats) == nil then
-		extraStats = {}
-	end
-	local counts = {}
-	local spawns = {}
-	
-	amt = math.min(amt, maxGroup)
-	
-	for i = 1, 3 do
-		local chosen = nil
-		for index, info in ipairs(GarbageTable) do
-			if info.RoundTime and extraStats and extraStats.RoundTime < info.RoundTime then
-				chosen = GarbageTable[index - 1]
-				break
-			end
-			if info.Limit and counts[info.Name] and counts[info.Name] >= info.Limit then
-				chosen = GarbageTable[index - 1]
-				break
-			end
-			if info.Value > amt then
-				chosen = GarbageTable[index - 1]
-				break
-			end
-		end
-		if chosen == nil then
-			break
-		end
-		
-		counts[chosen.Name] = (counts[chosen.Name] or 0) + 1
-		amt -= chosen.Value
-		table.insert(spawns, chosen.Name)
-		
-		if amt <= 0 then
-			break -- All done!
-		end
-	end
-	
-	-- Cost
-	return spawns, amt
-end
 
 -- Tracker-specific stuff
 function Tracker:Finalize(culprit)
@@ -178,6 +118,10 @@ function Tracker:StartRound()
 			[self.Player1] = 0,
 			[self.Player2] = 0,
 		}
+	}
+	self.Garbage = {
+		[self.Player1] = {},
+		[self.Player2] = {}
 	}
 	self.RoundTime = 0
 	
@@ -317,6 +261,7 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 	local gst = game.Workspace:GetServerTimeNow()
 	
 	-- Try to cancel your pending garbage first.
+	local cancelledGroups = {}
 	for i, group in ipairs(self.Garbage[sender]) do
 		if group.Sent == false then
 			-- You can cancel multiple groups at once
@@ -325,16 +270,29 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 			val -= cancelAmt
 			cancelled += cancelAmt
 			
-			if group.Value <= 0 then
-				table.remove(self.Garbage[sender], i)
+			if val <= 0 then -- Nothing left to cancel
+				if group.Value < 1 then -- I know, sketchy solution because it's duplicated 5 lines after this
+					table.insert(cancelledGroups, i)
+				end
 				break
 			end
+			if group.Value < 1 then
+				table.insert(cancelledGroups, i)
+			end
 		end
+	end
+	for i = 0, #cancelledGroups - 1 do -- Intentional, because table.remove shifts everything down
+		table.remove(self.Garbage[sender], cancelledGroups[i + 1] - i)
 	end
 	
 	-- And THEN, if you have ANYTHING LEFT, send to your opponent.
 	for i, group in ipairs(self.Garbage[target]) do
 		if group.SendTime - gst >= garbageCutoff then
+			if group.Value < 1 and group.Value + val >= 1 then
+				-- Small groups only go active once reaching 1.
+				group.Origin = gst
+				group.SendTime = gst + 4
+			end
 			group.Value += val
 			sent += val
 			break
@@ -343,7 +301,7 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 	if val > 0 and sent <= 0 then -- Create a new group
 		table.insert(self.Garbage[target], {
 			Origin = gst,
-			SendTime = gst + 4, -- TODO: tune margin time
+			SendTime = val >= 1 and (gst + 4) or math.huge, -- TODO: tune margin time
 			Sent = false,
 			Value = val
 		})
@@ -414,6 +372,7 @@ function Tracker:Start()
 			if plr then
 				updateStates[plr] = {
 					Integrity = plr.Surge.Value / 300 * dt,
+					Intensity = 0.02 * dt,
 				}
 				
 				-- Update intensity curve
@@ -430,6 +389,7 @@ function Tracker:Start()
 				
 				-- Update actual integrity
 				self.Integrity[plr] += (updateStates[plr].Integrity)
+				self.Intensity[plr] += (updateStates[plr].Intensity)
 				
 				-- No plans for beyond 1v1, so no techdebt here
 				local opponent = (plr == self.Player1 and self.Player2) or self.Player1
@@ -514,9 +474,19 @@ function Tracker:Start()
 		table.insert(self.Connections, plr.ChainTo:GetPropertyChangedSignal("Value"):Connect(function()
 			-- Resolves garbage
 			if self.Running == false then return end
-			if self.Garbage[plr][1] == nil then return end -- Nothing to resolve
-			if self.Garbage[plr][1].SendTime > game.Workspace:GetServerTimeNow() then return end -- Not ready
-
+			
+			-- Find the next unsent, ready group to send
+			local group = nil
+			for _, candidate in ipairs(self.Garbage[plr]) do
+				if candidate.SendTime > game.Workspace:GetServerTimeNow() then continue end
+				if candidate.Sent then continue end
+				if candidate.Value < 1 then continue end -- Don't even know how this would happen
+				
+				group = candidate -- You might have 2 groups resolve simultaneously
+				break
+			end
+			if group == nil then return end
+			
 			-- Find spawn points for garbage
 			local triggers = self.Handler.ObstacleManager:GetPlayerInfo(plr, "Triggers")
 			local spawnPoints = {}
@@ -527,17 +497,20 @@ function Tracker:Start()
 					end
 				end
 			end
-			if spawnPoints == nil then return end
+			if #spawnPoints == 0 then return end
 
 			-- Spawn groups
 			local count = 0
-			while self.Garbage[plr][1].Value > 0 do
-				local enemiesToSpawn, amt = enemySpawns(self.Garbage[plr][1].Value, {RoundTime = self.RoundTime})
+			group.Sent = true
+			while self.Running and group.Value >= 1 do
+				local enemiesToSpawn, amt = util.enemySpawns(group.Value, {RoundTime = self.RoundTime})
+				if #enemiesToSpawn == 0 then break end -- Something errored or the while check didn't run, failsafe
+				
 				for _, name in ipairs(enemiesToSpawn) do
 					self.Handler.EnemyManager.Spawn(spawnPoints[count % #spawnPoints + 1], plr, name)
 					count += 1
 				end
-				self.Garbage[plr][1].Value -= amt
+				group.Value = amt
 				gEvents.ReliableUpdateData:FireClient(plr, {
 					Garbage = self.Garbage,
 					Origin = game.Workspace:GetServerTimeNow(),
@@ -545,12 +518,16 @@ function Tracker:Start()
 				})
 				task.wait(0.5)
 			end
+			local ind = table.find(self.Garbage[plr], group)
+			if ind then -- Next group!
+				table.remove(self.Garbage[plr], ind)
+			end
 		end))
 		table.insert(self.Connections, plr.CharacterAdded:Connect(function(char)
 			onChar(plr, char)
 		end))
 		
-		onChar(plr.Character)
+		onChar(plr, plr.Character)
 	end
 end
 
