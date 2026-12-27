@@ -2,6 +2,7 @@
 local rStorage = game:GetService("ReplicatedStorage")
 local events = rStorage:WaitForChild("Events")
 local gEvents = events:WaitForChild("Gamemodes")
+local vEvents = events:WaitForChild("Versus")
 local cService = game:GetService("CollectionService")
 local ts = game:GetService("TweenService")
 local uis = game:GetService("UserInputService")
@@ -829,6 +830,24 @@ function reset(gamemode, id)
 end
 gEvents:WaitForChild("ModeStarted").OnClientEvent:Connect(reset)
 
+function vsReset(id)
+	currentStart = id
+	runStats = {}
+	reconstructedTiming = {}
+	reconstructedTime = 0
+	latest = 0
+	
+	runInfo = nil
+	
+	popups.Hint.Visible = false
+	popups.SplitTime.Visible = false
+	popups.Clear.Visible = false
+
+	db = false
+	lastStep = 0
+end
+vEvents:WaitForChild("Started").OnClientEvent:Connect(vsReset)
+
 -- GUI specific functionality
 function mainUpdate(inst)
 	-- Integrity update
@@ -927,10 +946,15 @@ function integUpdate(inst)
 	inst.Critical.BackgroundTransparency = (runStats.Integrity < 10) and 0 or 0.75
 end
 
+function versusUpdate(inst)
+	
+end
+
 const updateBinds = {
 	Grading = mainUpdate,
 	Splits = splitUpdate,
-	Integrity = integUpdate
+	Integrity = integUpdate,
+	Versus = versusUpdate
 }
 
 function onRunGUI(gui)

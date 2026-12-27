@@ -3,6 +3,7 @@ local module = {}
 -- Services
 const rStorage = game:GetService("ReplicatedStorage")
 const vEvents = rStorage.Events.Versus
+const gEvents = rStorage.Events.Gamemodes
 const Handler = require(game:GetService("ServerScriptService").FacilityPack)
 const util = require(game:GetService("ReplicatedStorage").Modules.Utility)
 
@@ -86,9 +87,24 @@ function Tracker:StartRound()
 	}
 	self.RoundTime = 0
 	
+	-- Disable movements
 	local startTime = game.Workspace:GetServerTimeNow() + 3
-	rStorage.Events.Gamemodes.Scene:FireClient(self.Player1, "VSRoundStart", startTime)
-	rStorage.Events.Gamemodes.Scene:FireClient(self.Player2, "VSRoundStart", startTime)
+	for _, plr in ipairs({self.Player1, self.Player2}) do
+		task.spawn(function()
+			local char = plr.Character or plr.CharacterAdded:Wait()
+			if char then
+				char:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Busy")
+				char.CharacterHandler.StateManager.SetState:Fire("Busy")
+				repeat
+					task.wait()
+				until
+				char.CharacterHandler.StateManager.SetLastIdle:Fire("Busy")
+				char.CharacterHandler.StateManager.SetState:Fire("Idle")
+			end
+		end)
+	end
+	vEvents.RoundStart:FireClient(self.Player1, startTime)
+	vEvents.RoundStart:FireClient(self.Player2, startTime)
 	task.wait(3)
 	self.Running = true
 end
@@ -105,11 +121,34 @@ function Tracker:AwardPoint(plr)
 		self.Finalize()
 	end
 	
+	self.Handler.EnemyManager:Reset()
+	self.Handler.ObstacleManager:Reset()
+	
 	-- Store stats for the point
 	self.RoundStats[self.Round].Time = self.RoundTime
 	self.RoundStats[self.Round].Integrity = table.clone(self.Integrity)
 	self.RoundStats[self.Round].Intensity = table.clone(self.Intensity)
 	
+	-- Point update
+	-- remember: THIS FIRES BEFORE THE POINTSCORED
+	for _, plr in ipairs({self.Player1, self.Player2}) do
+		local opponent = (plr == self.Player1 and self.Player2) or self.Player1
+		gEvents.UpdateData:FireClient(plr, {
+			Opponent = {
+				Integrity = self.Integrity[opponent],
+			},
+			Score = self.Score,
+			FirstTo = self.FirstTo,
+			Round = self.Round,
+			Integrity = self.Integrity[plr],
+			RoundTime = self.RoundTime, -- so far placeholder
+			Origin = game.Workspace:GetServerTimeNow(),
+			ID = self.StartTime
+		})
+	end
+	
+	vEvents.PointScored:FireClient(self.Player1, plr)
+	vEvents.PointScored:FireClient(self.Player2, plr)
 	task.wait(7) -- Wait for cutscene
 	
 	self.Round += 1
@@ -123,8 +162,30 @@ function Tracker:Start()
 	self.Player1.InRun.Value = true
 	self.Player2.InRun.Value = true
 	
-	-- Intro sequence
+	self.StartTime = game.Workspace:GetServerTimeNow()
+	vEvents.Started:FireClient(self.Player1, self.StartTime)
+	vEvents.Started:FireClient(self.Player2, self.StartTime)
 	
+	-- Initial update
+	for _, plr in ipairs({self.Player1, self.Player2}) do
+		local opponent = (plr == self.Player1 and self.Player2) or self.Player1
+		gEvents.UpdateData:FireClient(plr, {
+			Opponent = {
+				Integrity = self.Integrity[opponent],
+			},
+			Score = self.Score,
+			FirstTo = self.FirstTo,
+			Round = self.Round,
+			Integrity = self.Integrity[plr],
+			RoundTime = self.RoundTime, -- so far placeholder
+			Origin = game.Workspace:GetServerTimeNow(),
+			ID = self.StartTime
+		})
+	end
+	
+	-- Intro sequence
+	task.wait(10)
+	Tracker:StartRound()
 	
 	-- Main functionality
 	local function update(dt)
@@ -134,16 +195,37 @@ function Tracker:Start()
 		self.Handler.EnemyManager.Update(dt)
 		local obstacleStats = self.Handler.ObstacleManager.Update(dt)
 		
+		self.RoundTime += dt
+		
 		local updateStates = {}
 		for _, plr in ipairs({self.Player1, self.Player2}) do
 			if plr then
 				updateStates[plr] = {
-					Integrity = 1,
+					Integrity = plr.Surge.Value / 300,
 				}
 				
 				if obstacleStats[plr.UserId] then
 					updateStates[plr].Integrity -= obstacleStats[plr.UserId].Damage or 0
 				end
+				
+				-- Update actual integrity
+				self.Integrity[plr] -= updateStates[plr].Integrity
+				
+				-- Resolve garbage
+				
+				
+				-- No plans for beyond 1v1, so no techdebt here
+				local opponent = (plr == self.Player1 and self.Player2) or self.Player1
+				gEvents.UpdateData:FireClient(plr, {
+					Opponent = {
+						Integrity = self.Integrity[opponent],
+					},
+					Score = self.Score,
+					Integrity = self.Integrity[plr],
+					RoundTime = self.RoundTime, -- so far placeholder
+					Origin = game.Workspace:GetServerTimeNow(),
+					ID = self.StartTime
+				})
 			end
 		end
 	end
@@ -160,8 +242,17 @@ function Tracker:Start()
 			values = util.BaseValues.Capstone
 		end
 		
+		local opponent = (p == self.Player1 and self.Player2) or self.Player1
+		-- Send intensity garbage
+		self.Intensity[opponent] += values.Power
+		
 		-- Send garbage (WIP)
 		
+		gEvents.UpdateData:FireClient(opponent, {
+			Garbage = self.Garbage,
+			Origin = game.Workspace:GetServerTimeNow(),
+			ID = self.StartTime
+		})
 	end
 	table.insert(self.Connections, self.Facility.Events.ObstacleClear.Event:Connect(onClear))
 
@@ -173,8 +264,17 @@ function Tracker:Start()
 		local class = inst:GetAttribute("MobClass")
 		local values = util.EnemyValues[class] or util.EnemyValues.Generic
 		
+		local opponent = (p == self.Player1 and self.Player2) or self.Player1
+		-- Send intensity garbage
+		self.Intensity[opponent] += values.Power
+
 		-- Send garbage (WIP)
 		
+		gEvents.UpdateData:FireClient(opponent, {
+			Garbage = self.Garbage,
+			Origin = game.Workspace:GetServerTimeNow(),
+			ID = self.StartTime
+		})
 	end
 	table.insert(self.Connections, self.Facility.Events.EnemyClear.Event:Connect(onKnockout))
 end
