@@ -104,15 +104,19 @@ local infoPulse = TweenInfo.new(0.5, Enum.EasingStyle.Cubic, Enum.EasingDirectio
 local tweens = {
 	UI = {
 		In = {
-			Grading = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0)}),
 			Info = ts:Create(frame.Info, infoIn, {AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 20, 1, -20)}),
 			Intensity = ts:Create(frame.Intensity, infoIn, {AnchorPoint = Vector2.new(0.5, 1)}),
 			IntensityWarn = ts:Create(frame.Intensity.Warning, infoIn, {AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -20, 1, -20)}),
 			IntensityBG = ts:Create(frame.Intensity.Background, infoIn, {AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -15, 1, -10)}),
 			Surge = ts:Create(frame.Surge, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 0.5, 0)})
 		},
+		ConditionalIn = {
+			Grading = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0)}),
+			Versus = ts:Create(frame.Versus, infoIn, {AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0)}),
+		},
 		Out = {
 			Grading = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.05, 0)}),
+			Versus = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.05, 0)}),
 			Info = ts:Create(frame.Info, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(0, -20, 1, 20)}),
 			Intensity = ts:Create(frame.Intensity, infoIn, {AnchorPoint = Vector2.new(0.5, 0)}),
 			IntensityWarn = ts:Create(frame.Intensity.Warning, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 1, 20)}),
@@ -322,7 +326,7 @@ function split(thisInfo)
 	end
 end
 
-function ready(startTime, gamemode)
+function ready(startTime, gamemode, isVersus)
 	startTime = startTime or game.Workspace:GetServerTimeNow() + 2.5
 	script.Parent.Enabled = true
 	
@@ -412,6 +416,15 @@ function ready(startTime, gamemode)
 	popups.Start.ModeDescription.Text3.Text = string.upper(gamemode or "")
 
 	popups.Start.Visible = true
+	
+	-- Set texts
+	if isVersus then
+		popups.Start.ModeDescription.Text1 = "ROUND START"
+		popups.Start.ModeDescription.Text2 = "FIRST TO "..tostring(runStats.FirstTo)
+	else
+		popups.Start.ModeDescription.Text1 = "SHIFT START"
+		popups.Start.ModeDescription.Text2 = "SOLO PLAY"
+	end
 
 	-- do stuff
 	resetTweens()
@@ -436,6 +449,11 @@ function ready(startTime, gamemode)
 	playGroup(frame.Sounds.Go)
 	if gamemode then
 		playGroup(tweens.UI.In)
+		if isVersus then
+			tweens.UI.ConditionalIn.Versus:Play()
+		else
+			tweens.UI.ConditionalIn.Grading:Play()
+		end
 	end
 	
 	task.wait(0.75)
@@ -595,7 +613,7 @@ function tutorial(step, substep, greens)
 			false
 		)
 	elseif step == 7 then
-		tweens.UI.In.Grading:Play()
+		tweens.UI.ConditionalIn.Grading:Play()
 		moveFrame(popups.Hint, UDim2.fromScale(0.25, 0.5))
 		updatePopup(
 			"Repairs",
@@ -603,7 +621,7 @@ function tutorial(step, substep, greens)
 			false
 		)
 	elseif step == 8 then
-		tweens.UI.In.Grading:Play()
+		tweens.UI.ConditionalIn.Grading:Play()
 		moveFrame(popups.Hint, UDim2.fromScale(0.5, 0.25))
 		updatePopup(
 			"Scoring",
@@ -743,6 +761,9 @@ function startScene(name, ...)
 end
 
 events:WaitForChild("Gamemodes"):WaitForChild("Scene").OnClientEvent:Connect(startScene)
+vEvents.RoundStart.OnClientEvent:Connect(function()
+	task.spawn(ready, "Versus", true)
+end)
 gEvents.Finished.OnClientEvent:Connect(function(opts, mode)
 	playGroup(tweens.UI.Out)
 	frame.Alarms.Abnormal:Stop()

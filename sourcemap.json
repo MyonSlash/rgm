@@ -24115,6 +24115,11 @@
                               "name": "Value",
                               "className": "TextLabel",
                               "guid": "37066"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "656599"
                             }
                           ]
                         },
@@ -28277,6 +28282,220 @@
                       "name": "UIGradient",
                       "className": "UIGradient",
                       "guid": "37564"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Versus",
+          "className": "ScreenGui",
+          "guid": "655470",
+          "children": [
+            {
+              "name": "EventReader",
+              "className": "LocalScript",
+              "guid": "655560",
+              "filePaths": [
+                "sync/StarterGui/Versus/EventReader.client.luau"
+              ]
+            },
+            {
+              "name": "Glow",
+              "className": "Frame",
+              "guid": "659678"
+            },
+            {
+              "name": "Intro",
+              "className": "Frame",
+              "guid": "656819",
+              "children": [
+                {
+                  "name": "BottomBar",
+                  "className": "Frame",
+                  "guid": "656781"
+                },
+                {
+                  "name": "Content",
+                  "className": "Frame",
+                  "guid": "656961",
+                  "children": [
+                    {
+                      "name": "BottomText",
+                      "className": "TextLabel",
+                      "guid": "657268"
+                    },
+                    {
+                      "name": "TopText",
+                      "className": "TextLabel",
+                      "guid": "657022",
+                      "children": [
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "657160"
+                        },
+                        {
+                          "name": "UIStroke",
+                          "className": "UIStroke",
+                          "guid": "657269"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "UIScale",
+                      "className": "UIScale",
+                      "guid": "657010"
+                    }
+                  ]
+                },
+                {
+                  "name": "Particles",
+                  "className": "Frame",
+                  "guid": "657589",
+                  "children": [
+                    {
+                      "name": "Lines",
+                      "className": "ParticleEmitter2D",
+                      "guid": "657436"
+                    }
+                  ]
+                },
+                {
+                  "name": "TopBar",
+                  "className": "Frame",
+                  "guid": "656695"
+                }
+              ]
+            },
+            {
+              "name": "Matchup",
+              "className": "Frame",
+              "guid": "658608",
+              "children": [
+                {
+                  "name": "EnemyInfo",
+                  "className": "Frame",
+                  "guid": "659267",
+                  "children": [
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "659268"
+                    }
+                  ]
+                },
+                {
+                  "name": "Frame",
+                  "className": "Frame",
+                  "guid": "659325",
+                  "children": [
+                    {
+                      "name": "Title",
+                      "className": "TextLabel",
+                      "guid": "659437"
+                    }
+                  ]
+                },
+                {
+                  "name": "PlayerInfo",
+                  "className": "Frame",
+                  "guid": "658697",
+                  "children": [
+                    {
+                      "name": "Content",
+                      "className": "Frame",
+                      "guid": "658986",
+                      "children": [
+                        {
+                          "name": "Border",
+                          "className": "Frame",
+                          "guid": "659077"
+                        },
+                        {
+                          "name": "Title",
+                          "className": "TextLabel",
+                          "guid": "659222"
+                        },
+                        {
+                          "name": "Title",
+                          "className": "TextLabel",
+                          "guid": "659261"
+                        },
+                        {
+                          "name": "UIGradient",
+                          "className": "UIGradient",
+                          "guid": "659136"
+                        },
+                        {
+                          "name": "UIScale",
+                          "className": "UIScale",
+                          "guid": "658989"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Content",
+                      "className": "Frame",
+                      "guid": "659271",
+                      "children": [
+                        {
+                          "name": "Border",
+                          "className": "Frame",
+                          "guid": "659273"
+                        },
+                        {
+                          "name": "Title",
+                          "className": "TextLabel",
+                          "guid": "659275"
+                        },
+                        {
+                          "name": "Title",
+                          "className": "TextLabel",
+                          "guid": "659276"
+                        },
+                        {
+                          "name": "UIGradient",
+                          "className": "UIGradient",
+                          "guid": "659274"
+                        },
+                        {
+                          "name": "UIScale",
+                          "className": "UIScale",
+                          "guid": "659272"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "658755"
+                    },
+                    {
+                      "name": "ViewportFrame",
+                      "className": "ViewportFrame",
+                      "guid": "658850",
+                      "children": [
+                        {
+                          "name": "WorldModel",
+                          "className": "WorldModel",
+                          "guid": "658900"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ViewportFrame",
+                      "className": "ViewportFrame",
+                      "guid": "659269",
+                      "children": [
+                        {
+                          "name": "WorldModel",
+                          "className": "WorldModel",
+                          "guid": "659270"
+                        }
+                      ]
                     }
                   ]
                 }

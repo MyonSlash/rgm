@@ -172,6 +172,7 @@ function start(screen)
 	gui.Title.Visible = false
 	gui.MainMenu.Visible = false
 	gui.ModeSelect.Visible = false
+	gui.Versus.Visible = false
 	
 	if tConnect == nil then
 		tConnect = RunService.Heartbeat:Connect(cameraTween)
@@ -179,6 +180,8 @@ function start(screen)
 	
 	if screen == "MainMenu" then
 		tween(gui.Title, gui.MainMenu, UDim2.fromScale(-1, 0))
+	elseif screen == "Versus" then
+		tween(gui.Title, gui.Versus, UDim2.fromScale(-1, 0))
 	else
 		preTitle()
 	end

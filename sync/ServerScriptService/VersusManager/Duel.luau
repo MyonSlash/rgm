@@ -126,7 +126,7 @@ function Tracker:StartRound()
 	self.RoundTime = 0
 	
 	-- Disable movements
-	local startTime = game.Workspace:GetServerTimeNow() + 3
+	local startTime = game.Workspace:GetServerTimeNow() + 2.5
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		task.spawn(function()
 			local opponent = (plr == self.Player1 and self.Player2) or self.Player1
@@ -155,9 +155,9 @@ function Tracker:StartRound()
 			end
 		end)
 	end
-	vEvents.RoundStart:FireClient(self.Player1, startTime)
-	vEvents.RoundStart:FireClient(self.Player2, startTime)
-	task.wait(3)
+	vEvents.RoundStart:FireClient(startTime)
+	vEvents.RoundStart:FireClient(startTime)
+	task.wait(2.5)
 	
 	if not self.Active then return end
 	self.Running = true
@@ -218,8 +218,8 @@ function Tracker:AwardPoint(plr)
 		})
 	end
 	
-	vEvents.PointScored:FireClient(self.Player1, plr)
-	vEvents.PointScored:FireClient(self.Player2, plr)
+	vEvents.PointScored:FireClient(self.Player1, plr, self.Score)
+	vEvents.PointScored:FireClient(self.Player2, plr, self.Score)
 	task.wait(7) -- Wait for cutscene
 	
 	if not self.Active then return end
@@ -330,8 +330,8 @@ function Tracker:Start()
 	self.Player2.InRun.Value = true
 	
 	self.StartTime = game.Workspace:GetServerTimeNow()
-	vEvents.Started:FireClient(self.Player1, self.StartTime)
-	vEvents.Started:FireClient(self.Player2, self.StartTime)
+	vEvents.Started:FireClient(self.Player1, self.StartTime + 5)
+	vEvents.Started:FireClient(self.Player2, self.StartTime + 5)
 	
 	-- Initial update
 	for _, plr in ipairs({self.Player1, self.Player2}) do
@@ -353,7 +353,7 @@ function Tracker:Start()
 	end
 	
 	-- Intro sequence
-	task.wait(10)
+	task.wait(5)
 	self:StartRound()
 	if not self.Active then return end
 	
