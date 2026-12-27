@@ -947,7 +947,53 @@ function integUpdate(inst)
 end
 
 function versusUpdate(inst)
+	-- Integrity update
+	if runStats.Integrity <= 25 then
+		inst.PlayerHP.TextColor3 = Color3.new(1, 0.2, 0.2)
+	else
+		inst.PlayerHP.TextColor3 = Color3.new(1, 1, 1)
+	end
+	inst.PlayerBG.BackgroundTransparency = math.min(1, runStats.Integrity/50)
 	
+	-- Integrity update
+	if runStats.Opponent.Integrity <= 25 then
+		inst.OppHP.TextColor3 = Color3.new(1, 0.2, 0.2)
+	else
+		inst.OppHP.TextColor3 = Color3.new(1, 1, 1)
+	end
+	inst.OppBG.BackgroundTransparency = math.min(1, runStats.Opponent.Integrity/50)
+
+	-- Texts
+	local rawInteg = util.format_int(runStats.Integrity, 2)
+	local rawOppInteg = util.format_int(runStats.Opponent.Integrity, 2)
+
+	inst.PlayerHP.Text = string.format(
+		"%*<font size='40'>%*%%</font>",
+		string.sub(rawInteg, 1, -4),
+		string.sub(rawInteg, -3)
+	)
+	inst.OppHP.Text = string.format(
+		"%*<font size='40'>%*%%</font>",
+		string.sub(rawOppInteg, 1, -4),
+		string.sub(rawOppInteg, -3)
+	)
+	
+	-- Points
+	if runStats.Score then
+		for p, value in pairs(runStats.Score) do
+			if p == plr then
+				inst.Points.Player.Text = tostring(value)
+			else
+				inst.Points.Opp.Text = tostring(value)
+			end
+		end
+	end
+	if runStats.FirstTo then
+		inst.Bottom.FirstTo.Text = "FIRST TO "..tostring(runStats.FirstTo)
+	end
+	
+	inst.PlayerName.Text = plr.DisplayName
+	inst.OpponentName.Text = runStats.Opponent.Name
 end
 
 const updateBinds = {
@@ -1258,7 +1304,7 @@ plr:WaitForChild("ChainFrom"):GetPropertyChangedSignal("Value"):Connect(updateTo
 plr:WaitForChild("ChainTo"):GetPropertyChangedSignal("Value"):Connect(updateToFroms)
 
 function tickUpdate(dt)
-	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil or runStats.Stats == nil then
+	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil then
 		frame.Alarms.Abnormal:Stop()
 		frame.Alarms.High:Stop()
 		frame.Alarms.Critical:Stop()
@@ -1285,6 +1331,8 @@ function tickUpdate(dt)
 	-- Recheck GUIs
 	for name, list in pairs(cached) do
 		for gui, _ in pairs(list) do
+			if name ~= "Versus" and runInfo == nil then continue end
+			
 			updateBinds[name](gui)
 		end
 	end

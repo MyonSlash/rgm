@@ -2,6 +2,7 @@ local module = {}
 
 -- Services
 const rStorage = game:GetService("ReplicatedStorage")
+const RunService = game:GetService("RunService")
 const vEvents = rStorage.Events.Versus
 const gEvents = rStorage.Events.Gamemodes
 const Handler = require(game:GetService("ServerScriptService").FacilityPack)
@@ -14,8 +15,30 @@ local duels = {}
 local Tracker = {} -- Discount classes, function exactly the same
 Tracker.__index = Tracker -- Ensures this is a metatable
 
+-- Actual intensity curve
+const IntensityCurve = {
+	Stress = function(value)
+		return math.clamp(value * 20, 0, 375)
+	end,
+	
+	WarnMultiplier = function(value)
+		return math.clamp((5 - value)/5, 0, 1)
+	end,
+	GraceMultiplier = function(value)
+		return math.clamp(0.95^value, 0, 1)
+	end,
+	DecayMultiplier = function(value)
+		return math.clamp(value/10 + 0.7, 1, 2)
+	end,
+	GroupPercent = function(value)
+		return math.clamp(value * 0.1 + 0.5, 0.5, 1)
+	end,
+}
+
 -- Tracker-specific stuff
 function Tracker:Finalize(culprit)
+	self.Running = false
+	
 	if culprit then
 		if culprit == self.Player1 then
 			self.Winner = self.Player2
@@ -64,13 +87,15 @@ function Tracker:StartRound()
 	-- Reload both characters
 	if self.Player1 then
 		self.Player1:LoadCharacterAsync()
-	else
+	else -- p1 ragequit
 		self:Finalize(self.Player1)
+		return
 	end
 	if self.Player2 then
 		self.Player2:LoadCharacterAsync()
-	else
+	else -- p2 ragequit
 		self:Finalize(self.Player2)
+		return
 	end
 	
 	-- Reset stats
@@ -79,8 +104,8 @@ function Tracker:StartRound()
 		[self.Player2] = 100
 	}
 	self.Intensity = {
-		[self.Player1] = 100,
-		[self.Player2] = 100
+		[self.Player1] = 0,
+		[self.Player2] = 0
 	}
 	self.RoundStats[self.Round] = {
 		GarbageSent = {},
@@ -91,13 +116,27 @@ function Tracker:StartRound()
 	local startTime = game.Workspace:GetServerTimeNow() + 3
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		task.spawn(function()
+			local opponent = (plr == self.Player1 and self.Player2) or self.Player1
+			gEvents.ReliableUpdateData:FireClient(plr, {
+				Opponent = {
+					Integrity = self.Integrity[opponent],
+				},
+				Alive = true,
+				Score = self.Score,
+				FirstTo = self.FirstTo,
+				Round = self.Round,
+				Integrity = self.Integrity[plr],
+				RoundTime = self.RoundTime, -- so far placeholder
+				Origin = game.Workspace:GetServerTimeNow(),
+				ID = self.StartTime
+			})
 			local char = plr.Character or plr.CharacterAdded:Wait()
 			if char then
 				char:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Busy")
 				char.CharacterHandler.StateManager.SetState:Fire("Busy")
 				repeat
 					task.wait()
-				until
+				until game.Workspace:GetServerTimeNow() - startTime >= 0
 				char.CharacterHandler.StateManager.SetLastIdle:Fire("Busy")
 				char.CharacterHandler.StateManager.SetState:Fire("Idle")
 			end
@@ -107,6 +146,18 @@ function Tracker:StartRound()
 	vEvents.RoundStart:FireClient(self.Player2, startTime)
 	task.wait(3)
 	self.Running = true
+	
+	-- Start chaining
+	for _, plr in ipairs({self.Player1, self.Player2}) do
+		table.insert(self.Chains, task.spawn(function()
+			while self.Running do
+				if self.IntensityInfo[plr] then
+					self.Handler.ObstacleManager.Chain(plr, 1, self.IntensityInfo[plr].GroupPercent)
+				end
+				task.wait()
+			end
+		end))
+	end
 end
 
 function Tracker:AwardPoint(plr)
@@ -118,11 +169,12 @@ function Tracker:AwardPoint(plr)
 	self.Score[plr] += 1
 	if self.Score[plr] >= self.FirstTo then
 		self.Winner = plr
-		self.Finalize()
+		self:Finalize()
+		return
 	end
 	
-	self.Handler.EnemyManager:Reset()
-	self.Handler.ObstacleManager:Reset()
+	self.Handler.EnemyManager.Reset({self.Player1, self.Player2})
+	self.Handler.ObstacleManager.Reset({self.Player1, self.Player2})
 	
 	-- Store stats for the point
 	self.RoundStats[self.Round].Time = self.RoundTime
@@ -131,16 +183,17 @@ function Tracker:AwardPoint(plr)
 	
 	-- Point update
 	-- remember: THIS FIRES BEFORE THE POINTSCORED
-	for _, plr in ipairs({self.Player1, self.Player2}) do
-		local opponent = (plr == self.Player1 and self.Player2) or self.Player1
-		gEvents.UpdateData:FireClient(plr, {
+	for _, p in ipairs({self.Player1, self.Player2}) do
+		local opponent = (p == self.Player1 and self.Player2) or self.Player1
+		gEvents.ReliableUpdateData:FireClient(p, {
 			Opponent = {
 				Integrity = self.Integrity[opponent],
 			},
+			Alive = (p == plr),
 			Score = self.Score,
 			FirstTo = self.FirstTo,
 			Round = self.Round,
-			Integrity = self.Integrity[plr],
+			Integrity = self.Integrity[p],
 			RoundTime = self.RoundTime, -- so far placeholder
 			Origin = game.Workspace:GetServerTimeNow(),
 			ID = self.StartTime
@@ -152,7 +205,7 @@ function Tracker:AwardPoint(plr)
 	task.wait(7) -- Wait for cutscene
 	
 	self.Round += 1
-	Tracker:StartRound()
+	self:StartRound()
 	
 	self.Running = true
 end
@@ -169,13 +222,15 @@ function Tracker:Start()
 	-- Initial update
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		local opponent = (plr == self.Player1 and self.Player2) or self.Player1
-		gEvents.UpdateData:FireClient(plr, {
+		gEvents.ReliableUpdateData:FireClient(plr, {
 			Opponent = {
 				Integrity = self.Integrity[opponent],
+				Name = opponent.DisplayName,
 			},
 			Score = self.Score,
 			FirstTo = self.FirstTo,
 			Round = self.Round,
+			Intensity = self.Intensity[plr],
 			Integrity = self.Integrity[plr],
 			RoundTime = self.RoundTime, -- so far placeholder
 			Origin = game.Workspace:GetServerTimeNow(),
@@ -185,11 +240,11 @@ function Tracker:Start()
 	
 	-- Intro sequence
 	task.wait(10)
-	Tracker:StartRound()
+	self:StartRound()
 	
 	-- Main functionality
 	local function update(dt)
-		if self.Running then return end -- For stuff like point scored
+		if not self.Running then return end -- For stuff like point scored
 		
 		-- Update everything, then sort it out...
 		self.Handler.EnemyManager.Update(dt)
@@ -204,12 +259,21 @@ function Tracker:Start()
 					Integrity = plr.Surge.Value / 300,
 				}
 				
+				-- Update intensity curve
+				for stat, func in pairs(IntensityCurve) do
+					self.IntensityInfo[plr][stat] = func(self.Intensity[plr])
+				end
+				plr.Stress.Value = self.IntensityInfo[plr].Stress
+				
 				if obstacleStats[plr.UserId] then
+					if obstacleStats[plr.UserId].Damage then
+						obstacleStats[plr.UserId].Damage *= self.IntensityInfo[plr].DecayMultiplier
+					end
 					updateStates[plr].Integrity -= obstacleStats[plr.UserId].Damage or 0
 				end
 				
 				-- Update actual integrity
-				self.Integrity[plr] -= updateStates[plr].Integrity
+				self.Integrity[plr] += (updateStates[plr].Integrity) * dt
 				
 				-- Resolve garbage
 				
@@ -222,13 +286,19 @@ function Tracker:Start()
 					},
 					Score = self.Score,
 					Integrity = self.Integrity[plr],
+					Intensity = self.Intensity[plr],
 					RoundTime = self.RoundTime, -- so far placeholder
 					Origin = game.Workspace:GetServerTimeNow(),
 					ID = self.StartTime
 				})
+				
+				if self.Integrity[plr] <= 0 then
+					self:AwardPoint(opponent)
+				end
 			end
 		end
 	end
+	table.insert(self.Connections, RunService.Heartbeat:Connect(update))
 	
 	local function onClear(inst, p, origin)
 		if p ~= self.Player1 and p ~= self.Player2 then
@@ -244,7 +314,7 @@ function Tracker:Start()
 		
 		local opponent = (p == self.Player1 and self.Player2) or self.Player1
 		-- Send intensity garbage
-		self.Intensity[opponent] += values.Power
+		self.Intensity[opponent] += values.Power * 2
 		
 		-- Send garbage (WIP)
 		
@@ -266,7 +336,7 @@ function Tracker:Start()
 		
 		local opponent = (p == self.Player1 and self.Player2) or self.Player1
 		-- Send intensity garbage
-		self.Intensity[opponent] += values.Power
+		self.Intensity[opponent] += values.Power * 2
 
 		-- Send garbage (WIP)
 		
@@ -277,6 +347,21 @@ function Tracker:Start()
 		})
 	end
 	table.insert(self.Connections, self.Facility.Events.EnemyClear.Event:Connect(onKnockout))
+	
+	local function onDeath(p)
+		local opponent = (p == self.Player1 and self.Player2) or self.Player1
+		self:AwardPoint(opponent)
+	end
+	local function onChar(char)
+		if char == nil then return end
+		
+		table.insert(self.Connections, char.Humanoid.Died:Connect(onDeath))
+	end
+	table.insert(self.Connections, self.Player1.CharacterAdded:Connect(onChar))
+	table.insert(self.Connections, self.Player2.CharacterAdded:Connect(onChar))
+	
+	onChar(self.Player1.Character)
+	onChar(self.Player2.Character)
 end
 
 function Tracker:Destroy()
@@ -306,20 +391,24 @@ function Tracker.new(p1, p2)
 	-- Stats
 	self.RoundTime = 0
 	self.Garbage = {
-		p1 = {},
-		p2 = {}
+		[p1] = {},
+		[p2] = {}
 	}
 	self.Intensity = {
-		p1 = 0,
-		p2 = 0,
+		[p1] = 0,
+		[p2] = 0,
 	}
 	self.Integrity = {
-		p1 = 0,
-		p2 = 0
+		[p1] = 0,
+		[p2] = 0
 	}
 	self.Score = {
-		p1 = 0,
-		p2 = 0
+		[p1] = 0,
+		[p2] = 0
+	}
+	self.IntensityInfo = {
+		[p1] = {},
+		[p2] = {}
 	}
 	
 	self.RoundStats = {
@@ -328,6 +417,7 @@ function Tracker.new(p1, p2)
 	
 	-- Temporaries
 	self.Connections = {}
+	self.Chains = {}
 	
 	task.spawn(function()
 		self:Start()

@@ -465,7 +465,7 @@ function module.Initiate(facility)
 	end
 	
 	-- Module functions
-	function retState.Spawn(point, plr, classOverride)
+	function retState.Spawn(point, plr, classOverride, count)
 		if point.Parent.Parent ~= obstacles then
 			return -- NO
 		end
@@ -515,7 +515,7 @@ function module.Initiate(facility)
 		
 		for i, v in ipairs(quotas) do
 			if v.Name == actualClass then continue end
-			v.Value += 1 or 0 -- TODO: actually make this scale with intensity
+			v.Value += count or 1
 		end
 		
 		task.spawn(function()

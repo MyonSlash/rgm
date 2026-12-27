@@ -330,7 +330,7 @@ function module.Initiate(facility)
 	local SUSpicion = {}
 	
 	-- LITERALLY everything is in here
-	function retState.ToggleObstacle(inst, state, plr, failed)
+	function retState.ToggleObstacle(inst, state, plr, failed, iTable)
 		if inst.PrimaryPart == nil then
 			return nil
 		end
@@ -349,6 +349,9 @@ function module.Initiate(facility)
 		if plr and link[plr] then
 			aMult = link[plr].IntensityInfo.WarnMultiplier or 1
 			dMult = link[plr].IntensityInfo.GraceMultiplier or 1
+		elseif iTable then
+			aMult = iTable.WarnMultiplier or 1
+			dMult = iTable.DamageMultiplier or 1
 		end
 		
 		local origin = game.Workspace:GetServerTimeNow()
