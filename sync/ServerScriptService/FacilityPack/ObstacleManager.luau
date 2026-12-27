@@ -318,6 +318,7 @@ function module.Initiate(facility)
 	
 	local chains = {} -- For players chaining obstacles
 	local chaining = {}
+	local currEdges = {} -- Current edge
 	local lastUsedUp = {}
 	local cancelRequests = {}
 	
@@ -553,6 +554,8 @@ function module.Initiate(facility)
 			local total = {}
 			local enemies = {}
 			-- O(n^??????)
+			
+			currEdges[plr] = triggers
 			for i = 1, #triggers do
 				-- Ugly but it's the only way
 				for order, groupName in ipairs(triggers[i]) do
@@ -759,6 +762,24 @@ function module.Initiate(facility)
 		return rStats
 	end
 	
+	function retState:GetPlayerInfo(plr, key)
+		if plr.Parent ~= Players then return end
+		
+		local triggers = {}
+		for _, edge in ipairs(currEdges[plr] or {}) do
+			table.insert(triggers, currEdges)
+		end
+		local pInfo = {
+			Previous = plr.ChainFrom.Value,
+			Next = plr.ChainTo.Value,
+			Antiweights = antiweights[plr],
+			Edges = currEdges[plr],
+			Triggers = triggers,
+			LastUsedUp = lastUsedUp[plr],
+		}
+		return pInfo[key] or pInfo
+	end
+	
 	function retState.Reset(plr)
 		if typeof(plr) == "Instance" then
 			plr = {plr}
@@ -777,6 +798,7 @@ function module.Initiate(facility)
 					cancelRequests[v] = nil
 					chains[v] = nil
 					lastUsedUp[v] = {}
+					currEdges[v] = nil
 					if antiweights[v] then
 						for room, _ in pairs(antiweights[v]) do
 							antiweights[v][room] = 0
@@ -856,6 +878,7 @@ function module.Initiate(facility)
 		cancelRequests[plr] = nil
 		lastUsedUp[plr] = nil
 		antiweights[plr] = nil
+		currEdges[plr] = nil
 	end))
 	
 	-- After the player leaves

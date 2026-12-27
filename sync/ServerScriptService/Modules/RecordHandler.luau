@@ -43,10 +43,9 @@ function module.CalcLicensedRank(plr)
 			* (thisMode.License or 1)
 	end
 	
-	-- TODO: Master Test cap
 	local cap = 32
-	local dummyValues = DSHandler:GetValue(plr, "MasterTests")
-	for i, v in pairs(dummyValues) do
+	local tests = DSHandler:GetValue(plr, "MasterTests")
+	for i, v in pairs(tests) do
 		-- Convert Master Test info to a cap
 		if v == false then -- Capped at min(current cap, new cap)
 			cap = math.min(cap, rankInfo[i].Threshold - 0.001)

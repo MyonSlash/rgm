@@ -428,7 +428,6 @@ local enemySteps = {
 				inst.PrimaryPart.Sapping:Play()
 				info.StoredAnim:Play(0, 2)
 			end
-			-- TODO: VERY CLEAR indiactor that something evil is about to happen
 			if os.clock() - info.SapTime >= 5 then -- Sapped
 				info.Sapped = true
 				local target = FacilityPack:Get(inst.Parent)

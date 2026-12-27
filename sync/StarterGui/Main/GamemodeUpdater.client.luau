@@ -1304,7 +1304,7 @@ plr:WaitForChild("ChainFrom"):GetPropertyChangedSignal("Value"):Connect(updateTo
 plr:WaitForChild("ChainTo"):GetPropertyChangedSignal("Value"):Connect(updateToFroms)
 
 function tickUpdate(dt)
-	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil or runStats == {} then
+	if not plr:FindFirstChild("InRun") or plr.InRun.Value == false or runStats == nil or next(runStats) == nil then
 		frame.Alarms.Abnormal:Stop()
 		frame.Alarms.High:Stop()
 		frame.Alarms.Critical:Stop()
