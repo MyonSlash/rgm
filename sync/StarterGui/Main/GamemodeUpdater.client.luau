@@ -851,7 +851,7 @@ function reset(gamemode, id)
 end
 gEvents:WaitForChild("ModeStarted").OnClientEvent:Connect(reset)
 
-function vsReset(id)
+function vsReset(opp, id)
 	currentStart = id
 	runStats = {}
 	reconstructedTiming = {}
@@ -1014,7 +1014,7 @@ function versusUpdate(inst)
 	end
 	
 	inst.PlayerName.Text = plr.DisplayName
-	inst.OpponentName.Text = runStats.Opponent.Name
+	inst.OppName.Text = runStats.Opponent.Name
 end
 
 const updateBinds = {
@@ -1352,7 +1352,15 @@ function tickUpdate(dt)
 	-- Recheck GUIs
 	for name, list in pairs(cached) do
 		for gui, _ in pairs(list) do
-			if name ~= "Versus" and name ~= "Integrity" and runInfo == nil then continue end
+			if runInfo == nil then
+				if name ~= "Versus" or name ~= "Integrity" then
+					continue
+				end
+			else
+				if name == "Versus" then
+					continue
+				end
+			end
 			
 			updateBinds[name](gui)
 		end

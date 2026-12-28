@@ -51,8 +51,8 @@ function Tracker:Finalize(culprit)
 	if self.Facility then
 		self.Handler.Reset(self.Facility, self.Player1)
 		self.Handler.Reset(self.Facility, self.Player2)
-		self.Facility.StatusScreens.MainScreen.Versus.Visible = false
-		self.Facility.StatusScreens.MainScreen.Content.Visible = true
+		self.Facility.StatusScreens.MainScreen.SurfaceGui.Versus.Visible = false
+		self.Facility.StatusScreens.MainScreen.SurfaceGui.Content.Visible = true
 	end
 
 	-- Cleanup
@@ -112,7 +112,8 @@ function Tracker:StartRound()
 		[self.Player2] = 0
 	}
 	self.IntensityInfo = {
-		
+		[self.Player1] = {},
+		[self.Player2] = {}
 	}
 	self.RoundStats[self.Round] = {
 		GarbageSent = {
@@ -135,6 +136,9 @@ function Tracker:StartRound()
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		task.spawn(function()
 			local opponent = (plr == self.Player1 and self.Player2) or self.Player1
+			for stat, func in pairs(IntensityCurve) do
+				self.IntensityInfo[plr][stat] = func(0)
+			end
 			gEvents.ReliableUpdateData:FireClient(plr, {
 				Opponent = {
 					Integrity = self.Integrity[opponent],
@@ -160,8 +164,8 @@ function Tracker:StartRound()
 				char.CharacterHandler.StateManager.SetLastIdle:Fire("Busy")
 				char.CharacterHandler.StateManager.SetState:Fire("Idle")
 			end
+			vEvents.RoundStart:FireClient(plr, startTime)
 		end)
-		vEvents.RoundStart:FireClient(plr, startTime)
 	end
 	task.wait(2.5)
 	
@@ -336,12 +340,13 @@ function Tracker:Start()
 	self.Player2.InRun.Value = true
 	
 	self.StartTime = game.Workspace:GetServerTimeNow()
-	self.Facility.StatusScreens.MainScreen.Content.Visible = false
-	self.Facility.StatusScreens.MainScreen.Versus.Visible = true
+	self.Facility.StatusScreens.MainScreen.SurfaceGui.Content.Visible = false
+	self.Facility.StatusScreens.MainScreen.SurfaceGui.Versus.Visible = true
 	
 	-- Initial update
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		local opponent = (plr == self.Player1 and self.Player2) or self.Player1
+		vEvents.Started:FireClient(plr, opponent, self.StartTime)
 		gEvents.ReliableUpdateData:FireClient(plr, {
 			Opponent = {
 				Integrity = self.Integrity[opponent],
@@ -356,7 +361,6 @@ function Tracker:Start()
 			Origin = game.Workspace:GetServerTimeNow(),
 			ID = self.StartTime
 		})
-		vEvents.Started:FireClient(plr, opponent, self.StartTime + 5)
 	end
 	
 	-- Intro sequence
@@ -575,8 +579,8 @@ function Tracker.new(p1, p2)
 		[p2] = 0,
 	}
 	self.Integrity = {
-		[p1] = 0,
-		[p2] = 0
+		[p1] = 100,
+		[p2] = 100
 	}
 	self.Score = {
 		[p1] = 0,

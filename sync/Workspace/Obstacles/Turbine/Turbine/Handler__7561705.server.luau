@@ -29,24 +29,24 @@ function update(override)
 		model.Main.Loop.PlaybackSpeed = 0.75 + (percent * 2.25)
 	end
 	
-	screen.Content.RPM.Value.Text = util.format_int(4600 - (percent * 4600))
+	screen.Content.RPM.Value.Text = util.format_int(4600 - (percent * 4600), 0)
 	screen.Content.RPM.StatBar.Progress.Size = UDim2.fromScale(1, (1 - percent) * 0.6)
 	
-	screen.Content.Pressure.Value.Text = util.format_int(2177 + percent * 3000)
+	screen.Content.Pressure.Value.Text = util.format_int(2177 + percent * 3000, 0)
 	screen.Content.Pressure.StatBar.Progress.Size = UDim2.fromScale(1, ((2177 + percent * 3000) * 0.8)/(2177))
 	
-	screen.Content.Temp.Value.Text = util.format_int(350 + percent * 450).."°C"
+	screen.Content.Temp.Value.Text = util.format_int(350 + percent * 450, 0).."°C"
 	screen.Content.Temp.StatBar.Progress.Size = UDim2.fromScale(1, ((350 + percent * 1000) * 0.35)/(350))
 	
 	local highestAlarm = 0
 	for i, v in ipairs({"RPM", "Pressure", "Temp"}) do
 		-- Check for alarms
 		local aSize = screen.Content[v].StatBar.Progress.Size.Y.Scale
-		if aSize >= 0.9 or aSize <= 0.05 then
+		if aSize <= 0.1 or aSize >= 0.95 then
 			screen.Content[v].Faults.Text = "DANGER!!!"
 			screen.Content[v].Faults.TextColor3 = Color3.new(1, 0, 0)
 			highestAlarm = math.max(highestAlarm, 2)
-		elseif aSize >= 0.7 or aSize <= 0.1 then
+		elseif aSize <= 0.3 or aSize >= 0.9 then
 			screen.Content[v].Faults.Text = "WARNING"
 			screen.Content[v].Faults.TextColor3 = Color3.new(1, 0.666667, 0)
 			highestAlarm = math.max(highestAlarm, 1)
@@ -63,18 +63,12 @@ end
 
 function onChange()
 	local state = model.PrimaryPart:GetAttribute("State")
-	model.Panel.Base.Smoke.Enabled = model.Enabled.Value
-	model.WarnPart.Active.Playing = model.Enabled.Value
-	model.WarnPart.Damaging.Playing = (state == "Damaging")
 	
 	if model.Enabled.Value == true then
 		if connection == nil then
 			-- Positive edge
 			connection = rs.Heartbeat:Connect(update)
 		end
-		
-		model.Panel.Screen.SurfaceGui.Content.Intake.Text = "0.00%/s"
-		model.Panel.Screen.SurfaceGui.Content.Output.Text = "A LOT/s"
 	else
 		if connection ~= nil then
 			connection:Disconnect()
@@ -84,9 +78,6 @@ function onChange()
 			end
 			update(true) -- Resets to nothing
 		end
-		
-		model.Panel.Screen.SurfaceGui.Content.Intake.Text = "0.05%/s"
-		model.Panel.Screen.SurfaceGui.Content.Output.Text = "0.05%/s"
 	end
 	
 	model.Debounce.Value = false -- Ready to change

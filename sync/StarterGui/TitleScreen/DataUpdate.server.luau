@@ -143,8 +143,8 @@ Players.PlayerRemoving:Connect(function(p)
 	end
 end)
 
-function toggle(p)
-	if p:FindFirstChild("AcceptingDuels") then
+function toggle(p, updateOnly)
+	if not updateOnly and p:FindFirstChild("AcceptingDuels") then
 		p.AcceptingDuels.Value = not p.AcceptingDuels.Value
 	end
 	
@@ -154,3 +154,4 @@ function toggle(p)
 		or Color3.fromRGB(255, 100, 100)
 end
 script.ToggleVersus.OnServerEvent:Connect(toggle)
+toggle(plr, true)

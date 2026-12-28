@@ -78,6 +78,7 @@ local battleInfo = {}
 
 -- Functionality
 function onStart(opponent, startTime)
+	startTime += 5
 	-- Autopopulate for future ref
 	if type(battleInfo.Opponent) ~= "table" then
 		battleInfo.Opponent = {}
