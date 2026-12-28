@@ -472,19 +472,25 @@ function applyImpulse(mag)
 	slideVel.RelativeTo = Enum.ActuatorRelativeTo.World
 	slideVel.PrimaryTangentAxis = Vector3.new(1, 0, 0)
 	slideVel.SecondaryTangentAxis = Vector3.new(0, 0, 1)
-	slideVel.PlaneVelocity = char.Humanoid.MoveDirection * mag
-	slideVel.Enabled = false
+	local mDirection = char.Humanoid.MoveDirection
+	if mDirection.Magnitude < 0.1 then
+		mDirection = char.PrimaryPart.CFrame.LookVector
+	end
+	mDirection = mDirection.Unit
+	
+	slideVel.PlaneVelocity = Vector2.new(
+		mDirection.X,
+		mDirection.Z
+	) * mag
+	slideVel.Enabled = true
 	slideVel.Parent = char.PrimaryPart
 	
 	impulse = slideVel
 	
-	slideVel.Attachment0 = char.PrimaryPart.RootAttachment
-	slideVel.Parent = char.PrimaryPart
-	local ticks = 0
+	local ticks = os.clock()
 	repeat
-		ticks += 1
 		task.wait()
-	until ticks >= 20 or (ticks >= 4 and char.Humanoid.MoveDirection.Magnitude > 0.1)
+	until os.clock() - ticks >= 1/3 or (os.clock() - ticks >= 1/15 and char.Humanoid.MoveDirection.Magnitude > 0.1)
 	if slideVel then
 		slideVel:Destroy()
 	end

@@ -944,6 +944,9 @@ end
 
 function splitUpdate(inst)
 	-- generate shi (hide) per section
+	if reconstructedTiming[runStats.Section] == nil then
+		return
+	end
 	inst.Power.Text = util.format_int(runStats.Power or 0, 2).." / "..util.format_int(
 		math.max(runInfo.Goal, runInfo.Sections[runStats.Section].Goal), 2).." GW"
 	local statsNow = reconstructedTiming[runStats.Section].Total
