@@ -3939,6 +3939,11 @@
           ]
         },
         {
+          "name": "PlayerRefs",
+          "className": "Folder",
+          "guid": "664316"
+        },
+        {
           "name": "UIDatabase",
           "className": "Folder",
           "guid": "14533",
@@ -28420,11 +28425,6 @@
                           "guid": "659222"
                         },
                         {
-                          "name": "Title",
-                          "className": "TextLabel",
-                          "guid": "659261"
-                        },
-                        {
                           "name": "UIGradient",
                           "className": "UIGradient",
                           "guid": "659136"
@@ -28433,6 +28433,11 @@
                           "name": "UIScale",
                           "className": "UIScale",
                           "guid": "658989"
+                        },
+                        {
+                          "name": "Value",
+                          "className": "TextLabel",
+                          "guid": "659261"
                         }
                       ]
                     },
@@ -28452,11 +28457,6 @@
                           "guid": "659275"
                         },
                         {
-                          "name": "Title",
-                          "className": "TextLabel",
-                          "guid": "659276"
-                        },
-                        {
                           "name": "UIGradient",
                           "className": "UIGradient",
                           "guid": "659274"
@@ -28465,6 +28465,11 @@
                           "name": "UIScale",
                           "className": "UIScale",
                           "guid": "659272"
+                        },
+                        {
+                          "name": "Value",
+                          "className": "TextLabel",
+                          "guid": "659276"
                         }
                       ]
                     },
@@ -28498,6 +28503,18 @@
                       ]
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "name": "Sounds",
+              "className": "Folder",
+              "guid": "660790",
+              "children": [
+                {
+                  "name": "Challenge",
+                  "className": "Sound",
+                  "guid": "663881"
                 }
               ]
             }

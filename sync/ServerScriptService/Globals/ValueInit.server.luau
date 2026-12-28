@@ -281,6 +281,11 @@ function onAdded(plr)
 	end)
 	
 	plr:LoadCharacterAsync()
+	
+	-- Place a reference for the player in rStorage for others' use
+	local model = Players:CreateHumanoidModelFromUserIdAsync(plr.UserId)
+	model.Archivable = true
+	model.Parent = ReplicatedStorage.PlayerRefs
 
 	table.insert(initiated, plr)
 

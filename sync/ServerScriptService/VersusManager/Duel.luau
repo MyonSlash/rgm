@@ -330,8 +330,6 @@ function Tracker:Start()
 	self.Player2.InRun.Value = true
 	
 	self.StartTime = game.Workspace:GetServerTimeNow()
-	vEvents.Started:FireClient(self.Player1, self.StartTime + 5)
-	vEvents.Started:FireClient(self.Player2, self.StartTime + 5)
 	
 	-- Initial update
 	for _, plr in ipairs({self.Player1, self.Player2}) do
@@ -350,6 +348,7 @@ function Tracker:Start()
 			Origin = game.Workspace:GetServerTimeNow(),
 			ID = self.StartTime
 		})
+		vEvents.Started:FireClient(plr, opponent, self.StartTime + 5)
 	end
 	
 	-- Intro sequence
