@@ -31,6 +31,21 @@ Go to https://www.roblox.com/games/72701298736394/Reactor-Grandmasters-Powerful-
 From there, follow ingame instructions, and good luck!
 **Note that Master Tests are being delayed to a later version.**
 
+## how it works
+This game was built entirely within Roblox Studio, using Luau as its coding language.
+
+When you start a run, you'll notice a few things.
+- **Power**: How much power the reactor has generated. Reach the goal to complete a shift!
+- **Integrity**: How stable the reactor is. When it reaches 0... KABOOM.
+- **Rank Points**: Your score. Go for Grandmaster!
+- **Intensity**: How difficult the game is at this moment. More on that later.
+- The indicators with tools on them.
+Those indicators show where **repairable hazards** are. Go up to them, and- even while you're moving- press the key on the prompt to repair them!
+If you don't repair these, they'll eventually eat away at your Integrity.
+Once you've repaired a group of repairable hazards, another group will spawn close by.
+
+Also, a Versus mode exists, where you send enemies at your opponent until one of you slips up and hits 0 Integrity (or Health).
+
 If you want to see a Versus duel, here it is: https://youtu.be/wc_CD83TZE0
 
 ## ai disclaimer
@@ -44,7 +59,6 @@ local tempTweens = {
 ```
 - This was not marked as AI by hackatime, but I am putting it here JUST TO BE SAFE.
 - Outside of code, AI was only used to find bugs, propose solutions to problems that were truly too difficult for me to solve in a timely manner, and to double-check my logic. No code was directly added by AI to fix said bugs.
-- However, I ended up not implementing the original AI-suggested weights, so there really isn't any AI generated code I wrote during this project.
 - When recovering my missing commit history, Claude Sonnet 5.6 was used to report what it thought happened. I then double-checked with the actual commits and then wrote commit notes based on that, not copypasted from the actual AI report.
 ## asset reuse notice
 The following was reused from an older project. Some AI code (<5%) was mixed in during that older project. Collaborators on the older project were contacted for permission to use the assets they worked on, if any.
@@ -84,7 +98,7 @@ Textures for VFX, UI, and other things (such as the job application jumpscare) w
 I didn't know that all code had to be put into GitHub until ~20 hours in, and this was my first Hack Club project.
 Some of the first 20 hours was building the walls, floors, and ceilings of the facility, as well as the Stride movement ability. The other half was setting up the actual systems behind the game, like the scorer. Aside from datastore, I had to make these from (relatively) scratch, with some code copypasted from older projects with similar systems.
 
-The file "first20HoursCommitMessages.md" contains a list of "commit messages" for those first 20 hours. (WIP)
+The file "first20HoursCommitMessages.md" contains a list of "commit messages" for those first 20 hours.
 Alternatively, check the branch "first-20-hours-versions" for a view of the source code during those commits. It has retroactively timestamped commits showing what happened during those hours.
 **These commits DO NOT HAVE DESCRIPTIONS!** Go to **first20HoursCommitMessages.md** to see the descriptions!
 ### Place Creation Date
