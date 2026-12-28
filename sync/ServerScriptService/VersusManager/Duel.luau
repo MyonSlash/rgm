@@ -51,7 +51,7 @@ function Tracker:Finalize(culprit)
 		end
 	end
 
-	if self.Facility then
+	if self.Facility and self.Handler then
 		self.Handler.Reset(self.Facility, self.Player1)
 		self.Handler.Reset(self.Facility, self.Player2)
 		self.Facility.StatusScreens.MainScreen.SurfaceGui.Versus.Visible = false
@@ -159,7 +159,6 @@ function Tracker:StartRound()
 				char.CharacterHandler.StateManager.SetLastIdle:Fire("Busy")
 				char.CharacterHandler.StateManager.SetState:Fire("Idle")
 			end
-			vEvents.RoundStart:FireClient(plr, startTime)
 		end)
 	end
 	repeat
@@ -167,8 +166,11 @@ function Tracker:StartRound()
 	until checks >= 2
 	
 	-- Set actual count
-	startTime = game.Workspace:GetServerTimeNow() + 2.5
-	task.wait(2.5)
+	startTime = game.Workspace:GetServerTimeNow() + 3
+	if not self.Active then return end
+	vEvents.RoundStart:FireClient(self.Player1, startTime)
+	vEvents.RoundStart:FireClient(self.Player2, startTime)
+	task.wait(3)
 	
 	if not self.Active then return end
 	self.Running = true
@@ -402,7 +404,7 @@ function Tracker:Start()
 				end
 				
 				-- Update actual integrity
-				self.Integrity[plr] += (updateStates[plr].Integrity)
+				self.Integrity[plr] = math.min(self.Integrity[plr] + (updateStates[plr].Integrity), 100)
 				self.Intensity[plr] += (updateStates[plr].Intensity)
 				
 				-- No plans for beyond 1v1, so no techdebt here

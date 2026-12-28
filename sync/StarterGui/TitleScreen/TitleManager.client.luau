@@ -307,8 +307,8 @@ function onVSPlayer(ch)
 		return
 	end
 	
-	ch.Request.Activated:Connect(function()
-		rStorage.Events.Versus.DuelRequest:FireServer(ch.Name)
+	ch:WaitForChild("Request").Activated:Connect(function()
+		rStorage.Events.Versus.DuelRequest:FireServer(Players:FindFirstChild(ch.Name))
 	end)
 end
 

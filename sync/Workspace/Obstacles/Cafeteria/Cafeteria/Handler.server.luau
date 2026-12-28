@@ -4,9 +4,9 @@ local ts = game:GetService("TweenService")
 
 function onChange()
 	local state = model.PrimaryPart:GetAttribute("State")
-	model.ClearPart.Water.Enabled = (state == "Active")
-	model.OIL.Sizzle.Playing = (state == "Active")
-	model.OIL.Sparks.Enabled = (state == "Active")
+	model.ClearPart.Water.Enabled = (state == "Activated")
+	model.OIL.Sizzle.Playing = (state == "Activated")
+	model.OIL.Sparks.Enabled = (state == "Activated")
 	
 	model.Debounce.Value = false -- Ready to change
 end

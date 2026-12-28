@@ -345,7 +345,7 @@ function ready(startTime, gamemode, isVersus)
 			ts:Create(game.Workspace.CurrentCamera, TweenInfo.new(1.5, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut),
 				{
 					CFrame = CFrame.new(
-						facility.SpawnLocation.CFrame * Vector3.new(0, 20, 40),
+						facility:WaitForChild("SpawnLocation").CFrame * Vector3.new(0, 20, 40),
 						facility.StatusScreens.MainScreen.Position
 					)
 				}
@@ -1076,6 +1076,7 @@ function garbageUpdate(changed)
 				-- Update count
 				if enemyCounts[enemyName] == nil or gst < group.SendTime then
 					image.Visible = false
+					image.Count.Visible = ((enemyCounts[enemyName] or 0) > 1)
 					image.Count.Text = enemyCounts[enemyName] and tostring(enemyCounts[enemyName]) or "0" -- the stuff 90s programmers did to save memory
 					continue
 				end
