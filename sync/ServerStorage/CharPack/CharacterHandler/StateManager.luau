@@ -855,43 +855,7 @@ return function()
 		repeat
 			task.wait()
 		until charStateValue.Value == lastIdle -- Wait until best moment
-		local bp = DSHandler:GetValue(plr, "Backpack")
-		local slots = {name}
-		if name == "Ranged" then
-			slots = {"Ranged1", "Ranged2"}
-		end
-		if state == true then -- Remove
-			for i, slot in ipairs(slots) do
-				if bp[slot] == nil then
-					continue
-				end
-				if char:FindFirstChild(bp[slot]) then -- Remove tool
-					char:FindFirstChild(bp[slot]):Destroy()
-				end
-				if plr == char then -- No backpack
-					return nil
-				end
-				if plr.Backpack:FindFirstChild(bp[slot]) then -- Remove tool
-					plr.Backpack:FindFirstChild(bp[slot]):Destroy()
-				end
-			end
-		else -- Reassign
-			for i, slot in ipairs(slots) do
-				if bp[slot] == nil then
-					continue
-				end
-				if rStorage.CombatItems[name.."Weapons"]:FindFirstChild(bp[slot]) == nil then
-					continue -- Tool invalid
-				end
-				if plr == char then -- No backpack
-					return nil
-				end
-				if char:FindFirstChild(bp[slot]) == nil and plr.Backpack:FindFirstChild(bp[slot]) == nil then -- Add tool
-					local clone = rStorage.CombatItems[name.."Weapons"]:FindFirstChild(bp[slot]):Clone()
-					clone.Parent = plr.Backpack
-				end
-			end
-		end
+		-- placeholder
 	end
 
 	function toggleSeal(name, state, reconfigure) -- TRUE = sealed

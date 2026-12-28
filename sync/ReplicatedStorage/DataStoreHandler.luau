@@ -73,6 +73,7 @@ local keys = {
 	"LicensedRank",
 	"UncappedLicensedRank",
 	"LastLogin",
+	"MasterTests"
 }
 
 local tablekeys = {

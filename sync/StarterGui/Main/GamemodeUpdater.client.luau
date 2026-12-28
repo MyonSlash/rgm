@@ -644,7 +644,7 @@ function tutorial(step, substep, greens)
 			tutorial(9)
 		end
 	elseif step == 9 then
-		tweens.UI.In.Grading:Play()
+		tweens.UI.ConditionalIn.Grading:Play()
 		updatePopup(
 			"Integrity",
 			"But if a hazard is <b>left alone,</b> it'll eventually drain <b>Reactor Integrity.</b> The reactor <b>explodes</b> at 0% Integrity.",

@@ -245,15 +245,9 @@ function onRelease()
 			release:Stop(0.4)
 		end)
 		
-		handler.MomentumController.TempSpeed.Value = mag
-		local count = 0
-		repeat
-			-- You are guaranteed 4 ticks of full speed
-			slideVel.PlaneVelocity = Vector2.new(lv.X, lv.Z) * mag
-			handler.MomentumController.TempSpeed.Value = mag
-			count += 1
-			task.wait()
-		until count >= 4 and (char.Humanoid.MoveDirection.Magnitude > 0.01 or count >= 20) -- can stop
+		slideVel.Enabled = false
+		char.CharacterHandler.MomentumController.TempSpeed.Value = mag
+		rStorage.Events.Impulse:FireClient(plr, mag)
 	end
 	
 	ke:Fire("Release")

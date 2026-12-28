@@ -298,7 +298,7 @@ function onEnd(res)
 	frame.PointPopup.Visible = false
 	
 	-- Populate results
-	plr.PlayerGui.Death.DeathManager.Fadeout:Fire()
+	plr.PlayerGui:WaitForChild("Death").DeathManager.Fadeout:Fire()
 	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("Versus")
 	local opponent = plr.Name
 	for name, val in pairs(res.Score) do

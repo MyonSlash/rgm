@@ -1974,6 +1974,11 @@
               ]
             },
             {
+              "name": "Impulse",
+              "className": "RemoteEvent",
+              "guid": "660365"
+            },
+            {
               "name": "IServer",
               "className": "RemoteFunction",
               "guid": "34427"
@@ -24104,6 +24109,26 @@
                               "name": "Value",
                               "className": "TextLabel",
                               "guid": "37140"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "658674"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "658677"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "658678"
+                            },
+                            {
+                              "name": "Value",
+                              "className": "TextLabel",
+                              "guid": "658695"
                             }
                           ]
                         },

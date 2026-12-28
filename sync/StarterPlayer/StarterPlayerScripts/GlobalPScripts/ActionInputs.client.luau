@@ -388,14 +388,6 @@ function onInput(key, processed)
 			if currentKicks ~= nil then
 				char = plr.Character
 				if char:FindFirstChild(currentKicks) then
-					local predictor = kicksClient:FindFirstChild(currentKicks)
-					if predictor then
-						task.spawn(function()
-							pcall(function()
-								require(predictor).Trigger(char)
-							end)
-						end)
-					end
 					if char:FindFirstChild(currentKicks):FindFirstChild("Trigger") then
 						char:FindFirstChild(currentKicks).Trigger:FireServer()
 					end
@@ -461,6 +453,43 @@ function stopInput(key, processed)
 end
 
 uis.InputEnded:Connect(stopInput)
+
+-- VERY TEMPORARY LIMITED SCOPE
+local impulse = nil
+function applyImpulse(mag)
+	if not char or not char.PrimaryPart or not char.PrimaryPart:FindFirstChild("RootAttachment") then
+		return
+	end
+	-- Client sided impulse
+	if impulse then
+		impulse:Destroy()
+	end
+	local slideVel = Instance.new("LinearVelocity")
+	slideVel.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
+	slideVel.ForceLimitMode = Enum.ForceLimitMode.Magnitude
+	slideVel.MaxForce = 99999
+	slideVel.Attachment0 = char.PrimaryPart.RootAttachment
+	slideVel.RelativeTo = Enum.ActuatorRelativeTo.World
+	slideVel.PrimaryTangentAxis = Vector3.new(1, 0, 0)
+	slideVel.SecondaryTangentAxis = Vector3.new(0, 0, 1)
+	slideVel.PlaneVelocity = char.Humanoid.MoveDirection * mag
+	slideVel.Enabled = false
+	slideVel.Parent = char.PrimaryPart
+	
+	impulse = slideVel
+	
+	slideVel.Attachment0 = char.PrimaryPart.RootAttachment
+	slideVel.Parent = char.PrimaryPart
+	local ticks = 0
+	repeat
+		ticks += 1
+		task.wait()
+	until ticks >= 20 or (ticks >= 4 and char.Humanoid.MoveDirection.Magnitude > 0.1)
+	if slideVel then
+		slideVel:Destroy()
+	end
+end
+rStorage.Events.Impulse.OnClientEvent:Connect(applyImpulse)
 
 function charAdd(y)
 	char = y

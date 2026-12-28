@@ -44,7 +44,7 @@ function module.CalcLicensedRank(plr)
 	end
 	
 	local cap = 32
-	local tests = DSHandler:GetValue(plr, "MasterTests")
+	local tests = DSHandler:GetValue(plr, "MasterTests") or {["Candidate Master"] = false}
 	for i, v in pairs(tests) do
 		-- Convert Master Test info to a cap
 		if v == false then -- Capped at min(current cap, new cap)
@@ -195,7 +195,10 @@ end
 -- Resubmitting lost records
 function playerAdded(plr)
 	local pending = DSHandler:GetValue(plr, "PendingRecords")
-	if not pending or #pending == 0 then return end
+	if not pending or #pending == 0 then
+		task.spawn(module.CalcLicensedRank, plr)
+		return
+	end
 
 	local done = {}
 	for i = #pending, 1, -1 do
@@ -216,8 +219,6 @@ function playerAdded(plr)
 		return existing
 	end)
 	
-	task.spawn(module.CalcLicensedRank, plr)
-	
 	-- Reassign lamps
 	local records = DSHandler:GetValue(plr, "Records")
 	DSHandler.UpdateValue(plr, "Lamps", function(lamps)
@@ -229,6 +230,8 @@ function playerAdded(plr)
 		end
 		return lamps
 	end)
+	
+	task.spawn(module.CalcLicensedRank, plr)
 end
 
 for i, v in ipairs(Players:GetPlayers()) do
