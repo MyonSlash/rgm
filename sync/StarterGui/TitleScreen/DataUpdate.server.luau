@@ -78,6 +78,7 @@ function onUpdate(p, k)
 	end
 	
 	if p == plr then
+		script.Parent.MainMenu.Content.License.Rank.Text = ranks[p]
 		script.Parent.MainMenu.Content.Options.Tests.Visible = (lr >= 26)
 	elseif vsMenu.List:FindFirstChild(p.Name) then
 		vsMenu.List[p.Name].Rank.Text = ranks[p]

@@ -13,9 +13,12 @@ local duels = manager:GetLink()
 local requests = {
 	-- [Player] = name or nil
 }
+local cache = {} -- Last opponents
 
 -- Main "functionality"
 function request(sender, receiver)
+	-- new protection: defaults to a rematch
+	receiver = receiver or cache[sender]
 	if receiver == nil then
 		rStorage.Events.Popup:InvokeClient(sender, "yo", "Your opponent disappeared on you...???")
 		return
@@ -61,6 +64,9 @@ function request(sender, receiver)
 	
 	if response == "Yes" then
 		-- DUEL
+		cache[sender] = receiver
+		cache[receiver] = sender
+		
 		local res = manager.Start(sender, receiver)
 		if res == false then
 			task.spawn(function()

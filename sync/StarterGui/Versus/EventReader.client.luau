@@ -63,7 +63,27 @@ local tweens = {
 		Player = ts:Create(frame.Matchup.Score.PlayerFlash, infoLine, {BackgroundTransparency = 1}),
 		Opp = ts:Create(frame.Matchup.Score.OppFlash, infoLine, {BackgroundTransparency = 1}),
 		Point = ts:Create(frame.PointPopup, infoLong, {TextTransparency = 1, TextStrokeTransparency = 1})
-	}
+	},
+	Results = {
+		Phase1 = {
+			ts:Create(frame.Results.WinLose.Content.Value, infoOut, {TextTransparency = 0, TextStrokeTransparency = 0, Size = UDim2.fromScale(1, 1)}),
+			ts:Create(frame.Results.TopVig, infoLine, {BackgroundTransparency = 0.25}),
+			ts:Create(frame.Results.BottomVig, infoLine, {BackgroundTransparency = 0.25}),
+			ts:Create(frame.Results, infoLine, {BackgroundTransparency = 0.25}),
+		},
+		Phase2 = {
+			ts:Create(frame.Results.WinLose.Content, infoIn, {Position = UDim2.fromScale(0.5, 0), AnchorPoint = Vector2.new(0.5, 0)}),
+			ts:Create(frame.Results.Content, infoIn, {Position = UDim2.fromScale(0.5, 0.5)}),
+		},
+		Out = {
+			ts:Create(frame.Results.WinLose.Content, infoIn, {Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5)}),
+			ts:Create(frame.Results.WinLose.Content.Value, infoIn, {TextTransparency = 1, TextStrokeTransparency = 1, Size = UDim2.fromScale(2, 2)}),
+			ts:Create(frame.Results.Content, infoIn, {Position = UDim2.fromScale(1.5, 0.5)}),
+			ts:Create(frame.Results.TopVig, infoLine, {BackgroundTransparency = 1}),
+			ts:Create(frame.Results.BottomVig, infoLine, {BackgroundTransparency = 1}),
+			ts:Create(frame.Results, infoLine, {BackgroundTransparency = 1}),
+		}
+	},
 }
 for key, _ in pairs(gPopupFormats) do
 	tweens.Garbage[key] = {
@@ -134,6 +154,7 @@ function onStart(opponent, startTime)
 	end
 	
 	resetTweens()
+	endResults()
 	plr.PlayerGui.TitleScreen.TitleManager.End:Fire()
 	
 	frame.Intro.Visible = false
@@ -209,12 +230,13 @@ function onPoint(recipient, newScore, endTime)
 	frame.Matchup.Visible = false
 	frame.Matchup.Frame.Visible = false
 	frame.Matchup.Score.Visible = true
+	frame.PointPopup.Text = "POINT!"
 	frame.PointPopup.Visible = true
 	frame.PointPopup.TextTransparency = 0
 	frame.PointPopup.TextStrokeTransparency = 0
 	
 	local oldScore = {}
-	local opponent = nil
+	local opponent = plr.Name -- dumb fallback
 	for pName, val in pairs(newScore) do -- What was the state BEFORE the point scored
 		if pName == recipient then
 			oldScore[pName] = val - 1
@@ -262,15 +284,81 @@ function onEnd(res)
 	battleInfo = {} -- Clear all data because we have a full result here to ref
 	plr.PlayerGui.Main.GamemodeUpdater.TweenOut:Fire()
 	
-	-- rest of the owl
+	frame.Results.Visible = false
+	playGroup(tweens.Results.Out)
 	
+	frame.PointPopup.Visible = true
+	frame.PointPopup.TextTransparency = 0
+	frame.PointPopup.TextStrokeTransparency = 0
+	frame.PointPopup.Text = "FINISH!"
+	frame.Sounds.End:Play()
+	task.wait(1)
+	tweens.Score.Point:Play()
+	task.wait(2)
+	frame.PointPopup.Visible = false
 	
-	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("Versus")
+	-- Populate results
+	local opponent = plr.Name
+	for name, val in pairs(res.Score) do
+		if name ~= plr.Name then
+			opponent = Players:FindFirstChild(name)
+			if opponent == nil then
+				opponent = name
+			end
+			break
+		end
+	end
+	
+	if res.Winner == plr then
+		frame.Results.WinLose.Content.Value.Text = "WINNER"
+	elseif res.Winner == opponent then
+		frame.Results.WinLose.Content.Value.Text = "MONDAYED"
+	else
+		frame.Results.WinLose.Content.Value.Text = "DRAW"
+	end
+	for key, inst in pairs({Player = plr, Opp = opponent}) do
+		local directFrame = frame.Results.Content[key]
+		local name = typeof(inst) == "Instance" and inst.Name or inst
+		directFrame.Points.Text = tostring(res.Score[name])
+		directFrame.Value.Text = typeof(inst) == "Instance" and inst.DisplayName or inst
+	end
+	
+	frame.Results.Visible = true
+	playGroup(tweens.Results.Phase1)
+	task.wait(0.3)
+	task.spawn(function()
+		local clone = frame.Results.WinLose.Content.Value:Clone()
+		clone.TextStrokeTransparency = 1
+		clone.TextTransparency = 0
+		clone.ZIndex = 0
+		clone.Size = UDim2.fromScale(1, 1)
+		clone.Parent = frame.Results.WinLose.Content
+		local tw = ts:Create(clone, infoIn, {Size = UDim2.fromScale(3, 3), TextTransparency = 1})
+		tw:Play()
+		tw.Completed:Wait()
+		clone:Destroy()
+		tw:Destroy()
+	end)
+	task.wait(1)
+	playGroup(tweens.Results.Phase2)
+end
+function endResults()
+	playGroup(tweens.Results.Out)
+	task.wait(0.5)
+	frame.Results.Visible = false
 end
 
 vEvents.Started.OnClientEvent:Connect(onStart)
 vEvents.PointScored.OnClientEvent:Connect(onPoint)
 vEvents.Finished.OnClientEvent:Connect(onEnd)
+
+frame.Results.Content.Back.Activated:Connect(function()
+	endResults()
+	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("Versus")
+end)
+frame.Results.Content.Rematch.Activated:Connect(function()
+	vEvents.DuelRequest:FireServer()
+end)
 
 -- Receiver (for individual stuff)
 function preservedUpdate(newInfo, parent)
@@ -312,7 +400,7 @@ function onPopup(val, origin, gType)
 	end
 	
 	-- Set the new values for the popup
-	if oTime - gChains[gType].Origin > 1 then
+	if oTime - gChains[gType].Origin > 1.5 then
 		gChains[gType].Value = 0
 	end
 	gChains[gType].Value += val

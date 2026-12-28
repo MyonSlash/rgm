@@ -234,6 +234,9 @@ local runInfo = nil
 local latest = 0
 local currentStart = 0
 
+local lastGarbage = {} -- To read pos/neg edges of groups activating, etc.
+local gTweens = {}
+
 -- Helpers
 local kbFormats = {
 	Dash = "<b>%*</b> Dash / Redash",
@@ -861,6 +864,15 @@ function reset(gamemode, id)
 	popups.Hint.Visible = false
 	popups.SplitTime.Visible = false
 	popups.Clear.Visible = false
+	frame.Garbage.Visible = false
+	
+	for gFrame, list in pairs(gTweens) do
+		for _, tween in pairs(list) do
+			tween:Destroy()
+		end
+	end
+	gTweens = {}
+	lastGarbage = {}
 	
 	db = false
 	lastStep = 0
@@ -879,11 +891,21 @@ function vsReset(opp, id)
 	popups.Hint.Visible = false
 	popups.SplitTime.Visible = false
 	popups.Clear.Visible = false
+	frame.Garbage.Visible = false
+	
+	for gFrame, list in pairs(gTweens) do
+		for _, tween in pairs(list) do
+			tween:Destroy()
+		end
+	end
+	gTweens = {}
+	lastGarbage = {}
 
 	db = false
 	lastStep = 0
 end
 vEvents:WaitForChild("Started").OnClientEvent:Connect(vsReset)
+vEvents:WaitForChild("Finished").OnClientEvent:Connect(vsReset)
 
 -- GUI specific functionality
 function mainUpdate(inst)
@@ -1033,8 +1055,6 @@ function versusUpdate(inst)
 	inst.OppName.Text = runStats.Opponent.Name
 end
 
-local lastGarbage = {} -- To read pos/neg edges of groups activating, etc.
-local gTweens = {}
 function garbageUpdate(changed)
 	local garbage = runStats.Garbage and runStats.Garbage[plr.Name]
 	if garbage == nil then
@@ -1241,7 +1261,12 @@ function trackObstacle(inst, key)
 		return -- Something nested inside or on the wrong layer otherwise
 	end
 	
+	local origFacil = facility
 	local pPart = inst.PrimaryPart
+	repeat
+		pPart = inst.PrimaryPart
+		task.wait()
+	until facility ~= origFacil or pPart ~= nil
 	local wPart = uiBank.Indicator:Clone()
 	local prompt = uiBank.Prompt:Clone()
 	prompt.Parent = pPart
@@ -1292,7 +1317,6 @@ function trackObstacle(inst, key)
 			wPart.Squares.PressOutline.Visible = false
 		end
 	end)
-	
 	
 	local lastState = pPart:GetAttribute("State") or "Idle"
 	local toolType = nil

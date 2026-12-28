@@ -28734,6 +28734,42 @@
               ]
             },
             {
+              "name": "Results",
+              "className": "Frame",
+              "guid": "3254373",
+              "children": [
+                {
+                  "name": "BottomVig",
+                  "className": "Frame",
+                  "guid": "3254385"
+                },
+                {
+                  "name": "TopVig",
+                  "className": "Frame",
+                  "guid": "3254386",
+                  "children": [
+                    {
+                      "name": "UIGradient",
+                      "className": "UIGradient",
+                      "guid": "3254411"
+                    }
+                  ]
+                },
+                {
+                  "name": "WinLose",
+                  "className": "Frame",
+                  "guid": "3254387",
+                  "children": [
+                    {
+                      "name": "Content",
+                      "className": "Frame",
+                      "guid": "3254388"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "name": "SFX",
               "className": "Folder",
               "guid": "664081"
@@ -28747,6 +28783,11 @@
                   "name": "Challenge",
                   "className": "Sound",
                   "guid": "35180"
+                },
+                {
+                  "name": "End",
+                  "className": "Sound",
+                  "guid": "3255445"
                 },
                 {
                   "name": "MatchPoint",

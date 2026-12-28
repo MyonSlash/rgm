@@ -392,7 +392,10 @@ function module.Initiate(facility)
 				fPack.HazardManager.ToggleHazard(inst, false, failed)
 			end
 			if pPart:GetAttribute("Target") and pPart:GetAttribute("Target") ~= 0 then
-				inst:RemovePersistentPlayer(Players:GetPlayerByUserId(pPart:GetAttribute("Target")))
+				local pers = Players:GetPlayerByUserId(pPart:GetAttribute("Target"))
+				if pers then
+					inst:RemovePersistentPlayer(pers)
+				end
 			end
 			pPart:SetAttribute("Target", nil)
 			pPart:SetAttribute("State", "Idle")

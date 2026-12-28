@@ -26,7 +26,7 @@ const IntensityCurve = {
 		return math.clamp((5 - value)/5, 0, 1)
 	end,
 	GraceMultiplier = function(value)
-		return math.clamp(0.95^value, 0, 1)
+		return math.clamp(0.925^value, 0, 1)
 	end,
 	DecayMultiplier = function(value)
 		return math.clamp(value/10 + 0.7, 1, 2)
@@ -69,7 +69,11 @@ function Tracker:Finalize(culprit)
 		elseif culprit == self.Player2 then
 			self.Winner = self.Player1
 		end
-	end
+	elseif self.Score[self.Player1] > self.Score[self.Player2] then
+		self.Winner = self.Player1
+	elseif self.Score[self.Player1] < self.Score[self.Player2] then
+		self.Winner = self.Player2
+	end -- Otherwise is a tie
 
 	if self.Facility then
 		Handler.Reset(self.Facility, self.Player1)
@@ -82,6 +86,11 @@ function Tracker:Finalize(culprit)
 	for _, con in ipairs(self.Connections) do
 		con:Disconnect()
 	end
+	
+	self.Garbage = {
+		[self.Player1] = {},
+		[self.Player2] = {}
+	}
 
 	-- Send events
 	local clone = util.deepClone(self)
@@ -103,6 +112,20 @@ function Tracker:Finalize(culprit)
 			if plr:FindFirstChild("InRun") then
 				plr.InRun.Value = false
 			end
+			-- Last update!
+			gEvents.ReliableUpdateData:FireClient(plr, serialize({
+				Alive = true,
+				Score = self.Score,
+				FirstTo = self.FirstTo,
+				Round = self.Round,
+				Integrity = self.Integrity[plr],
+				Intensity = self.Intensity[plr],
+				Garbage = self.Garbage,
+				IntensityInfo = self.IntensityInfo[plr],
+				RoundTime = self.RoundTime, -- so far placeholder
+				Origin = game.Workspace:GetServerTimeNow(),
+				ID = self.StartTime
+			}))
 			vEvents.Finished:FireClient(plr, serialize(clone))
 		end
 	end
@@ -467,7 +490,7 @@ function Tracker:Start()
 		end
 
 		-- PLACEHOLDER CODE
-		local class = (inst.PrimaryPart and 	Part:GetAttribute("Class")) or "PipeLeak"
+		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "PipeLeak"
 		local values = util.BaseValues[class] or util.BaseValues.PipeLeak
 		if inst:FindFirstChild("HazardType") and inst.HazardType.Value == "Special" then
 			values = util.BaseValues.Capstone
@@ -478,7 +501,7 @@ function Tracker:Start()
 		self.Intensity[opponent] += values.Power * 2
 		
 		-- Send garbage
-		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40, inst:GetPivot().Position)
+		self:QueueGarbage(p, opponent, values.RP * (p.Surge.Value/cValues.SurgeCap * 4) * 40, inst:GetPivot().Position)
 	end
 	table.insert(self.Connections, self.Facility.Events.ObstacleClear.Event:Connect(onClear))
 
@@ -495,7 +518,7 @@ function Tracker:Start()
 		self.Intensity[opponent] += values.Power * 2
 
 		-- Send garbage
-		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40, inst:GetPivot().Position)
+		self:QueueGarbage(p, opponent, values.RP * (p.Surge.Value/cValues.SurgeCap * 4) * 40, inst:GetPivot().Position)
 	end
 	table.insert(self.Connections, self.Facility.Events.EnemyClear.Event:Connect(onKnockout))
 	
