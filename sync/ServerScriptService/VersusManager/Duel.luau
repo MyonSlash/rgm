@@ -233,7 +233,7 @@ function Tracker:StartRound()
 			-- Handles obstacle chaining
 			while self.Running do
 				if self.IntensityInfo[plr] and next(self.IntensityInfo[plr]) then
-					self.Handler.ObstacleManager.Chain(plr, 1, self.IntensityInfo[plr].GroupPercent)
+					self.Handler.ObstacleManager.Chain(plr, 1, self.IntensityInfo[plr].GroupPercent, nil, nil, self.IntensityInfo[plr])
 				end
 				task.wait()
 			end

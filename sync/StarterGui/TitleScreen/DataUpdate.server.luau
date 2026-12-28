@@ -61,8 +61,11 @@ function onUpdate(p, k)
 	end
 	
 	
-	local lr = DSHandler:GetValue(plr, "LicensedRank")
-	local ulr = DSHandler:GetValue(plr, "UncappedLicensedRank")
+	local lr = DSHandler:GetValue(p, "LicensedRank")
+	local ulr = DSHandler:GetValue(p, "UncappedLicensedRank")
+	if lr == nil then
+		return
+	end
 	
 	local actualOrder = Ranks[#Ranks]
 	for key, info in ipairs(Ranks) do
@@ -104,6 +107,7 @@ function onPlayer(p)
 	clone.Username.Text = p.Name
 	clone.DisplayName.Text = p.DisplayName
 	clone.Snapshot.Image = Players:GetUserThumbnailAsync(p.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size180x180)
+	clone.Rank.Text = ranks[p] or "-"
 	clone.Parent = vsMenu.List
 	
 	local function runUpdate()

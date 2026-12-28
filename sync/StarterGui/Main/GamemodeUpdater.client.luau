@@ -1263,10 +1263,6 @@ function trackObstacle(inst, key)
 	
 	local origFacil = facility
 	local pPart = inst.PrimaryPart
-	repeat
-		pPart = inst.PrimaryPart
-		task.wait()
-	until facility ~= origFacil or pPart ~= nil
 	local wPart = uiBank.Indicator:Clone()
 	local prompt = uiBank.Prompt:Clone()
 	prompt.Parent = pPart
@@ -1488,12 +1484,12 @@ function updateFacility()
 	
 	updateToFroms()
 	
-	for _, obst in pairs(facility.Obstacles:GetDescendants()) do
-		trackObstacle(obst, key)
-	end
 	table.insert(oConnections, facility.Obstacles.DescendantAdded:Connect(function(obst)
 		trackObstacle(obst, key)
 	end))
+	for _, obst in pairs(facility.Obstacles:GetDescendants()) do
+		task.spawn(trackObstacle, obst, key)
+	end
 end
 
 -- Initial tracking

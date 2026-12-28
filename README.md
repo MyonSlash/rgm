@@ -27,8 +27,9 @@ Using these abilities costs Flow, the blue bar below your health on the bottom l
 Dashing and fast falling also **attack** nearby enemies. Combine your abilities to take care of any raiders in the facility.
 
 ## how to play
-Go to https://www.roblox.com/games/72701298736394/Reactor-Grandmasters-Powerful-Pulse to access the game, and install Roblox if need be.
+Go to https://www.roblox.com/games/72701298736394/Reactor-Grandmasters-Powerful-Pulse to access the game, press the blue play button on that page, and install Roblox if need be.
 From there, follow ingame instructions, and good luck!
+**Note that Master Tests are being delayed to a later version.**
 
 ## ai disclaimer
 - The ONLY AI used for code was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:

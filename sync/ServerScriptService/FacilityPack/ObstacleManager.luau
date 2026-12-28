@@ -356,7 +356,7 @@ function module.Initiate(facility)
 			dMult = link[plr].IntensityInfo.GraceMultiplier or 1
 		elseif iTable then
 			aMult = iTable.WarnMultiplier or 1
-			dMult = iTable.DamageMultiplier or 1
+			dMult = iTable.GraceMultiplier or 1
 		end
 		
 		local origin = game.Workspace:GetServerTimeNow()
@@ -439,7 +439,7 @@ function module.Initiate(facility)
 		end
 	end
 	
-	function retState.Chain(plr, length, percent, override, noEnemies)
+	function retState.Chain(plr, length, percent, override, noEnemies, iInfo)
 		if chaining[plr] == true then return end -- Chaining in progress
 		
 		if override ~= nil and type(override) ~= "table" then
@@ -605,7 +605,8 @@ function module.Initiate(facility)
 				end
 			end
 			for i, inst in ipairs(total) do
-				local genSuccess = retState.ToggleObstacle(inst, true, plr)
+				local genSuccess = retState.ToggleObstacle(inst, true, plr, nil, iInfo)
+				if not genSuccess then continue end
 				if genSuccess then
 					remaining += 1
 				end
@@ -672,7 +673,7 @@ function module.Initiate(facility)
 					if not v:IsA("Model") then continue end
 					if v.PrimaryPart:GetAttribute("State") and v.PrimaryPart:GetAttribute("State") ~= "Idle" then continue end
 					
-					if retState.ToggleObstacle(v, true, plr) then
+					if retState.ToggleObstacle(v, true, plr, nil, iInfo) then
 						remaining += 1
 					else
 						continue

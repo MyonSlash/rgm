@@ -70,16 +70,13 @@ function updateRecords(modeChange, scopeChange)
 				"GetTableValue", "Records", recordView.Mode
 			)
 		elseif recordView.Scope == "World" then
-			if os.clock() - (lastUpdate[recordView.Mode] or 0) < 10 then
-				db = false
-				return
+			if os.clock() - (lastUpdate[recordView.Mode] or 0) >= 10 then
+				rCache[recordView.Mode][recordView.Scope] = rStorage.Events.Datastore.DataRequest:InvokeServer(
+					"GetRecords", recordView.Mode
+				)
+				lastUpdate[recordView.Mode] = os.clock()
 			end -- Ratelimit
-			
-			rCache[recordView.Mode][recordView.Scope] = rStorage.Events.Datastore.DataRequest:InvokeServer(
-				"GetRecords", recordView.Mode
-			)
 		end
-		lastUpdate[recordView.Mode] = os.clock()
 		
 		-- repopulate list
 		if records.Records:FindFirstChild(recordView.Mode) == nil then
@@ -146,6 +143,11 @@ function updateRecData(key, tk, v)
 		allPersonal = {[tk] = v}
 	end
 	
+	for name, _ in pairs(modeInfo:GetModes()) do
+		if rCache[name] == nil then
+			rCache[name] = {}
+		end
+	end
 	if type(allPersonal) == "table" then
 		for name, value in pairs(allPersonal) do
 			rCache[name] = rCache[name] or {}
@@ -171,6 +173,7 @@ for i, v in pairs(modeInfo:GetModes()) do
 	clone.Parent = records.Modes
 	
 	clone.Activated:Connect(function()
+		if db == true then return end
 		task.defer(updateRecords, (i ~= recordView.Mode), false)
 		recordView.Mode = i
 	end)
@@ -179,12 +182,14 @@ end
 for i, v in pairs(records.Scope:GetChildren()) do
 	if v.ClassName ~= "TextButton" then continue end
 	v.Activated:Connect(function()
+		if db == true then return end
 		task.defer(updateRecords, false, (i ~= recordView.Scope))
 		recordView.Scope = v.Name
 	end)
 end
 
 records.Refresh.Activated:Connect(function()
+	if db == true then return end
 	updateRecords(false, true)
 end)
 
