@@ -129,6 +129,7 @@ function Tracker:Finalize(culprit)
 			vEvents.Finished:FireClient(plr, serialize(clone))
 			
 			task.delay(3, function()
+				if plr == nil or plr.Parent == nil then return nil end
 				plr:LoadCharacterAsync()
 			end)
 		end

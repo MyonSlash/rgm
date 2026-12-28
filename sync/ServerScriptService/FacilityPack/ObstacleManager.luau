@@ -393,7 +393,7 @@ function module.Initiate(facility)
 			end
 			if pPart:GetAttribute("Target") and pPart:GetAttribute("Target") ~= 0 then
 				local pers = Players:GetPlayerByUserId(pPart:GetAttribute("Target"))
-				if pers then
+				if pers and pers.Parent then
 					inst:RemovePersistentPlayer(pers)
 				end
 			end
