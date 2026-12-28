@@ -31,6 +31,8 @@ Go to https://www.roblox.com/games/72701298736394/Reactor-Grandmasters-Powerful-
 From there, follow ingame instructions, and good luck!
 **Note that Master Tests are being delayed to a later version.**
 
+If you want to see a Versus duel, here it is: https://youtu.be/wc_CD83TZE0
+
 ## ai disclaimer
 - The ONLY AI used for code was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
 ```lua
