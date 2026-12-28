@@ -91,7 +91,7 @@ function cameraTween(dt)
 	end
 	
 	local core = plr.Facility.Value:FindFirstChild("ReactorCore")
-	if core then
+	if core and core:FindFirstChild("Inner") then
 		camera.CFrame = core.Inner.CFrame * CFrame.Angles(0, math.rad(cRotation), 0) * CFrame.new(0, 0, 35)
 	end
 end

@@ -298,6 +298,8 @@ function onEnd(res)
 	frame.PointPopup.Visible = false
 	
 	-- Populate results
+	plr.PlayerGui.Death.DeathManager.Fadeout:Fire()
+	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("Versus")
 	local opponent = plr.Name
 	for name, val in pairs(res.Score) do
 		if name ~= plr.Name then
@@ -354,7 +356,6 @@ vEvents.Finished.OnClientEvent:Connect(onEnd)
 
 frame.Results.Content.Back.Activated:Connect(function()
 	endResults()
-	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("Versus")
 end)
 frame.Results.Content.Rematch.Activated:Connect(function()
 	vEvents.DuelRequest:FireServer()

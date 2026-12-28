@@ -127,6 +127,10 @@ function Tracker:Finalize(culprit)
 				ID = self.StartTime
 			}))
 			vEvents.Finished:FireClient(plr, serialize(clone))
+			
+			task.delay(3, function()
+				plr:LoadCharacterAsync()
+			end)
 		end
 	end
 
