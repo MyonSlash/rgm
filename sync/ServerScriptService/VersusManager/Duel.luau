@@ -142,6 +142,7 @@ function Tracker:StartRound()
 				Round = self.Round,
 				Integrity = self.Integrity[plr],
 				Intensity = self.Intensity[plr],
+				Garbage = self.Garbage,
 				IntensityInfo = self.IntensityInfo[plr],
 				RoundTime = self.RoundTime, -- so far placeholder
 				Origin = game.Workspace:GetServerTimeNow(),
@@ -535,6 +536,11 @@ function Tracker:Start()
 			if ind then -- Next group!
 				table.remove(self.Garbage[plr], ind)
 			end
+			gEvents.ReliableUpdateData:FireClient(plr, {
+				Garbage = self.Garbage,
+				Origin = game.Workspace:GetServerTimeNow(),
+				ID = self.StartTime
+			})
 		end))
 		table.insert(self.Connections, plr.CharacterAdded:Connect(function(char)
 			onChar(plr, char)

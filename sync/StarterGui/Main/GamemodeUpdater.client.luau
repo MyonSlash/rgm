@@ -788,11 +788,15 @@ popups.Hint.MouseLeave:Connect(function()
 end)
 
 -- Updates
+const destKeys = { -- Destructive update
+	Garbage = true
+}
+
 function preservedUpdate(newInfo, parent)
 	-- Put ONLY changes in newInfo into parent
 	for i, v in pairs(newInfo) do
 		local trueKey = tonumber(i) or i
-		if type(v) == "table" then
+		if not destKeys[i] and type(v) == "table" then
 			parent[trueKey] = parent[trueKey] or {}
 			preservedUpdate(v, parent[trueKey])
 		else
@@ -1035,22 +1039,23 @@ function garbageUpdate(changed)
 		garbage = {}
 	end
 	
+	local gst = game.Workspace:GetServerTimeNow()
 	if changed then -- Actually reassign slots
 		-- 2 loops, slower but readable
 		for i, group in ipairs(garbage) do
-			local frame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
-			if frame == nil then
+			local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
+			if gFrame == nil then
 				-- TODO: Play sfx: group spawned
-				frame = script.Group:Clone()
-				frame.Name = tostring(i)
-				frame.Parent = frame.Garbage.Enemies
+				gFrame = script.Group:Clone()
+				gFrame.Name = tostring(i)
+				gFrame.Parent = frame.Garbage.Enemies
 			end
 			
 			-- Populate enemy indicators
 			local enemyCounts = {} -- For the images
 			local lastVal = group.Value
 			while lastVal >= 1 do
-				local wouldSpawn, rem = util.enemySpawns(lastVal)
+				local wouldSpawn, rem = util.enemySpawns(lastVal, {RoundTime = runStats.RoundTime})
 				lastVal = rem
 				for _, enemy in ipairs(wouldSpawn) do
 					if enemyCounts[enemy] == nil then
@@ -1060,17 +1065,21 @@ function garbageUpdate(changed)
 				end
 			end
 			for enemyName, _ in pairs(eImages) do
-				local image = frame.Content:FindFirstChild(enemyName)
+				local image = gFrame.Content:FindFirstChild(enemyName)
 				if image == nil then
 					image = script.EnemyIcon:Clone()
-					image.Parent = frame.Content
+					image.Name = enemyName
+					image.Image = eImages[enemyName]
+					image.Parent = gFrame.Content
 				end
 				
 				-- Update count
-				if enemyCounts[enemyName] == 0 then
+				if enemyCounts[enemyName] == nil or gst < group.SendTime then
 					image.Visible = false
+					image.Count.Text = enemyCounts[enemyName] and tostring(enemyCounts[enemyName]) or "0" -- the stuff 90s programmers did to save memory
 					continue
 				end
+				
 				image.Visible = true
 				image.Count.Visible = (enemyCounts[enemyName] > 1)
 				image.Count.Text = tostring(enemyCounts[enemyName])
@@ -1084,24 +1093,26 @@ function garbageUpdate(changed)
 	end
 	-- Move fill bars only
 	local vis = false
-	local gst = game.Workspace:GetServerTimeNow()
 	for i, group in ipairs(garbage) do
 		local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
 		if gFrame == nil then continue end -- Will return nil on groups w/ val < 1
 		
+		vis = true
+		
+		gFrame.Progress.BackgroundColor3 = (gst >= group.SendTime and Color3.fromRGB(200, 0, 0)) or Color3.fromRGB(125, 0, 0)
 		gFrame.Progress.Size = UDim2.fromScale(math.clamp((gst - group.Origin)/(group.SendTime - group.Origin), 0, 1), 1)
+		-- Positive edge detection (SCUFF 1000)
 		if gst >= group.SendTime and gFrame.Content.NumValue.Visible then
 			-- TODO: Play SFX: Group active!
-			gFrame.Content.NumValue.Visible = false
 			-- Show the actual enemy population
 			for _, enemy in ipairs(gFrame.Content:GetChildren()) do
-				if enemy:IsA("ImageLabel") then
+				if enemy:IsA("ImageLabel") and enemy.Count.Text ~= "0" then
 					enemy.Visible = true
 				end
 			end
-			
-			gFrame.Progress.BackgroundColor3 = Color3.new(200, 0, 0)
 		end
+		gFrame.Content.NumValue.Visible = (gst < group.SendTime)
+		
 		local rawValue = util.format_int(group.Value, 2)
 		gFrame.Content.NumValue.Text = string.format(
 			"%*<font size='40'>%*</font>",
@@ -1109,6 +1120,7 @@ function garbageUpdate(changed)
 			string.sub(rawValue, -3)
 		)
 	end
+	frame.Garbage.Visible = vis
 end
 
 const updateBinds = {
