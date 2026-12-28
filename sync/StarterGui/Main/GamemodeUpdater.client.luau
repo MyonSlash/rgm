@@ -1049,6 +1049,8 @@ function garbageUpdate(changed)
 	if changed then -- Actually reassign slots
 		-- 2 loops, slower but readable
 		for i, group in ipairs(garbage) do
+			if group == nil then continue end
+			
 			local comp = mapped[group.Origin] and lastGarbage[mapped[group.Origin]]
 			local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
 			if gFrame == nil then
@@ -1063,7 +1065,7 @@ function garbageUpdate(changed)
 			end
 			
 			gFrame.Progress.Visible = (not group.Sent)
-			if comp == nil then -- You can do diff operations here
+			if comp ~= nil then -- You can do diff operations here
 				if group.Sent and comp.Value > group.Value then
 					-- A wave was sent! Flash
 					gFrame.BackgroundColor3 = Color3.new(0, 1, 1)
