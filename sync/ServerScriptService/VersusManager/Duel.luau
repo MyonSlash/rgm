@@ -3,6 +3,7 @@ local module = {}
 -- Services
 const rStorage = game:GetService("ReplicatedStorage")
 const RunService = game:GetService("RunService")
+const Players = game:GetService("Players")
 const vEvents = rStorage.Events.Versus
 const gEvents = rStorage.Events.Gamemodes
 const Handler = require(game:GetService("ServerScriptService").FacilityPack)
@@ -31,10 +32,29 @@ const IntensityCurve = {
 		return math.clamp(value/10 + 0.7, 1, 2)
 	end,
 	GroupPercent = function(value)
-		return math.clamp(value * 0.1 + 0.5, 0.5, 1)
+		return math.clamp(value * 0.1 + 0.5, 0.5, 0.75) -- So no one steals a group entirely
 	end,
 }
 const garbageCutoff = 0.5 -- A group 0.5 seconds away from being sent cannot get more
+
+-- tiny helper here:
+function serialize(info)
+	-- because remote events turn [Username] (Instance) into [ (Username)] (string)
+	-- WHOSE IDEA WAS THIS AT ROBLOX???
+	local newTable = {}
+	for key, val in pairs(info) do
+		local trueKey = key
+		if typeof(key) == "Instance" and key:IsA("Player") then
+			trueKey = key.Name
+		end
+		if type(val) == "table" then
+			newTable[trueKey] = serialize(val)
+		else
+			newTable[trueKey] = val
+		end
+	end
+	return newTable
+end
 
 -- Tracker-specific stuff
 function Tracker:Finalize(culprit)
@@ -51,9 +71,9 @@ function Tracker:Finalize(culprit)
 		end
 	end
 
-	if self.Facility and self.Handler then
-		self.Handler.Reset(self.Facility, self.Player1)
-		self.Handler.Reset(self.Facility, self.Player2)
+	if self.Facility then
+		Handler.Reset(self.Facility, self.Player1)
+		Handler.Reset(self.Facility, self.Player2)
 		self.Facility.StatusScreens.MainScreen.SurfaceGui.Versus.Visible = false
 		self.Facility.StatusScreens.MainScreen.SurfaceGui.Content.Visible = true
 	end
@@ -72,7 +92,8 @@ function Tracker:Finalize(culprit)
 	clone.Connections = nil
 	clone.Handler = nil
 	clone.Facility = nil
-
+	clone.Chains = nil
+	
 	-- Send players back
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		if plr then
@@ -82,7 +103,7 @@ function Tracker:Finalize(culprit)
 			if plr:FindFirstChild("InRun") then
 				plr.InRun.Value = false
 			end
-			vEvents.Finished:FireClient(plr, clone)
+			vEvents.Finished:FireClient(plr, serialize(clone))
 		end
 	end
 
@@ -90,8 +111,11 @@ function Tracker:Finalize(culprit)
 end
 
 function Tracker:StartRound()
-	-- Reload both characters
 	if not self.Active then return end
+	
+	-- Reload both characters
+	self.Player1:LoadCharacterAsync()
+	self.Player2:LoadCharacterAsync()
 	
 	local checks = 0
 	
@@ -132,7 +156,7 @@ function Tracker:StartRound()
 			for stat, func in pairs(IntensityCurve) do
 				self.IntensityInfo[plr][stat] = func(0)
 			end
-			gEvents.ReliableUpdateData:FireClient(plr, {
+			gEvents.ReliableUpdateData:FireClient(plr, serialize({
 				Opponent = {
 					Integrity = self.Integrity[opponent],
 				},
@@ -147,7 +171,7 @@ function Tracker:StartRound()
 				RoundTime = self.RoundTime, -- so far placeholder
 				Origin = game.Workspace:GetServerTimeNow(),
 				ID = self.StartTime
-			})
+			}))
 			local char = plr.Character or plr.CharacterAdded:Wait()
 			checks += 1
 			if char then
@@ -216,7 +240,7 @@ function Tracker:AwardPoint(plr)
 	-- remember: THIS FIRES BEFORE THE POINTSCORED
 	for _, p in ipairs({self.Player1, self.Player2}) do
 		local opponent = (p == self.Player1 and self.Player2) or self.Player1
-		gEvents.ReliableUpdateData:FireClient(p, {
+		gEvents.ReliableUpdateData:FireClient(p, serialize({
 			Opponent = {
 				Integrity = self.Integrity[opponent],
 			},
@@ -228,7 +252,7 @@ function Tracker:AwardPoint(plr)
 			RoundTime = self.RoundTime, -- so far placeholder
 			Origin = game.Workspace:GetServerTimeNow(),
 			ID = self.StartTime
-		})
+		}))
 	end
 	
 	vEvents.PointScored:FireClient(self.Player1, plr, self.Score)
@@ -278,7 +302,7 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 	-- Try to cancel your pending garbage first.
 	local cancelledGroups = {}
 	for i, group in ipairs(self.Garbage[sender]) do
-		if group.Sent == false then
+		if group.Sent == false and gst < group.SendTime then
 			-- You can cancel multiple groups at once
 			local cancelAmt = math.min(val, group.Value)
 			group.Value -= cancelAmt
@@ -327,16 +351,16 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 	self.RoundStats[self.Round].GarbageDefended[sender] += cancelled
 	self.RoundStats[self.Round].GarbageSent[sender] += sent
 	
-	gEvents.ReliableUpdateData:FireClient(sender, {
+	gEvents.ReliableUpdateData:FireClient(sender, serialize({
 		Garbage = self.Garbage,
 		Origin = gst,
 		ID = self.StartTime
-	})
-	gEvents.ReliableUpdateData:FireClient(target, {
+	}))
+	gEvents.ReliableUpdateData:FireClient(target, serialize({
 		Garbage = self.Garbage,
 		Origin = gst,
 		ID = self.StartTime
-	})
+	}))
 end
 
 function Tracker:Start()
@@ -352,7 +376,7 @@ function Tracker:Start()
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		local opponent = (plr == self.Player1 and self.Player2) or self.Player1
 		vEvents.Started:FireClient(plr, opponent, self.StartTime)
-		gEvents.ReliableUpdateData:FireClient(plr, {
+		gEvents.ReliableUpdateData:FireClient(plr, serialize({
 			Opponent = {
 				Integrity = self.Integrity[opponent],
 				Name = opponent.DisplayName,
@@ -365,7 +389,7 @@ function Tracker:Start()
 			RoundTime = self.RoundTime, -- so far placeholder
 			Origin = game.Workspace:GetServerTimeNow(),
 			ID = self.StartTime
-		})
+		}))
 	end
 	
 	-- Intro sequence
@@ -422,6 +446,9 @@ function Tracker:Start()
 				})
 				
 				if self.Integrity[plr] <= 0 then
+					plr.Character.CharacterHandler.DeathManager.Died:Fire()
+					self.Handler.ReactorManager.Explode()
+					vEvents.Exploded:FireClient(plr, {Reason = "Reactor"})
 					self:AwardPoint(opponent)
 					break
 				end
@@ -465,12 +492,6 @@ function Tracker:Start()
 
 		-- Send garbage
 		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40)
-		
-		gEvents.UpdateData:FireClient(opponent, {
-			Garbage = self.Garbage,
-			Origin = game.Workspace:GetServerTimeNow(),
-			ID = self.StartTime
-		})
 	end
 	table.insert(self.Connections, self.Facility.Events.EnemyClear.Event:Connect(onKnockout))
 	
@@ -527,22 +548,22 @@ function Tracker:Start()
 					count += 1
 				end
 				group.Value = amt
-				gEvents.ReliableUpdateData:FireClient(plr, {
+				gEvents.ReliableUpdateData:FireClient(plr, serialize({
 					Garbage = self.Garbage,
 					Origin = game.Workspace:GetServerTimeNow(),
 					ID = self.StartTime
-				})
+				}))
 				task.wait(0.5)
 			end
 			local ind = table.find(self.Garbage[plr], group)
 			if ind then -- Next group!
 				table.remove(self.Garbage[plr], ind)
 			end
-			gEvents.ReliableUpdateData:FireClient(plr, {
+			gEvents.ReliableUpdateData:FireClient(plr, serialize({
 				Garbage = self.Garbage,
 				Origin = game.Workspace:GetServerTimeNow(),
 				ID = self.StartTime
-			})
+			}))
 		end))
 		table.insert(self.Connections, plr.CharacterAdded:Connect(function(char)
 			onChar(plr, char)

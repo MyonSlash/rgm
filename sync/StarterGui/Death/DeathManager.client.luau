@@ -17,13 +17,14 @@ function onCharacter(char)
 		task.wait(0.1)
 	end
 	task.wait(0.25)
+	
 	plr.PlayerGui.Results.Handler.ShowResult:Fire()
 end
 
 plr.CharacterAdded:Connect(onCharacter)
 
 function onKaboom(opts)
-	if opts.Reason == "Reactor" then
+	if opts and opts.Reason == "Reactor" then
 		-- kaboom
 		game:GetService("TweenService"):Create(script.Parent.kaboom, TweenInfo.new(0.25), {BackgroundTransparency = 0}):Play()
 		-- Memory management? Actual organization? NEVER HEARD OF IT
@@ -32,7 +33,7 @@ function onKaboom(opts)
 	end
 end
 game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Gamemodes"):WaitForChild("Finished").OnClientEvent:Connect(onKaboom)
-
+game:GetService("ReplicatedStorage").Events.Versus.Exploded.OnClientEvent:Connect(onKaboom)
 onCharacter(plr.Character)
 
 function fadeOut()

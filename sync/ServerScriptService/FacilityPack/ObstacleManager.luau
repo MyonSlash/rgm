@@ -340,6 +340,10 @@ function module.Initiate(facility)
 		if pPart:GetAttribute("State") == nil then
 			pPart:SetAttribute("State", "Idle")
 		end
+		local currentTarget = pPart:GetAttribute("Target")
+		if plr and currentTarget ~= nil and currentTarget ~= 0 and currentTarget ~= plr.UserId then
+			return -- Already owned by someone else
+		end
 		local class = classes[pPart:GetAttribute("Class")]
 		if class == nil then
 			warn("Obstacle "..inst.Name.." is an invalid class, "..tostring(pPart:GetAttribute("Class")))

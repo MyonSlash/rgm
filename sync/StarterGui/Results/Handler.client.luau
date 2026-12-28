@@ -223,6 +223,7 @@ script.ShowResult.Event:Connect(showRes)
 
 frame.Content.Continue.Activated:Connect(function()
 	tweenOut()
+	storedRes = nil
 	plr.PlayerGui.Death.DeathManager.Fadeout:Fire()
 	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("MainMenu")
 end)

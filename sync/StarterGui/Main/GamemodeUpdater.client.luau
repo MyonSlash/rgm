@@ -38,11 +38,11 @@ const images = {
 	Saw = "rbxassetid://10709754204"
 }
 const eImages = {
-	Generic = "",
-	Rusher = "",
-	Tank = "",
-	Sniper = "",
-	Sapper = ""
+	Generic = "rbxassetid://10734975486",
+	Rusher = "rbxassetid://96906267111142",
+	Tank = "rbxassetid://10734951535",
+	Sniper = "rbxassetid://10709818534",
+	Sapper = "rbxassetid://10734930257"
 }
 const ranks = rBank:GetRanks()
 const degrees = {
@@ -1033,22 +1033,56 @@ function versusUpdate(inst)
 	inst.OppName.Text = runStats.Opponent.Name
 end
 
+local lastGarbage = {} -- To read pos/neg edges of groups activating, etc.
+local gTweens = {}
 function garbageUpdate(changed)
 	local garbage = runStats.Garbage and runStats.Garbage[plr.Name]
 	if garbage == nil then
 		garbage = {}
+	end
+	local mapped = {}
+	for _, v in pairs(lastGarbage) do
+		mapped[v.Origin] = true
 	end
 	
 	local gst = game.Workspace:GetServerTimeNow()
 	if changed then -- Actually reassign slots
 		-- 2 loops, slower but readable
 		for i, group in ipairs(garbage) do
+			local comp = lastGarbage[i]
 			local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
 			if gFrame == nil then
-				-- TODO: Play sfx: group spawned
 				gFrame = script.Group:Clone()
 				gFrame.Name = tostring(i)
 				gFrame.Parent = frame.Garbage.Enemies
+			end
+			if gTweens[gFrame] == nil then
+				gTweens[gFrame] = {
+					Sent = ts:Create(gFrame, infoLine, {BackgroundColor3 = Color3.fromRGB(25, 25, 25)})
+				}
+			end
+			
+			gFrame.Progress.Visible = (not group.Sent)
+			if mapped[group.Origin] == nil then -- You can do diff operations here
+				if group.Sent and comp.Value > group.Value then
+					-- A wave was sent! Flash
+					gFrame.BackgroundColor3 = Color3.new(0, 1, 1)
+					gTweens[gFrame].Sent:Play()
+				end
+			else
+				frame.Sounds.Garbage.Appear:Play()
+				comp = {Value = 0, Origin = group.Origin}
+			end
+			
+			-- Garbage diff
+			if not group.Sent then
+				if group.Value - comp.Value > 3 then
+					frame.Sounds.Garbage.AddHeavy:Play()
+				elseif group.Value - comp.Value > 1 then
+					frame.Sounds.Garbage.AddMedium:Play()
+				elseif group.Value - comp.Value > 0 then
+					frame.Sounds.Garbage.AddLight:Play()
+				end
 			end
 			
 			-- Populate enemy indicators
@@ -1091,6 +1125,7 @@ function garbageUpdate(changed)
 				ch:Destroy()
 			end
 		end
+		lastGarbage = garbage
 	end
 	-- Move fill bars only
 	local vis = false
@@ -1100,11 +1135,14 @@ function garbageUpdate(changed)
 		
 		vis = true
 		
-		gFrame.Progress.BackgroundColor3 = (gst >= group.SendTime and Color3.fromRGB(200, 0, 0)) or Color3.fromRGB(125, 0, 0)
+		if not group.Sent then
+			gFrame.Progress.BackgroundColor3 = (gst >= group.SendTime and Color3.fromRGB(200, 0, 0)) or Color3.fromRGB(125, 0, 0)
+		end
+		
 		gFrame.Progress.Size = UDim2.fromScale(math.clamp((gst - group.Origin)/(group.SendTime - group.Origin), 0, 1), 1)
 		-- Positive edge detection (SCUFF 1000)
 		if gst >= group.SendTime and gFrame.Content.NumValue.Visible then
-			-- TODO: Play SFX: Group active!
+			frame.Sounds.Garbage.Ready:Play()
 			-- Show the actual enemy population
 			for _, enemy in ipairs(gFrame.Content:GetChildren()) do
 				if enemy:IsA("ImageLabel") and enemy.Count.Text ~= "0" then
