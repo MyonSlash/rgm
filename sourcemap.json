@@ -23313,6 +23313,47 @@
               ],
               "children": [
                 {
+                  "name": "EnemyIcon",
+                  "className": "ImageLabel",
+                  "guid": "8609879",
+                  "children": [
+                    {
+                      "name": "Count",
+                      "className": "TextLabel",
+                      "guid": "8609965"
+                    }
+                  ]
+                },
+                {
+                  "name": "Group",
+                  "className": "Frame",
+                  "guid": "8609334",
+                  "children": [
+                    {
+                      "name": "Content",
+                      "className": "Frame",
+                      "guid": "8609336",
+                      "children": [
+                        {
+                          "name": "NumValue",
+                          "className": "TextLabel",
+                          "guid": "8609342"
+                        },
+                        {
+                          "name": "UIPadding",
+                          "className": "UIPadding",
+                          "guid": "8609346"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "UICorner",
+                      "className": "UICorner",
+                      "guid": "8609343"
+                    }
+                  ]
+                },
+                {
                   "name": "Hazard",
                   "className": "Frame",
                   "guid": "15079",
@@ -23375,21 +23416,6 @@
                   "className": "Frame",
                   "guid": "15076",
                   "children": [
-                    {
-                      "name": "ImageLabel",
-                      "className": "ImageLabel",
-                      "guid": "15388"
-                    },
-                    {
-                      "name": "ImageLabel",
-                      "className": "ImageLabel",
-                      "guid": "15389"
-                    },
-                    {
-                      "name": "ImageLabel",
-                      "className": "ImageLabel",
-                      "guid": "15390"
-                    },
                     {
                       "name": "UIListLayout",
                       "className": "UIListLayout",

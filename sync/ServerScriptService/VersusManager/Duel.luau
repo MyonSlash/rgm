@@ -18,6 +18,9 @@ Tracker.__index = Tracker -- Ensures this is a metatable
 
 -- Actual intensity curve
 const IntensityCurve = {
+	Degree = function(value)
+		return math.clamp(math.ceil(value / 3), 1, 6)
+	end,
 	WarnMultiplier = function(value)
 		return math.clamp((5 - value)/5, 0, 1)
 	end,
@@ -89,18 +92,8 @@ end
 function Tracker:StartRound()
 	-- Reload both characters
 	if not self.Active then return end
-	if self.Player1 then
-		self.Player1:LoadCharacterAsync()
-	else -- p1 ragequit
-		self:Finalize(self.Player1)
-		return
-	end
-	if self.Player2 then
-		self.Player2:LoadCharacterAsync()
-	else -- p2 ragequit
-		self:Finalize(self.Player2)
-		return
-	end
+	
+	local checks = 0
 	
 	-- Reset stats
 	self.Integrity = {
@@ -132,7 +125,7 @@ function Tracker:StartRound()
 	self.RoundTime = 0
 	
 	-- Disable movements
-	local startTime = game.Workspace:GetServerTimeNow() + 2.5
+	local startTime = math.huge -- Will be lowered once both players spawn
 	for _, plr in ipairs({self.Player1, self.Player2}) do
 		task.spawn(function()
 			local opponent = (plr == self.Player1 and self.Player2) or self.Player1
@@ -155,6 +148,7 @@ function Tracker:StartRound()
 				ID = self.StartTime
 			})
 			local char = plr.Character or plr.CharacterAdded:Wait()
+			checks += 1
 			if char then
 				char:WaitForChild("CharacterHandler"):WaitForChild("StateManager"):WaitForChild("SetLastIdle"):Fire("Busy")
 				char.CharacterHandler.StateManager.SetState:Fire("Busy")
@@ -167,6 +161,12 @@ function Tracker:StartRound()
 			vEvents.RoundStart:FireClient(plr, startTime)
 		end)
 	end
+	repeat
+		task.wait()
+	until checks >= 2
+	
+	-- Set actual count
+	startTime = game.Workspace:GetServerTimeNow() + 2.5
 	task.wait(2.5)
 	
 	if not self.Active then return end
@@ -254,12 +254,14 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 		{
 			Origin = (some server time now),
 			SendTime = (some server time now),
+			Duration = 4,
 			Sent = true, -- True the moment the first batch goes out
 			Value = val, -- Live decremented when executed
 		}, -- Already being sent
 		{
 			Origin = (some server time now),
 			SendTime = (some server time now),
+			Duration = 4,
 			Sent = true,
 			Value = val,
 		} -- Garbage goes to the closest UNSENT group
@@ -311,7 +313,7 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 	if val > 0 and sent <= 0 then -- Create a new group
 		table.insert(self.Garbage[target], {
 			Origin = gst,
-			SendTime = val >= 1 and (gst + 4) or math.huge, -- TODO: tune margin time
+			SendTime = val >= 1 and (gst + 4) or math.huge,
 			Sent = false,
 			Value = val
 		})
@@ -408,9 +410,9 @@ function Tracker:Start()
 					Opponent = {
 						Integrity = self.Integrity[opponent],
 					},
-					Score = self.Score,
 					Integrity = self.Integrity[plr],
 					Intensity = self.Intensity[plr],
+					IntensityInfo = self.IntensityInfo[plr],
 					RoundTime = self.RoundTime, -- so far placeholder
 					Origin = game.Workspace:GetServerTimeNow(),
 					ID = self.StartTime

@@ -37,6 +37,13 @@ const images = {
 	Drill = "rbxassetid://10734933222",
 	Saw = "rbxassetid://10709754204"
 }
+const eImages = {
+	Generic = "",
+	Rusher = "",
+	Tank = "",
+	Sniper = "",
+	Sapper = ""
+}
 const ranks = rBank:GetRanks()
 const degrees = {
 	[1] = {
@@ -831,6 +838,11 @@ end
 gEvents:WaitForChild("UpdateData").OnClientEvent:Connect(update)
 gEvents:WaitForChild("ReliableUpdateData").OnClientEvent:Connect(function(run)
 	update(run, true)
+	
+	-- Out of order but it has to be this way
+	if run.Garbage then
+		garbageUpdate(true)
+	end
 end)
 
 function reset(gamemode, id)
@@ -1017,11 +1029,93 @@ function versusUpdate(inst)
 	inst.OppName.Text = runStats.Opponent.Name
 end
 
+function garbageUpdate(changed)
+	local garbage = runStats.Garbage and runStats.Garbage[plr.Name]
+	if garbage == nil then
+		garbage = {}
+	end
+	
+	if changed then -- Actually reassign slots
+		-- 2 loops, slower but readable
+		for i, group in ipairs(garbage) do
+			local frame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
+			if frame == nil then
+				-- TODO: Play sfx: group spawned
+				frame = script.Group:Clone()
+				frame.Name = tostring(i)
+				frame.Parent = frame.Garbage.Enemies
+			end
+			
+			-- Populate enemy indicators
+			local enemyCounts = {} -- For the images
+			local lastVal = group.Value
+			while lastVal >= 1 do
+				local wouldSpawn, rem = util.enemySpawns(lastVal)
+				lastVal = rem
+				for _, enemy in ipairs(wouldSpawn) do
+					if enemyCounts[enemy] == nil then
+						enemyCounts[enemy] = 0
+					end
+					enemyCounts[enemy] += 1
+				end
+			end
+			for enemyName, _ in pairs(eImages) do
+				local image = frame.Content:FindFirstChild(enemyName)
+				if image == nil then
+					image = script.EnemyIcon:Clone()
+					image.Parent = frame.Content
+				end
+				
+				-- Update count
+				if enemyCounts[enemyName] == 0 then
+					image.Visible = false
+					continue
+				end
+				image.Visible = true
+				image.Count.Visible = (enemyCounts[enemyName] > 1)
+				image.Count.Text = tostring(enemyCounts[enemyName])
+			end
+		end
+		for i, ch in ipairs(frame.Garbage.Enemies:GetChildren()) do
+			if ch.ClassName == "Frame" and garbage[tonumber(ch.Name)] == nil then
+				ch:Destroy()
+			end
+		end
+	end
+	-- Move fill bars only
+	local vis = false
+	local gst = game.Workspace:GetServerTimeNow()
+	for i, group in ipairs(garbage) do
+		local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
+		if gFrame == nil then continue end -- Will return nil on groups w/ val < 1
+		
+		gFrame.Progress.Size = UDim2.fromScale(math.clamp((gst - group.Origin)/(group.SendTime - group.Origin), 0, 1), 1)
+		if gst >= group.SendTime and gFrame.Content.NumValue.Visible then
+			-- TODO: Play SFX: Group active!
+			gFrame.Content.NumValue.Visible = false
+			-- Show the actual enemy population
+			for _, enemy in ipairs(gFrame.Content:GetChildren()) do
+				if enemy:IsA("ImageLabel") then
+					enemy.Visible = true
+				end
+			end
+			
+			gFrame.Progress.BackgroundColor3 = Color3.new(200, 0, 0)
+		end
+		local rawValue = util.format_int(group.Value, 2)
+		gFrame.Content.NumValue.Text = string.format(
+			"%*<font size='40'>%*</font>",
+			string.sub(rawValue, 1, -4),
+			string.sub(rawValue, -3)
+		)
+	end
+end
+
 const updateBinds = {
 	Grading = mainUpdate,
 	Splits = splitUpdate,
 	Integrity = integUpdate,
-	Versus = versusUpdate
+	Versus = versusUpdate,
 }
 
 function onRunGUI(gui)
@@ -1353,7 +1447,7 @@ function tickUpdate(dt)
 	for name, list in pairs(cached) do
 		for gui, _ in pairs(list) do
 			if runInfo == nil then
-				if name ~= "Versus" or name ~= "Integrity" then
+				if name ~= "Versus" and name ~= "Integrity" then
 					continue
 				end
 			else
@@ -1464,6 +1558,11 @@ function tickUpdate(dt)
 			v.TextColor3 = degree.Color
 			v.TextStrokeColor3 = degree.Accent
 		end
+	end
+	
+	-- VERSUS ONLY: garbage update
+	if runStats.Garbage then
+		garbageUpdate()
 	end
 end
 game:GetService("RunService").Heartbeat:Connect(tickUpdate)
