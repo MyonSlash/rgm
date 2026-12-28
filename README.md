@@ -33,7 +33,7 @@ Dashing and fast falling also **attack** nearby enemies. Combine your abilities 
 ## how to play
 Go to https://www.roblox.com/games/72701298736394/Reactor-Grandmasters-Powerful-Pulse to access the game, press the blue play button on that page, and install Roblox if need be.
 From there, follow ingame instructions, and good luck!
-**Note that Master Tests are being delayed to a later version.**
+**Note that Master Tests and the Deathwish gamemode are being delayed to a later version.**
 
 ## how it works
 This game was built entirely within Roblox Studio, using Luau as its coding language.
@@ -51,7 +51,7 @@ Once you've repaired a group of repairable hazards, another group will spawn clo
 
 Also, a Versus mode exists, where you send enemies at your opponent until one of you slips up and hits 0 Integrity (or Health).
 
-If you want to see a Versus duel, here it is: https://youtu.be/wc_CD83TZE0
+If you want to see a Versus duel, here it is: [https://www.youtube.com/watch?v=wc_CD83TZE0](https://www.youtube.com/watch?v=wc_CD83TZE0)
 
 ## ai disclaimer
 - The ONLY AI used for code was Roblox Studio Script Editor's built-in autocomplete. AI was never used to generate entire sections of code or to generate specific functions, algorithms, or logic. No more than 1-2 lines were generated at a time, and the only approved suggestions were from when the AI suggested exactly what I had been thinking, character for character. It was used infrequently and only for minor purposes such as the following:
@@ -108,7 +108,7 @@ Alternatively, check the branch "first-20-hours-versions" for a view of the sour
 **These commits DO NOT HAVE DESCRIPTIONS!** Go to **first20HoursCommitMessages.md** to see the descriptions!
 ### Place Creation Date
 The place shows its creation date on Roblox as 12/7/2025.
-However, this is because it was pretty much just a baseplate and the main UI until I heard about Taiyaki, and that gave me an excuse to actually do this project.
+However, this is because it was pretty much just a baseplate and the main UI (NO code was functional) until I heard about Taiyaki, and that gave me an excuse to actually do this project.
 I can show version history on demand for this place.
 
 ### Irregular Time Distribution
