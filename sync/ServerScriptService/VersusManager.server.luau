@@ -16,7 +16,6 @@ local requests = {
 
 -- Main "functionality"
 function request(sender, receiver)
-	receiver = game.Players:FindFirstChild(receiver)
 	if receiver == nil then
 		rStorage.Events.Popup:InvokeClient(sender, "yo", "Your opponent disappeared on you...???")
 		return

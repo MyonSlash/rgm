@@ -13,8 +13,8 @@ local frame = script.Parent
 local Sounds = frame.Sounds
 
 -- Tweens
-local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
-local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Cubic, Enum.EasingDirection.In)
 local infoLine = TweenInfo.new(0.25)
 
 local tweens = {
@@ -22,14 +22,14 @@ local tweens = {
 		In = {
 			ts:Create(frame.Intro.TopBar, infoIn, {AnchorPoint = Vector2.new(0, 0)}),
 			ts:Create(frame.Intro.BottomBar, infoIn, {AnchorPoint = Vector2.new(0, 1)}),
-			ts:Create(frame.Intro.Content.TopText, infoIn, {AnchorPoint = Vector2.new(1, 0)}),
-			ts:Create(frame.Intro.Content.BottomText, infoIn, {AnchorPoint = Vector2.new(0, 0)}),
+			ts:Create(frame.Intro.Content.TopText, infoIn, {AnchorPoint = Vector2.new(0, 0)}),
+			ts:Create(frame.Intro.Content.BottomText, infoIn, {AnchorPoint = Vector2.new(1, 0)}),
 		},
 		Out = {
 			ts:Create(frame.Intro.TopBar, infoOut, {AnchorPoint = Vector2.new(0, 1)}),
 			ts:Create(frame.Intro.BottomBar, infoOut, {AnchorPoint = Vector2.new(0, 0)}),
-			ts:Create(frame.Intro.Content.TopText, infoOut, {AnchorPoint = Vector2.new(0, 0)}),
-			ts:Create(frame.Intro.Content.BottomText, infoOut, {AnchorPoint = Vector2.new(1, 0)}),
+			ts:Create(frame.Intro.Content.TopText, infoOut, {AnchorPoint = Vector2.new(1, 0)}),
+			ts:Create(frame.Intro.Content.BottomText, infoOut, {AnchorPoint = Vector2.new(0, 0)}),
 		}
 	},
 	Matchup = {
@@ -83,10 +83,13 @@ function onStart(opponent, startTime)
 		battleInfo.Opponent = {}
 	end
 	if type(battleInfo.Opponent.Name) ~= "string" then
-		battleInfo.Opponent.Name = opponent
+		battleInfo.Opponent.Instance = opponent
+		battleInfo.Opponent.Name = opponent.DisplayName
+		battleInfo.Opponent.Username = opponent.Name
 	end
 	
 	resetTweens()
+	plr.PlayerGui.TitleScreen.TitleManager.End:Fire()
 	
 	frame.Intro.Visible = false
 	frame.Matchup.Visible = false
@@ -108,15 +111,15 @@ function onStart(opponent, startTime)
 	
 	-- Add info
 	frame.Intro.Particles.Lines.Enabled = false
-	for key, v in pairs({PlayerInfo = plr.Name, EnemyInfo = opponent}) do
+	for key, v in pairs({PlayerInfo = plr, EnemyInfo = opponent}) do
 		local infoFrame = frame.Matchup[key]
-		infoFrame.Content.Value.Text = v
+		infoFrame.Content.Value.Text = v.DisplayName
 		-- Add in a camera
 		if infoFrame.ViewportFrame.CurrentCamera == nil then
 			local cam = Instance.new("Camera")
 			cam.CFrame = CFrame.new(
-				vector.create(3, 4, 0.5 * (key == "EnemyInfo" and -1) or 1),
-				vector.create(0, 4, 0.5 * (key == "EnemyInfo" and -1) or 1)
+				vector.create(3, 4, 0.5 * (key == "EnemyInfo" and 1 or -1)),
+				vector.create(0, 4, 0.5 * (key == "EnemyInfo" and 1 or -1))
 			)
 			cam.Parent = infoFrame.ViewportFrame
 			infoFrame.ViewportFrame.CurrentCamera = cam
@@ -125,11 +128,14 @@ function onStart(opponent, startTime)
 		if infoFrame.ViewportFrame.WorldModel:FindFirstChild("Rig") then
 			infoFrame.ViewportFrame.WorldModel.Rig:Destroy()
 		end
-		local rig = rStorage.PlayerRefs:FindFirstChild(v)
+		local rig = rStorage.PlayerRefs:FindFirstChild(v.Name)
 		if rig then
 			rig = rig:Clone()
 			rig.Name = "Rig"
-			rig.CFrame = CFrame.new(0, 2.5, 0)
+			rig:PivotTo(CFrame.new(0, 2.5, 0))
+			if key == "EnemyInfo" then
+				rig:PivotTo(rig:GetPivot() * CFrame.Angles(0, math.pi, 0))
+			end
 			rig.Parent = infoFrame.ViewportFrame.WorldModel
 		end
 	end
@@ -151,6 +157,7 @@ function onPoint(recipient, newScore)
 	
 end
 function onEnd(res)
+	battleInfo = {} -- Clear all data because we have a full result here to ref
 	
 end
 
@@ -159,11 +166,25 @@ vEvents.PointScored.OnClientEvent:Connect(onPoint)
 vEvents.Finished.OnClientEvent:Connect(onEnd)
 
 -- Receiver (for individual stuff)
+function preservedUpdate(newInfo, parent)
+	-- Put ONLY changes in newInfo into parent
+	for i, v in pairs(newInfo) do
+		local trueKey = tonumber(i) or i
+		if type(v) == "table" then
+			parent[trueKey] = parent[trueKey] or {}
+			preservedUpdate(v, parent[trueKey])
+		else
+			parent[trueKey] = v
+		end
+	end
+	-- Because luau does pointers, it's edited in plce
+end
+
 function onUpdate(info)
 	if battleInfo and battleInfo.ID == info.ID then
 		return -- battleinfo only stores stuff like the players and firstto
 	end
 	
-	battleInfo = info
+	preservedUpdate(info, battleInfo)
 end
 events.Gamemodes.ReliableUpdateData.OnClientEvent:Connect(onUpdate)

@@ -116,7 +116,7 @@ local tweens = {
 		},
 		Out = {
 			Grading = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.05, 0)}),
-			Versus = ts:Create(frame.Grading, infoIn, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.05, 0)}),
+			Versus = ts:Create(frame.Versus, infoIn, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.05, 0)}),
 			Info = ts:Create(frame.Info, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(0, -20, 1, 20)}),
 			Intensity = ts:Create(frame.Intensity, infoIn, {AnchorPoint = Vector2.new(0.5, 0)}),
 			IntensityWarn = ts:Create(frame.Intensity.Warning, infoIn, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -20, 1, 20)}),
@@ -419,11 +419,11 @@ function ready(startTime, gamemode, isVersus)
 	
 	-- Set texts
 	if isVersus then
-		popups.Start.ModeDescription.Text1 = "ROUND START"
-		popups.Start.ModeDescription.Text2 = "FIRST TO "..tostring(runStats.FirstTo)
+		popups.Start.ModeDescription.Text1.Text = "ROUND START"
+		popups.Start.ModeDescription.Text2.Text = "FIRST TO "..tostring(runStats.FirstTo)
 	else
-		popups.Start.ModeDescription.Text1 = "SHIFT START"
-		popups.Start.ModeDescription.Text2 = "SOLO PLAY"
+		popups.Start.ModeDescription.Text1.Text = "SHIFT START"
+		popups.Start.ModeDescription.Text2.Text = "SOLO PLAY"
 	end
 
 	-- do stuff
@@ -761,8 +761,8 @@ function startScene(name, ...)
 end
 
 events:WaitForChild("Gamemodes"):WaitForChild("Scene").OnClientEvent:Connect(startScene)
-vEvents.RoundStart.OnClientEvent:Connect(function()
-	task.spawn(ready, "Versus", true)
+vEvents.RoundStart.OnClientEvent:Connect(function(st)
+	task.spawn(ready, st, "Versus", true)
 end)
 gEvents.Finished.OnClientEvent:Connect(function(opts, mode)
 	playGroup(tweens.UI.Out)
@@ -1140,7 +1140,7 @@ function trackObstacle(inst, key)
 	end)
 	
 	
-	local lastState = pPart:GetAttribute("State")
+	local lastState = pPart:GetAttribute("State") or "Idle"
 	local toolType = nil
 	
 	local function stateChange()

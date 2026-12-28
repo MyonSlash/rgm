@@ -27581,7 +27581,7 @@
                     {
                       "name": "Blurb",
                       "className": "TextLabel",
-                      "guid": "37146"
+                      "guid": "37147"
                     },
                     {
                       "name": "ImageLabel",
@@ -27667,7 +27667,7 @@
                     {
                       "name": "Note",
                       "className": "TextLabel",
-                      "guid": "37147"
+                      "guid": "37146"
                     },
                     {
                       "name": "Options",
@@ -138634,6 +138634,38 @@
                       "name": "UIPadding",
                       "className": "UIPadding",
                       "guid": "37673"
+                    },
+                    {
+                      "name": "Versus",
+                      "className": "Frame",
+                      "guid": "4134510",
+                      "children": [
+                        {
+                          "name": "Bottom",
+                          "className": "Frame",
+                          "guid": "4134515"
+                        },
+                        {
+                          "name": "OppBG",
+                          "className": "Frame",
+                          "guid": "4134513"
+                        },
+                        {
+                          "name": "OppHP",
+                          "className": "TextLabel",
+                          "guid": "4134523"
+                        },
+                        {
+                          "name": "OppName",
+                          "className": "TextLabel",
+                          "guid": "4134522"
+                        },
+                        {
+                          "name": "PlayerName",
+                          "className": "TextLabel",
+                          "guid": "4134525"
+                        }
+                      ]
                     }
                   ]
                 }

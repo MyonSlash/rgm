@@ -51,6 +51,8 @@ function Tracker:Finalize(culprit)
 	if self.Facility then
 		self.Handler.Reset(self.Facility, self.Player1)
 		self.Handler.Reset(self.Facility, self.Player2)
+		self.Facility.StatusScreens.MainScreen.Versus.Visible = false
+		self.Facility.StatusScreens.MainScreen.Content.Visible = true
 	end
 
 	-- Cleanup
@@ -109,6 +111,9 @@ function Tracker:StartRound()
 		[self.Player1] = 0,
 		[self.Player2] = 0
 	}
+	self.IntensityInfo = {
+		
+	}
 	self.RoundStats[self.Round] = {
 		GarbageSent = {
 			[self.Player1] = 0,
@@ -139,6 +144,8 @@ function Tracker:StartRound()
 				FirstTo = self.FirstTo,
 				Round = self.Round,
 				Integrity = self.Integrity[plr],
+				Intensity = self.Intensity[plr],
+				IntensityInfo = self.IntensityInfo[plr],
 				RoundTime = self.RoundTime, -- so far placeholder
 				Origin = game.Workspace:GetServerTimeNow(),
 				ID = self.StartTime
@@ -154,9 +161,8 @@ function Tracker:StartRound()
 				char.CharacterHandler.StateManager.SetState:Fire("Idle")
 			end
 		end)
+		vEvents.RoundStart:FireClient(plr, startTime)
 	end
-	vEvents.RoundStart:FireClient(startTime)
-	vEvents.RoundStart:FireClient(startTime)
 	task.wait(2.5)
 	
 	if not self.Active then return end
@@ -167,7 +173,7 @@ function Tracker:StartRound()
 		table.insert(self.Chains, task.spawn(function()
 			-- Handles obstacle chaining
 			while self.Running do
-				if self.IntensityInfo[plr] then
+				if self.IntensityInfo[plr] and next(self.IntensityInfo[plr]) then
 					self.Handler.ObstacleManager.Chain(plr, 1, self.IntensityInfo[plr].GroupPercent)
 				end
 				task.wait()
@@ -330,6 +336,8 @@ function Tracker:Start()
 	self.Player2.InRun.Value = true
 	
 	self.StartTime = game.Workspace:GetServerTimeNow()
+	self.Facility.StatusScreens.MainScreen.Content.Visible = false
+	self.Facility.StatusScreens.MainScreen.Versus.Visible = true
 	
 	-- Initial update
 	for _, plr in ipairs({self.Player1, self.Player2}) do

@@ -38,7 +38,7 @@ local initValues = {
 	{Name = "RankPoints", Value = 0, Type = "NumberValue"},
 	{Name = "MouseHit", Value = Vector3.zero, Type = "Vector3Value"},
 	{Name = "InRun", Value = false, Type = "BoolValue"},
-	{Name = "AcceptingDuels", Value = false, Type = "BoolValue"},
+	{Name = "AcceptingDuels", Value = true, Type = "BoolValue"},
 	
 	{Name = "ChainFrom", Value = "", Type = "StringValue"},
 	{Name = "ChainTo", Value = "", Type = "StringValue"},
@@ -285,6 +285,7 @@ function onAdded(plr)
 	-- Place a reference for the player in rStorage for others' use
 	local model = Players:CreateHumanoidModelFromUserIdAsync(plr.UserId)
 	model.Archivable = true
+	model.Name = plr.Name
 	model.Parent = ReplicatedStorage.PlayerRefs
 
 	table.insert(initiated, plr)
