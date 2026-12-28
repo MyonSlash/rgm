@@ -255,8 +255,9 @@ function Tracker:AwardPoint(plr)
 		}))
 	end
 	
-	vEvents.PointScored:FireClient(self.Player1, plr, self.Score)
-	vEvents.PointScored:FireClient(self.Player2, plr, self.Score)
+	local sTime = game.Workspace:GetServerTimeNow() + 7
+	vEvents.PointScored:FireClient(self.Player1, plr.Name, serialize(self.Score), sTime)
+	vEvents.PointScored:FireClient(self.Player2, plr.Name, serialize(self.Score), sTime)
 	task.wait(7) -- Wait for cutscene
 	
 	if not self.Active then return end
@@ -266,7 +267,7 @@ function Tracker:AwardPoint(plr)
 	self.Running = true
 end
 
-function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
+function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number, origin: Vector3)
 	if self.Running == false or self.Active == false then
 		return
 	end
@@ -350,6 +351,9 @@ function Tracker:QueueGarbage(sender: Instance, target: Instance, val: number)
 	-- Add to sender round stats
 	self.RoundStats[self.Round].GarbageDefended[sender] += cancelled
 	self.RoundStats[self.Round].GarbageSent[sender] += sent
+	
+	vEvents.GarbagePopup:FireClient(sender, cancelled * -1, origin)
+	vEvents.GarbagePopup:FireClient(sender, sent, origin)
 	
 	gEvents.ReliableUpdateData:FireClient(sender, serialize({
 		Garbage = self.Garbage,
@@ -463,7 +467,7 @@ function Tracker:Start()
 		end
 
 		-- PLACEHOLDER CODE
-		local class = (inst.PrimaryPart and inst.PrimaryPart:GetAttribute("Class")) or "PipeLeak"
+		local class = (inst.PrimaryPart and 	Part:GetAttribute("Class")) or "PipeLeak"
 		local values = util.BaseValues[class] or util.BaseValues.PipeLeak
 		if inst:FindFirstChild("HazardType") and inst.HazardType.Value == "Special" then
 			values = util.BaseValues.Capstone
@@ -474,7 +478,7 @@ function Tracker:Start()
 		self.Intensity[opponent] += values.Power * 2
 		
 		-- Send garbage
-		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40)
+		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40, inst:GetPivot().Position)
 	end
 	table.insert(self.Connections, self.Facility.Events.ObstacleClear.Event:Connect(onClear))
 
@@ -491,7 +495,7 @@ function Tracker:Start()
 		self.Intensity[opponent] += values.Power * 2
 
 		-- Send garbage
-		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40)
+		self:QueueGarbage(p, opponent, values.RP * (1 + p.Surge.Value/cValues.SurgeCap) * 40, inst:GetPivot().Position)
 	end
 	table.insert(self.Connections, self.Facility.Events.EnemyClear.Event:Connect(onKnockout))
 	

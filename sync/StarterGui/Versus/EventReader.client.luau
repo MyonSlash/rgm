@@ -11,11 +11,19 @@ local util = require(rStorage.Modules.Utility)
 -- Storage
 local frame = script.Parent
 local Sounds = frame.Sounds
+local gPopupFormats = {
+	Default = {Hue = 60, Sat = 200, Val = 255},
+	Cancel = {Fixed = true, Hue = 180, Sat = 200, Val = 255}
+}
+local gChains = {
+	-- [key] = {Value = x, Origin = y}
+}
 
 -- Tweens
 local infoIn = TweenInfo.new(0.3, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
 local infoOut = TweenInfo.new(0.3, Enum.EasingStyle.Cubic, Enum.EasingDirection.In)
 local infoLine = TweenInfo.new(0.25)
+local infoLong = TweenInfo.new(0.5)
 
 local tweens = {
 	Intro = {
@@ -36,14 +44,40 @@ local tweens = {
 		In = {
 			ts:Create(frame.Matchup.PlayerInfo, infoOut, {AnchorPoint = Vector2.new(0, 0)}),
 			ts:Create(frame.Matchup.EnemyInfo, infoOut, {AnchorPoint = Vector2.new(1, 0)}),
+			ts:Create(frame.Matchup.Score, infoOut, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5)}),
+		},
+		InQuick = {
+			ts:Create(frame.Matchup.PlayerInfo, infoIn, {AnchorPoint = Vector2.new(0, 0)}),
+			ts:Create(frame.Matchup.EnemyInfo, infoIn, {AnchorPoint = Vector2.new(1, 0)}),
+			ts:Create(frame.Matchup.Score, infoIn, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5)}),
 		},
 		Out = {
 			ts:Create(frame.Matchup.PlayerInfo, infoOut, {AnchorPoint = Vector2.new(1, 0)}),
 			ts:Create(frame.Matchup.EnemyInfo, infoOut, {AnchorPoint = Vector2.new(0, 0)}),
+			ts:Create(frame.Matchup.Score, infoOut, {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0)}),
 		}
 	},
-	Glow = ts:Create(frame.Glow, infoLine, {BackgroundTransparency = 1})
+	Glow = ts:Create(frame.Glow, infoLine, {BackgroundTransparency = 1}),
+	Garbage = {},
+	Score = {
+		Player = ts:Create(frame.Matchup.Score.PlayerFlash, infoLine, {BackgroundTransparency = 1}),
+		Opp = ts:Create(frame.Matchup.Score.OppFlash, infoLine, {BackgroundTransparency = 1}),
+		Point = ts:Create(frame.PointPopup, infoLong, {TextTransparency = 1, TextStrokeTransparency = 1})
+	}
 }
+for key, _ in pairs(gPopupFormats) do
+	tweens.Garbage[key] = {
+		In = {
+			ts:Create(frame.GPopups[key], infoIn, {Rotation = 10}),
+			ts:Create(frame.GPopups[key].Value, infoLong, {TextTransparency = 0}),
+			ts:Create(frame.GPopups[key].Value.UIStroke, infoLong, {Transparency = 0})
+		},
+		Out = {
+			ts:Create(frame.GPopups[key].Value, infoLong, {TextTransparency = 1}),
+			ts:Create(frame.GPopups[key].Value.UIStroke, infoLong, {Transparency = 1})
+		}
+	}
+end
 function playGroup(group)
 	if typeof(group) == "Instance" then
 		group = group:GetChildren()
@@ -76,6 +110,16 @@ local gui = script.Parent
 
 local battleInfo = {}
 
+-- random helper
+function onCancelUpdate()
+	frame.GPopups.Cancel.Position = UDim2.new(
+		0.5, 0, 1,
+		(-500 * frame.GPopups.Cancel.UIScale.Scale) - 20
+	)
+end
+frame.GPopups.Cancel.UIScale.Changed:Connect(onCancelUpdate)
+onCancelUpdate()
+
 -- Functionality
 function onStart(opponent, startTime)
 	startTime += 5
@@ -102,6 +146,8 @@ function onStart(opponent, startTime)
 	frame.Intro.Content.BottomText.AnchorPoint = Vector2.new(0, 0)
 	frame.Matchup.PlayerInfo.AnchorPoint = Vector2.new(1, 0)
 	frame.Matchup.EnemyInfo.AnchorPoint = Vector2.new(0, 0)
+	frame.Matchup.Frame.Visible = false
+	frame.Matchup.Score.Visible = false
 	
 	-- Start actually playing stuff
 	frame.Intro.Visible = true
@@ -142,6 +188,7 @@ function onStart(opponent, startTime)
 	end
 	playGroup(tweens.Intro.Out)
 	frame.Matchup.Visible = true
+	frame.Matchup.Frame.Visible = true
 	playGroup(tweens.Matchup.In)
 	task.wait(0.3)
 	frame.Intro.Visible = false
@@ -150,16 +197,75 @@ function onStart(opponent, startTime)
 	repeat
 		task.wait()
 	until game.Workspace:GetServerTimeNow() >= startTime
+	frame.Matchup.Frame.Visible = false
 	playGroup(tweens.Matchup.Out)
 	task.wait(0.3)
 	frame.Matchup.Visible = false
 end
-function onPoint(recipient, newScore)
+function onPoint(recipient, newScore, endTime)
+	if battleInfo == nil or newScore[recipient] > battleInfo.FirstTo then
+		return
+	end
+	frame.Matchup.Visible = false
+	frame.Matchup.Frame.Visible = false
+	frame.Matchup.Score.Visible = true
+	frame.PointPopup.Visible = true
+	frame.PointPopup.TextTransparency = 0
+	frame.PointPopup.TextStrokeTransparency = 0
 	
+	local oldScore = {}
+	local opponent = nil
+	for pName, val in pairs(newScore) do -- What was the state BEFORE the point scored
+		if pName == recipient then
+			oldScore[pName] = val - 1
+		else
+			oldScore[pName] = val
+		end
+		if pName ~= plr.Name then
+			opponent = pName
+		end
+	end
+	
+	frame.Sounds.PointScoredCheer:Play()
+	frame.Sounds.PointScoredSound:Play()
+	task.wait(0.5)
+	tweens.Score.Point:Play()
+	task.wait(2)
+	frame.PointPopup.Visible = false
+	
+	local key = (recipient == plr.Name and "Player") or "Opp"
+	frame.Matchup.Score.Player.Text = oldScore[plr.Name]
+	frame.Matchup.Score.Opp.Text = oldScore[opponent]
+	frame.Matchup.Score.FirstTo.Text = "FIRST TO "..tostring(battleInfo.FirstTo)
+	
+	frame.Matchup.Visible = true
+	frame.Sounds.Sweep:Play()
+	playGroup(tweens.Matchup.In)
+	task.wait(1)
+	plr.PlayerGui.Music.GlobalSounds.Confirm:Play()
+	frame.Sounds.PointReveal:Play()
+	if battleInfo.FirstTo - newScore[recipient] == 1 then
+		frame.Sounds.MatchPoint:Play()
+	end
+	frame.Matchup.Score[key].Text = newScore[recipient]
+	frame.Matchup.Score[key.."Flash"].BackgroundTransparency = 0
+	tweens.Score[key]:Play()
+	
+	repeat
+		task.wait()
+	until endTime - game.Workspace:GetServerTimeNow() <= 0
+	playGroup(tweens.Matchup.Out)
+	task.wait(0.3)
+	frame.Matchup.Visible = false
 end
 function onEnd(res)
 	battleInfo = {} -- Clear all data because we have a full result here to ref
+	plr.PlayerGui.Main.GamemodeUpdater.TweenOut:Fire()
 	
+	-- rest of the owl
+	
+	
+	plr.PlayerGui.TitleScreen.TitleManager.Start:Fire("Versus")
 end
 
 vEvents.Started.OnClientEvent:Connect(onStart)
@@ -189,3 +295,86 @@ function onUpdate(info)
 	preservedUpdate(info, battleInfo)
 end
 events.Gamemodes.ReliableUpdateData.OnClientEvent:Connect(onUpdate)
+
+-- Garbage popup updater
+function onPopup(val, origin, gType)
+	if type(val) ~= "number" then return end
+	if math.abs(val) < 0.01 then return end
+	if gPopupFormats[gType] == nil then
+		gType = (val < 0 and "Cancel") or "Default"
+	end
+	local oTime = os.clock()
+	if gChains[gType] == nil then
+		gChains[gType] = {
+			Value = 0,
+			Origin = oTime
+		}
+	end
+	
+	-- Set the new values for the popup
+	if oTime - gChains[gType].Origin > 1 then
+		gChains[gType].Value = 0
+	end
+	gChains[gType].Value += val
+	gChains[gType].Origin = oTime
+	resetTweens(tweens.Garbage[gType].Out)
+	
+	local gPopup = frame.GPopups[gType]
+	gPopup.Visible = true
+	local rawVal = util.format_int(gChains[gType].Value, 2)
+	gPopup.Rotation = -20
+	local scaleFac = math.clamp(math.abs(val/15) * 0.5 + 0.5, 0.5, 1)
+	gPopup.Value.Size = UDim2.fromScale(
+		scaleFac,
+		scaleFac
+	)
+	gPopup.Value.Text = string.format(
+		"%*<font size='40'>%*</font>",
+		string.sub(rawVal, 1, -4),
+		string.sub(rawVal, -3)
+	)
+	gPopup.Value.TextColor3 = Color3.fromHSV(
+		gPopupFormats[gType].Hue/255,
+		gPopupFormats[gType].Sat * scaleFac/255,
+		gPopupFormats[gType].Val/255
+	)
+	
+	-- If necessary, reposition group
+	if gPopupFormats[gType].Fixed ~= true and typeof(origin) == "Vector3" then
+		local viewportPos = game.Workspace.CurrentCamera:WorldToViewportPoint(origin)
+		local viewportSize = game.Workspace.CurrentCamera.ViewportSize
+		viewportPos -= vector.create(
+			viewportSize.X / 2,
+			viewportSize.Y / 2,
+			0
+		)
+		if viewportPos.Z < 0 then
+			viewportPos *= -1
+		end
+		viewportPos *= vector.create(1, 1, 0)
+		
+		-- Max out at 0.75 of the viewport Y size
+		local targetMag = math.min(viewportPos.Magnitude, 0.375 * viewportSize.Y)
+		if targetMag ~= 0 then -- Prevting a div/0
+			viewportPos *= (targetMag/viewportPos.Magnitude)
+		end
+		
+		-- Add back to convert to absolute sizing
+		viewportPos += vector.create(
+			viewportSize.X / 2,
+			viewportSize.Y / 2,
+			0
+		)
+		gPopup.Position = UDim2.fromOffset(viewportPos.X, viewportPos.Y)
+	end
+	
+	playGroup(tweens.Garbage[gType].In)
+	task.wait(0.5)
+	if oTime ~= gChains[gType].Origin then return end
+	
+	playGroup(tweens.Garbage[gType].Out)
+	task.wait(0.5)
+	if oTime ~= gChains[gType].Origin then return end
+	gPopup.Visible = false
+end
+vEvents.GarbagePopup.OnClientEvent:Connect(onPopup)
