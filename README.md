@@ -72,6 +72,7 @@ Sound effects were sourced from the Roblox Creator Store. Sources include, but a
 - FNAF ("I always come back")
 - Samsung
 - Wii Crash Sound
+- FlightReacts
 Textures for VFX, UI, and other things (such as the job application jumpscare) were also sourced from the Roblox Creator Store. Sources here are even more unclear, but include the images from:
 - Better Particles (Plugin)
 - Lucide
