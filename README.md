@@ -1,4 +1,5 @@
 # REACTOR GRANDMASTERS ~ Powerful Pulse
+<img width="864" height="538" alt="Screenshot 2026-12-26 181306" src="https://github.com/user-attachments/assets/19f7a2bb-4c90-4d22-9aab-78d56802fe51" />
 REACTOR GRANDMASTERS ~ Powerful Pulse is a concept that combines elements of ARIKA's TGM series... with REACTOR CORE GAMES.
 
 ## why I made it
@@ -11,6 +12,7 @@ I've had the idea in the back of my head for a long while now. It originated as 
 - LALT - lock camera
 - M2 - (Hold) Stride Stance, (Release) End Stride
 
+<img width="153" height="153" alt="Screenshot 2026-12-28 160047 - Copy" src="https://github.com/user-attachments/assets/2586a531-eeb5-44a6-aac8-99e91d81ec1d" />
 ## Stride Stance
 Stride Stance makes you drift around and maintain speed when held.
 When not holding movement keys while in Stride Stance, you will charge a Stride.
@@ -43,7 +45,7 @@ When you start a run, you'll notice a few things.
 Those indicators show where **repairable hazards** are. Go up to them, and- even while you're moving- press the key on the prompt to repair them!
 If you don't repair these, they'll eventually eat away at your Integrity.
 Once you've repaired a group of repairable hazards, another group will spawn close by.
-
+<img width="959" height="599" alt="Screenshot 2026-12-28 140414" src="https://github.com/user-attachments/assets/10174494-7ca9-4418-8b69-f5e7d6b07f39" />
 Also, a Versus mode exists, where you send enemies at your opponent until one of you slips up and hits 0 Integrity (or Health).
 
 If you want to see a Versus duel, here it is: https://youtu.be/wc_CD83TZE0
