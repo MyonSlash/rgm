@@ -1041,15 +1041,15 @@ function garbageUpdate(changed)
 		garbage = {}
 	end
 	local mapped = {}
-	for _, v in pairs(lastGarbage) do
-		mapped[v.Origin] = true
+	for i, v in pairs(lastGarbage) do
+		mapped[v.Origin] = i
 	end
 	
 	local gst = game.Workspace:GetServerTimeNow()
 	if changed then -- Actually reassign slots
 		-- 2 loops, slower but readable
 		for i, group in ipairs(garbage) do
-			local comp = lastGarbage[i]
+			local comp = mapped[group.Origin] and lastGarbage[mapped[group.Origin]]
 			local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
 			if gFrame == nil then
 				gFrame = script.Group:Clone()
@@ -1063,7 +1063,7 @@ function garbageUpdate(changed)
 			end
 			
 			gFrame.Progress.Visible = (not group.Sent)
-			if mapped[group.Origin] == nil then -- You can do diff operations here
+			if comp == nil then -- You can do diff operations here
 				if group.Sent and comp.Value > group.Value then
 					-- A wave was sent! Flash
 					gFrame.BackgroundColor3 = Color3.new(0, 1, 1)
@@ -1119,11 +1119,18 @@ function garbageUpdate(changed)
 				image.Count.Visible = (enemyCounts[enemyName] > 1)
 				image.Count.Text = tostring(enemyCounts[enemyName])
 			end
+			
+			-- For the spawn check
+			mapped[group.Origin] = nil
 		end
 		for i, ch in ipairs(frame.Garbage.Enemies:GetChildren()) do
 			if ch.ClassName == "Frame" and garbage[tonumber(ch.Name)] == nil then
+				gTweens[ch] = nil
 				ch:Destroy()
 			end
+		end
+		if next(mapped) then -- Something was removed this frame
+			frame.Sounds.Garbage.Spawn:Play()
 		end
 		lastGarbage = garbage
 	end
@@ -1131,7 +1138,7 @@ function garbageUpdate(changed)
 	local vis = false
 	for i, group in ipairs(garbage) do
 		local gFrame = frame.Garbage.Enemies:FindFirstChild(tostring(i))
-		if gFrame == nil then continue end -- Will return nil on groups w/ val < 1
+		if gFrame == nil then continue end
 		
 		vis = true
 		
