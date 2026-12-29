@@ -116,3 +116,6 @@ Furthermore, Hackatime would often not count full minutes during the process of 
 According to my estimations, these two phenomena ended up canceling each other out. I took every step possible to avoid overstating my hours on Hackatime.
 
 Some coding time may also seem inflated. But this project was never meant to be a one-and-done. I made the code such that, months or even years in the future, I won't go back to this project and have a spaghetti codebase to look at. Every safeguard and every redundancy I put in was so I wouldn't do triple the work in three months. This is a habit I've built over three years of serious coding.
+### Ownership of BCI
+MyonSlash is my dev account on Roblox, while brianxu is my account for playing games. I keep them separate so that I can easily access games I built on MyonSlash and keep my main progress on brianxu. Also, it's good for testing multiplayer.
+I own Ball Core Incorporated, through the MyonSlash account.
